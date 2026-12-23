@@ -22,6 +22,7 @@ const L = (p, ...a) => {
 $$('[data-en]').forEach(e => e._ms = e.innerHTML); $$('[data-aria]').forEach(e => e._ms_ = e.getAttribute('aria-label'));
 const redraw = [];
 function setLang(l) {
+  const seen = document.elementsFromPoint(innerWidth / 2, innerHeight / 2).map(e => e.closest('.film-box,section,footer')).find(Boolean), was = seen && seen.getBoundingClientRect().top;
   lang = l; document.documentElement.lang = LANGS[l].tag;
   try { localStorage.setItem('tuju-lang', l); } catch {}
   $$('[data-en]').forEach(e => e.innerHTML = L([e._ms, e.dataset.en]));
@@ -29,6 +30,7 @@ function setLang(l) {
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   $('.lang-now').textContent = LANGS[l].short;
   redraw.forEach(f => f());
+  if (seen && scrollY > 0) scrollBy({ top: seen.getBoundingClientRect().top - was, behavior: 'instant' });   // texts differ in length: keep what is being looked at in place
 }
 /* the language menu */
 const langBox = $('.lang'), langBtn = $('.lang-btn'), langList = $('.lang-list');

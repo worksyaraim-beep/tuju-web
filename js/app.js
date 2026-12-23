@@ -443,11 +443,11 @@ redraw.push(() => { $('#merch').innerHTML = GIFTS.map((g, i) => g.id ? gb(g, i) 
 const film = $('#film'), filmSnd = $('#filmSnd'); let reel = 'film', filmSeen = false, filmStop = calm.matches;
 const filmPlay = () => { if (filmSeen && !filmStop) film.play().catch(() => {}); };
 function loadFilm() {
-  const k = `${reel}-${lang}`, voice = `${reel}-${lang === 'ms' ? 'ms' : 'en'}`, own = WORDS[lang]?.[`cc-${reel}`];   // other languages: the English film with their own captions
+  const k = `${reel}-${lang}`, voice = CAPTIONS[k] ? k : `${reel}-en`;   // a language without its own film gets the English one
   film.pause(); film.poster = `img/${reel}.webp`; film.src = `video/${voice}.mp4`;
   [...film.textTracks].forEach(t => t.mode = 'disabled');
   let t = [...film.textTracks].find(t => t.label === k);          // captions are added from data so they also work from a folder
-  if (!t) { t = film.addTextTrack('captions', k, LANGS[lang].tag); CAPTIONS[voice].forEach((c, i) => t.addCue(new VTTCue(c[0], c[1], own?.[i] || c[2]))); }
+  if (!t) { t = film.addTextTrack('captions', k, LANGS[lang].tag); CAPTIONS[voice].forEach(c => t.addCue(new VTTCue(...c))); }
   t.mode = 'showing';
   $$('[data-film]').forEach(b => b.setAttribute('aria-pressed', b.dataset.film === reel));
   filmSnd.innerHTML = ico('volume-2') + L(['Hidupkan suara', 'Turn on sound']); filmPlay();
