@@ -8,10 +8,24 @@
     asked = false;
     const mid_ = innerHeight / 2, now = parts.filter(p => p.getBoundingClientRect().top <= mid_).pop() || parts[0];
     skies.forEach(s => s.classList.toggle('on', s.dataset.sky === now.dataset.at));
+    document.documentElement.classList.toggle('low', scrollY > document.body.scrollHeight / 2);   // colour past the top and bottom of the page
     if (!calm.matches) clouds.forEach((c, i) => { c.style.translate = `0 ${-(scrollY * (i ? .16 : .07)) % (i ? 1700 : 1000)}px`; });
   };
   addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(look); } }, { passive: true });
   addEventListener('resize', look); look();
+
+  // Phones and tablets: one long sky down the page, from each section's colours into the next
+  const TINT = { pagi: ['#b9dcff', '#ffe3cb'], siang: ['#9fd3ff', '#e3f5ff'], petang: ['#a9e6dc', '#eefae4'], emas: ['#ffdc94', '#ffe6d3'], senja: ['#c9c5ff', '#ffdccb'] };
+  const long = matchMedia('(max-width:1080px),(hover:none)'), sky = $('.sky'); let drawn = '';
+  const paint = () => {
+    const top = document.body.getBoundingClientRect().top;
+    const g = long.matches ? 'linear-gradient(180deg,' + parts.flatMap(p => {
+      const r = p.getBoundingClientRect(), [a, b] = TINT[p.dataset.at], y = r.top - top;
+      return [`${a} ${Math.round(y + r.height * .12)}px`, `${b} ${Math.round(y + r.height * .78)}px`, `${p.dataset.at === 'pagi' ? '#d9d0f7' : '#f7faff'} ${Math.round(y + r.height)}px`];   // a lilac or pale band keeps two hues from mixing to grey
+    }).join(',') + ')' : '';
+    if (g !== drawn) sky.style.background = drawn = g;
+  };
+  new ResizeObserver(paint).observe(document.body); long.addEventListener('change', paint);
 
   // The light inside each glass button sits under the pointer
   const GLASS = '.btn,.slide-ctl>button,.peek-x,.film-snd';
@@ -33,6 +47,8 @@
     ['#brands', '.rw-logo', { scale: [0, 1] }, POP, 1100, 45],
     ['.next', 'li', { scale: [.8, 1], translate: ['0 50px', '0 0'] }, SOFT, 1200, 130],
     ['.next', '.nx', { scale: [0, 1], rotate: ['-14deg', '0deg'] }, POP, 1300, 130, 250],
+    ['.rels', '.rel', { scale: [.9, 1], translate: ['0 60px', '0 0'] }, SOFT, 1200, 90],
+    ['.rels', '.rel-sign', { scale: [0, 1], rotate: ['-10deg', '0deg'] }, POP, 1300, 90, 250],
     ['.faq', 'details', { translate: ['40px 0', '0 0'] }, SOFT, 1100, 70],
     ['.soon-txt', '.soon-icon,.btn', { scale: [0, 1] }, POP, 1200, 120],
     ['.end-act', '.btn', { scale: [0, 1] }, POP, 1300, 0]
@@ -70,7 +86,7 @@
   }
 
   // Coins hop from the chosen reward to the number of weeks
-  $('.rw-stage').addEventListener('click', e => {
+  $('.rw-stage')?.addEventListener('click', e => {
     const b = e.target.closest('[data-i]'); if (!b) return;
     const a = b.getBoundingClientRect(), t = $('#cWeeks'), z = t.getBoundingClientRect();
     if (z.bottom < 80 || z.top > innerHeight) return;
@@ -83,6 +99,7 @@
   });
 
   // Reaching a new tier sets off its colour under the thumb
+  if ($('#tier')) {
   let tierSeen = $('#tName').textContent, armed = false;
   $('#tier').addEventListener('pointerdown', () => { armed = true; });
   new MutationObserver(() => {
@@ -90,6 +107,7 @@
     const r = $('#fXp').getBoundingClientRect(), c = getComputedStyle($('#tier')).getPropertyValue('--c').trim();
     sparks(r.left + 14 + (r.width - 28) * $('#fXp').value / 5000, r.top + r.height / 2, [c, '#ffc91f', '#fff', c]);
   }).observe($('#tName'), { childList: true, characterData: true, subtree: true });
+  }
 
   // Cards lean towards the pointer
   if (matchMedia('(hover:hover)').matches) $$('.card').forEach(c => {

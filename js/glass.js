@@ -3,7 +3,7 @@
    2. In Chromium, each glass element gets a displacement map that bends the picture at its edges, like a real lens. */
 (() => {
   const nav = document.querySelector('.nav');
-  const dark = [...document.querySelectorAll('.hero,.board,.kempen,.end,.foot')];
+  const dark = [...document.querySelectorAll('.hero,.trip,.board,.kempen,.end,.foot')];
   let queued = false;
   const tone = () => {
     queued = false;
@@ -56,7 +56,7 @@
     e.style.setProperty('--lens', lens(w, h, getComputedStyle(e).borderTopLeftRadius.includes('%') ? Math.floor(Math.min(w, h) / 2) : r));
     e.classList.add('lens');
   }));
-  const PICK = '.nav,.dash,.btn.liquid', seen = new WeakSet();
+  const PICK = '.nav,.dash,.btn.liquid,.slide-ctl>*', seen = new WeakSet();
   const scan = () => document.querySelectorAll(PICK).forEach(e => { if (!seen.has(e)) { seen.add(e); sized.observe(e); } });
   scan();
 })();

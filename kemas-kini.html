@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Updates: TuJu">Kemas kini: TuJu</title>
+<meta name="description" content="Lihat ciri TuJu yang akan datang, tarikh jangkaannya, dan semua yang baharu serta dibaiki dalam setiap versi.">
+<meta name="theme-color" content="#0a7cf0">
+<meta property="og:title" content="Kemas kini TuJu">
+<meta property="og:description" content="Apa yang baharu, apa yang dibaiki, dan apa yang menanti di hadapan.">
+<meta property="og:image" content="https://worksyaraim-beep.github.io/tuju-web/img/share.jpg">
+<meta property="og:url" content="https://worksyaraim-beep.github.io/tuju-web/kemas-kini.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=19">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><b data-sky="pagi"></b><b data-sky="siang"></b><b data-sky="petang"></b><b data-sky="emas"></b><b data-sky="senja"></b><i class="cl far"></i><i class="cl near"></i></div>
+<a class="skip" href="#main" data-en="Skip to content">Terus ke kandungan</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="./" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
+  <nav id="menu" aria-label="Utama"><i class="glider" aria-hidden="true"></i>
+    <a href="./#pandu" data-en="Guidance">Panduan</a>
+    <a href="./#ciri" data-en="Features">Ciri</a>
+    <a href="./#rancang" data-en="Routes">Laluan</a>
+    <a href="./#ganjaran" data-en="Rewards">Rewards</a>
+    <a href="./#filem" data-en="Film">Filem</a>
+    <a href="./#soalan" data-en="FAQ">Soalan</a>
+    <a href="kemas-kini.html" aria-current="page" data-en="Updates">Kemas kini</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Bahasa / Language">
+    <button type="button" data-lang="ms" aria-pressed="true" aria-label="Bahasa Melayu">BM</button>
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+  </div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-en="Menu">Menu</button>
+</header>
+
+<main id="main">
+
+<!-- 1. The road ahead: scrolling drives towards the signs of coming versions -->
+<section class="trip" id="hadapan">
+  <div class="trip-pin">
+    <div class="stage" aria-hidden="true">
+      <img class="road" src="img/road.webp" alt="" width="2880" height="1280" fetchpriority="high">
+    </div>
+    <div class="posts" aria-hidden="true"></div>
+    <div class="stage front" aria-hidden="true">
+      <div class="car"><img src="img/car.webp" alt="" width="760" height="692"><b>TUJU 1</b></div>
+    </div>
+    <div class="trip-title"><h1 data-en="The road ahead">Jalan di hadapan</h1><p data-en="Scroll to drive to the next update.">Skrol untuk memandu ke kemas kini seterusnya.</p></div>
+    <div class="gates">
+      <article class="gate"><div class="gate-in">
+        <p class="gate-date" data-en="Expected first quarter of 2027">Dijangka suku pertama 2027</p>
+        <div class="gate-face"><b class="gate-v">0.5</b><div><h2 data-en="MRT near you">MRT berdekatan</h2><ul><li><x-i n="train-front"></x-i><span data-en="Next trains">Tren seterusnya</span></li><li><x-i n="square-parking"></x-i><span data-en="Station parking">Parkir stesen</span></li></ul></div></div>
+      </div></article>
+      <article class="gate"><div class="gate-in">
+        <p class="gate-date" data-en="Expected second quarter of 2027">Dijangka suku kedua 2027</p>
+        <div class="gate-face"><b class="gate-v">1.0</b><div><h2 data-en="TuJu lands on iPhone">TuJu tiba di iPhone</h2><ul><li><x-i n="navigation"></x-i><span data-en="Ready to download">Boleh dimuat turun</span></li><li><x-i n="palette"></x-i><span data-en="Rainforest and Batik Gold themes">Tema Rainforest dan Batik Gold</span></li></ul></div></div>
+      </div></article>
+      <article class="gate"><div class="gate-in">
+        <p class="gate-date" data-en="Expected third quarter of 2027">Dijangka suku ketiga 2027</p>
+        <div class="gate-face"><b class="gate-v">1.1</b><div><h2 data-en="Breakdown assist">Bantuan kereta rosak</h2><ul><li><x-i n="wrench"></x-i><span data-en="Nearest highway patrol">Peronda lebuh raya terdekat</span></li></ul></div></div>
+      </div></article>
+    </div>
+    <div class="dash trip-dash">
+      <div class="dash-text" aria-live="polite"><strong id="tdTitle"></strong><span id="tdSub"></span></div>
+      <div class="clock" id="tdClock"><b id="tdDays"></b><small data-en="days to go">hari lagi</small></div>
+      <div class="dash-act"><button class="btn sun" type="button" id="tdNext"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Behind us: every version so far -->
+<section class="past" id="sejarah" data-at="siang">
+  <div class="wrap">
+    <div class="past-head"><h2 data-en="Already behind us">Sudah dilalui</h2>
+      <div class="film-tabs rw-tabs" id="relTabs" role="group" aria-label="Tapis / Filter"><button type="button" data-f="all" aria-pressed="true" data-en="All">Semua</button><button type="button" data-f="new" aria-pressed="false" data-en="New">Baharu</button><button type="button" data-f="fix" aria-pressed="false" data-en="Fixed">Dibaiki</button></div>
+    </div>
+    <div class="rels">
+    <article class="rel">
+      <div class="rel-sign"><b>0.3</b></div>
+      <div class="rel-body">
+        <h3><span data-en="Version 0.3">Versi 0.3</span><em data-en="Latest">Terkini</em></h3>
+        <time datetime="2026-12-18" data-en="18 December 2026">18 Disember 2026</time>
+        <div class="rel-lists">
+          <div data-g="new"><h4 data-en="New">Baharu</h4><ul><li data-k="new"><x-i n="compass"></x-i><span data-en="Explore places nearby">Teroka tempat berdekatan</span></li><li data-k="new"><x-i n="train-front"></x-i><span data-en="MRT near you (beta)">MRT berdekatan (beta)</span></li><li data-k="new"><x-i n="umbrella"></x-i><span data-en="Prayer, rain and flood checks">Semakan solat, hujan dan banjir</span></li><li data-k="new"><x-i n="message-circle"></x-i><span data-en="Chat with your e-hailing driver">Sembang dengan pemandu <span class="nb">e-hailing</span></span></li><li data-k="new"><x-i n="square-parking"></x-i><span data-en="Save where you parked">Simpan lokasi parkir</span></li><li data-k="new"><x-i n="shopping-bag"></x-i><span data-en="TuJu merchandise, delivered">Barangan TuJu dihantar ke rumah</span></li></ul></div>
+          <div data-g="fix"><h4 data-en="Fixed">Dibaiki</h4><ul><li data-k="fix"><x-i n="check"></x-i><span data-en="An error when opening the app">Ralat semasa membuka aplikasi</span></li><li data-k="fix"><x-i n="check"></x-i><span data-en="The status bar now follows your iPhone">Bar status kini ikut iPhone anda</span></li><li data-k="fix"><x-i n="check"></x-i><span data-en="Profile options now sit in one list">Pilihan Profil disusun dalam satu senarai</span></li></ul></div>
+        </div>
+      </div>
+      <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/explore.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
+    </article>
+    <article class="rel">
+      <div class="rel-sign"><b>0.2</b></div>
+      <div class="rel-body">
+        <h3><span data-en="Version 0.2">Versi 0.2</span></h3>
+        <time datetime="2026-12-10" data-en="10 December 2026">10 Disember 2026</time>
+        <div class="rel-lists">
+          <div data-g="new"><h4 data-en="New">Baharu</h4><ul><li data-k="new"><x-i n="route"></x-i><span data-en="Search, routes and fares">Carian, laluan dan tambang</span></li><li data-k="new"><x-i n="utensils"></x-i><span data-en="Details for every R&amp;R stop">Butiran setiap hentian R&amp;R</span></li><li data-k="new"><x-i n="gift"></x-i><span data-en="Redeem rewards">Tebus ganjaran</span></li></ul></div>
+          <div data-g="fix"><h4 data-en="Fixed">Dibaiki</h4><ul><li data-k="fix"><x-i n="check"></x-i><span data-en="The tab bar highlights the right page">Bar tab menyerlahkan halaman yang betul</span></li><li data-k="fix"><x-i n="check"></x-i><span data-en="EV charging rates corrected">Kadar cas EV dikemas kini</span></li><li data-k="fix"><x-i n="check"></x-i><span data-en="A smaller app size">Saiz aplikasi lebih kecil</span></li></ul></div>
+        </div>
+      </div>
+      <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/rnr.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
+    </article>
+    <article class="rel">
+      <div class="rel-sign"><b>0.1</b></div>
+      <div class="rel-body">
+        <h3><span data-en="Version 0.1">Versi 0.1</span></h3>
+        <time datetime="2026-12-04" data-en="4 December 2026">4 Disember 2026</time>
+        <div class="rel-lists">
+          <div data-g="new"><h4 data-en="New">Baharu</h4><ul><li data-k="new"><x-i n="split"></x-i><span data-en="3D lane guidance">Panduan lorong 3D</span></li><li data-k="new"><x-i n="audio-lines"></x-i><span data-en="Voice guidance in Malay">Panduan suara Bahasa Melayu</span></li></ul></div>
+          <div data-g="fix"><h4 data-en="Fixed">Dibaiki</h4><ul><li data-k="fix"><x-i n="check"></x-i><span data-en="Cards no longer hang over the moving road">Kad tidak lagi tersangkut di atas jalan</span></li></ul></div>
+        </div>
+      </div>
+      <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/lane.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
+    </article>
+    </div>
+    <p class="past-note" data-en="Versions 0.1 to 0.3 are development builds and can’t be downloaded yet. Days are counted to the end of each quarter, and expected dates may change.">Versi 0.1 hingga 0.3 ialah binaan pembangunan dan belum boleh dimuat turun. Hari dikira hingga hujung suku tahun, dan tarikh jangkaan mungkin berubah.</p>
+    <p class="past-act"><button class="btn" type="button" data-share><x-i n="share-2"></x-i><span data-en="Share TuJu">Kongsi TuJu</span></button><a class="btn line" href="./"><span data-en="Back to home">Kembali ke laman utama</span></a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><a class="brand" href="./" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
+        <p data-en="Navigation made for Malaysian roads.">Navigasi untuk jalan raya Malaysia.</p></div>
+      <nav aria-label="Panduan"><h3 data-en="On the road">Di jalan</h3><ul>
+        <li><a href="./#slides" data-slide="0" data-en="3D lane guidance">Panduan lorong 3D</a></li>
+        <li><a href="./#slides" data-slide="1" data-en="Wrong lane alert">Amaran salah lorong</a></li>
+        <li><a href="./#slides" data-slide="2" data-en="Toll lanes">Lorong tol</a></li>
+        <li><a href="./#semua" data-cat="2" data-en="Safety">Keselamatan</a></li></ul></nav>
+      <nav aria-label="Rancang"><h3 data-en="Plan a trip">Rancang perjalanan</h3><ul>
+        <li><a href="./#rancang" data-en="Compare routes">Bandingkan laluan</a></li>
+        <li><a href="./#semua" data-cat="3" data-en="R&amp;R stops">Hentian R&amp;R</a></li>
+        <li><a href="./#semua" data-cat="4" data-en="E-hailing and MRT">E-hailing dan MRT</a></li></ul></nav>
+      <nav aria-label="TuJu"><h3>TuJu</h3><ul>
+        <li><a href="./#ganjaran">TuJu Rewards</a></li>
+        <li><a href="./#filem" data-en="Watch the film">Tonton filem</a></li>
+        <li><a href="./#akan-datang" data-en="What’s next">Akan datang</a></li>
+        <li><a href="kemas-kini.html" data-en="Updates">Kemas kini</a></li>
+        <li><a href="./#soalan" data-en="FAQ">Soalan lazim</a></li></ul><ul id="contact" hidden></ul></nav>
+    </div>
+    <div class="foot-end">
+      <p data-en="Follow the road signs and conditions. All data and brands are examples, not official partners. TuJu is an academic project.">Patuhi papan tanda dan keadaan jalan. Semua data dan jenama ialah contoh, bukan rakan rasmi. TuJu ialah projek akademik.</p>
+      <details><summary data-en="Photo credits">Kredit gambar</summary><p>Jalan Alor: *angys*, CC BY-SA 4.0. Central Market: Chainwit., CC BY 4.0. Aquaria KLCC: Phalinn Ooi, CC BY 2.0. MRT: Takeshi Aida, CC BY-SA 2.0. Batu Caves, Jalan Petaling: CC0. Wikimedia Commons.</p></details>
+      <span>© 2026 TuJu</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status" id="toast"></div>
+
+<script src="js/icons.js?v=19"></script>
+<script src="js/core.js?v=19"></script>
+<script src="js/updates.js?v=19"></script>
+<script src="js/glass.js?v=19"></script>
+<script src="js/pop.js?v=19"></script><script src="js/fresh.js?v=19"></script>
+</body>
+</html>

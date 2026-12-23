@@ -7,7 +7,7 @@
 
   // Never pull the page away from someone in the middle of something; the next return tries again
   const seen = e => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-  const busy = () => $('#simpang').dataset.state === 'play' || !!$('dialog[open]') || !!document.fullscreenElement
+  const busy = () => $('#simpang')?.dataset.state === 'play' || !!$('dialog[open]') || !!document.fullscreenElement
     || $$('video').some(v => !v.muted && v.currentTime > 0 && seen(v));
 
   async function check() {

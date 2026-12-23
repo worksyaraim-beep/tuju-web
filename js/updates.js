@@ -1,0 +1,104 @@
+/* Updates page. Scrolling drives the car: each coming version is a sign that grows out of the horizon,
+   stops where it can be read, then passes overhead. */
+(() => {
+  // Expected quarters. The countdown runs to the last day of each one.
+  const DUE = ['2027-03-31', '2027-06-30', '2027-09-30'];
+  const days = DUE.map(d => Math.max(0, Math.ceil((new Date(d + 'T23:59:59+08:00') - Date.now()) / 864e5)));
+
+  const trip = $('.trip'), pin = $('.trip-pin'), stage = $('.stage', trip), car = $('.car', trip), road = $('.road', trip);
+  const gates = $$('.gate'), title = $('.trip-title'), next = $('#tdNext'), START = -.9, END = gates.length - 1 + .12;
+  let shown = -1, now = START, frame = 0, geo = null;
+
+  function hud(i) {
+    shown = i; const g = gates[i];
+    $('#tdTitle').textContent = `TuJu ${$('.gate-v', g).textContent}: ${$('h2', g).textContent}`;
+    $('#tdSub').textContent = $('.gate-date', g).textContent;
+    next.innerHTML = i < gates.length - 1 || now < i - .3 ? L(['Pandu', 'Drive']) : L(['Versi lepas', 'Past versions']);
+  }
+
+  // Roadside posts give the speed
+  const posts = $('.posts');
+  if (!calm.matches) posts.innerHTML = '<i></i>'.repeat(16);
+  const bits = $$('i', posts);
+
+  function measure() {
+    const p = pin.getBoundingClientRect(), w = stage.offsetWidth, h = stage.offsetHeight;
+    geo = { horizon: stage.offsetTop + h * .6, w, top: Math.min(96, p.height * .13), room: 0 };
+    geo.room = geo.horizon - geo.top;                                   // space for a sign between the menu and the horizon
+  }
+
+  function draw() {
+    const { horizon, w, top, room } = geo;
+    gates.forEach((g, i) => {
+      const u = now - i, far = Math.max(0, -u - .16) / .84, past = Math.max(0, u - .16) / .84;
+      const s = u < 0 ? 1 / (1 + 8.5 * far ** 1.5) : 1 + 2.6 * past ** 1.25;
+      const rest = top + g.offsetHeight / 2 + Math.max(0, room - g.offsetHeight) * .35 - horizon;   // centre of the sign, measured from the horizon
+      g.style.transform = `translate(-50%,-50%) translateY(${(horizon + rest * s).toFixed(1)}px) scale(${s.toFixed(4)})`;
+      g.style.opacity = u < 0 ? Math.min(1, Math.max(0, (1.75 + u) * 2.2)) : Math.max(0, 1 - past * 2.4);
+      g.style.visibility = +g.style.opacity ? 'visible' : 'hidden';
+      g.style.zIndex = 10 - i;
+    });
+    const t0 = Math.max(0, 1 - (now - START) / .38);
+    title.style.opacity = t0; title.style.transform = `translateY(${(1 - t0) * -50}px)`; title.style.visibility = t0 ? 'visible' : 'hidden';
+    bits.forEach((b, k) => {
+      const left = k % 2, z = (((k >> 1) / 8 - now * 1.6) % 1 + 1) % 1, d = .42 + z * 7, s = 1 / d;
+      b.style.transform = `translate(${(left ? -.2 : .22) * w * s}px,${horizon + .036 * w * s}px) scale(${s.toFixed(3)})`;
+      b.style.opacity = Math.min(1, (1 - z) * 4);
+    });
+    road.style.transform = `scale(${(1 + (now - START) * .035).toFixed(4)})`;
+    car.style.rotate = `${(Math.sin(now * 7) * .7).toFixed(2)}deg`; car.style.translate = `${(Math.sin(now * 3.1) * 1.6).toFixed(2)}% 0`;
+
+    const i = Math.min(gates.length - 1, Math.max(0, Math.ceil(now - .3)));
+    if (i !== shown) hud(i);
+    const from = days[Math.max(0, i - 1)], f = Math.min(1, Math.max(0, (now - (i ? i - 1 + .3 : START)) / (i ? .7 : .9)));
+    $('#tdDays').textContent = nf(Math.round(from + (days[i] - from) * f)); $('#tdClock').hidden = !days[i];
+    const last = i === gates.length - 1 && now > i - .3; if (last !== next.last) { next.last = last; hud(i); }
+  }
+
+  const aim = () => { const r = trip.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (trip.offsetHeight - pin.offsetHeight))); return START + p * (END - START); };
+  function step() {
+    const to = aim(); now += (to - now) * .14;                          // a little weight, so a flick of the wheel still glides
+    if (Math.abs(to - now) < .0008) { now = to; frame = 0; } else frame = requestAnimationFrame(step);
+    draw();
+  }
+  const go = () => { if (!frame) frame = requestAnimationFrame(step); };
+
+  let glide = 0;
+  function drive(y) {
+    const from = scrollY, t0 = performance.now(), T = 1900; cancelAnimationFrame(glide);
+    const tick = t => { const k = Math.min(1, (t - t0) / T), e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; scrollTo({ top: from + (y - from) * e, behavior: 'instant' }); if (k < 1) glide = requestAnimationFrame(tick); };
+    glide = requestAnimationFrame(tick);
+  }
+  ['wheel', 'touchstart'].forEach(n => addEventListener(n, () => cancelAnimationFrame(glide), { passive: true }));
+
+  if (calm.matches) { shown = 0; }                                      // signs stay in a plain list
+  else {
+    trip.classList.add('live'); measure(); now = aim(); draw();
+    addEventListener('scroll', go, { passive: true });
+    new ResizeObserver(() => { measure(); draw(); }).observe(pin);
+    document.fonts.ready.then(() => { measure(); draw(); });
+    next.onclick = () => {
+      const to = gates.findIndex((g, i) => i > aim() + .1), top = trip.offsetTop, run = trip.offsetHeight - pin.offsetHeight;
+      drive(to < 0 ? $('#sejarah').offsetTop : top + run * (to - START) / (END - START));
+    };
+    redraw.push(() => hud(Math.max(0, shown)), draw);
+  }
+
+  // Filter the history: everything, only new, only fixed
+  const tabs = $('#relTabs');
+  tabs.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('button', tabs).forEach(x => x.setAttribute('aria-pressed', x === b)); slidePill(tabs);
+    $$('.rel [data-g]').forEach(g => {
+      const on = b.dataset.f === 'all' || g.dataset.g === b.dataset.f, was = !g.hidden; g.hidden = !on;
+      if (on && !was && !calm.matches) g.animate({ opacity: [0, 1], scale: [.9, 1] }, { duration: 900, easing: window.SPRING || 'ease-out' });
+    });
+  };
+  const boxes = [$('.lang'), tabs], place = () => boxes.forEach(slidePill);
+  boxes.forEach(b => { b.addEventListener('click', () => requestAnimationFrame(() => slidePill(b))); new ResizeObserver(() => slidePill(b)).observe(b); });
+  const here = $('#menu a[aria-current]'), mark = () => { menu.classList.add('has'); menu.style.setProperty('--gx', here.offsetLeft + 'px'); menu.style.setProperty('--gw', here.offsetWidth + 'px'); };
+  addEventListener('resize', mark); document.fonts.ready.then(() => { mark(); place(); }); redraw.push(mark, place);
+
+  setLang(lang);
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('go')));
+})();
