@@ -30,21 +30,22 @@ function drawGame() {
   if (pick === null) delete hero.dataset.lane; else hero.dataset.lane = pick;
   signs.forEach((s, i) => {
     const r = ROADS[order[i]], live = state !== 'idle', hit = live && r.to.includes(goal);
-    s.disabled = state !== 'play';
+    s.disabled = state === 'right' || state === 'wrong';
     $('.tag', s).textContent = live ? L(r.tag) : '';
     $('.face', s).innerHTML = arrow(i) + (live ? `<span>${r.to.join('<br>')}</span>` : '');
-    s.setAttribute('aria-label', live ? r.to.join(', ') : L([['Kiri', 'Tengah', 'Kanan'], ['Left', 'Middle', 'Right']])[i]);
+    s.setAttribute('aria-label', live ? r.to.join(', ') : L([['Kiri', 'Tengah', 'Kanan'], ['Left', 'Middle', 'Right']])[i] + L([': mula main', ': start playing']));
     s.classList.toggle('right', (state === 'right' || state === 'wrong') && hit);
     s.classList.toggle('miss', (state === 'right' || state === 'wrong') && !hit);
   });
   const m = Math.round(secs * 25), s = secs.toFixed(1), T = $('#dashTitle'), S = $('#dashSub');
-  const metres = L([`Pada 90 km/j, kereta sudah bergerak ${nf(m)} meter.`, `At 90 km/h, your car has gone ${nf(m)} metres.`]);
-  if (state === 'idle') { T.textContent = L(['Sepantas mana anda membaca papan tanda?', 'How fast can you read a road sign?']); S.textContent = L(['Satu destinasi, tiga lorong, satu pilihan.', 'One destination, three lanes, one choice.']); }
-  if (state === 'play') { T.textContent = L([`Destinasi anda: ${goal}.`, `You’re going to ${goal}.`]); S.textContent = L(['Tekan papan tanda yang betul.', 'Tap the right sign.']); }
+  const metres = L([`Pada 90 km/j, kereta anda sudah bergerak ${nf(m)} meter.`, `At 90 km/h, your car has gone ${nf(m)} metres.`]);
+  if (state === 'idle') { T.textContent = L(['Jom main! Cari lorong anda.', 'Let’s play! Find your lane.']); S.textContent = L(['Seret kereta ke papan tanda yang betul, sepantas yang boleh.', 'Drag the car to the correct sign, as fast as you can.']); }
+  if (state === 'play') { T.textContent = L([`Destinasi anda: ${goal}.`, `You’re going to ${goal}.`]); S.textContent = L(['Seret kereta atau tekan papan tanda yang betul.', 'Drag the car, or tap the correct sign.']); }
   if (state === 'right') { T.textContent = L([`Betul! ${s} saat.`, `Correct! ${s} seconds.`]); S.textContent = metres; }
-  if (state === 'wrong') { const to = ROADS[order[pick]].to.join(' / '); T.textContent = L([`Salah lorong. Lorong itu ke ${to}.`, `Wrong lane. That goes to ${to}.`]); S.textContent = metres; }
+  if (state === 'wrong') { const to = ROADS[order[pick]].to.join(L([' dan ', ' and '])); T.textContent = L([`Salah lorong. Lorong itu ke ${to}.`, `Wrong lane. That goes to ${to}.`]); S.textContent = metres; }
   $('.clock').hidden = state !== 'play';
-  const b = $('#play'); b.hidden = state === 'play'; b.textContent = state === 'idle' ? L(['Mula', 'Start']) : L(['Cuba lagi', 'Try again']);
+  const b = $('#play'); b.hidden = state === 'play'; b.innerHTML = ico(state === 'idle' ? 'play' : 'repeat') + L(state === 'idle' ? ['Main sekarang', 'Play now'] : ['Main lagi', 'Play again']);
+  $('#carTip').textContent = state === 'play' ? L([`Ke ${goal}`, `To ${goal}`]) : L(['Seret saya ke papan tanda!', 'Drag me to a sign!']);
   $('#dashNext').hidden = state === 'play' || state === 'idle';
   camera();
 }
@@ -53,18 +54,68 @@ function clock() {
   $('#clockS').textContent = ((performance.now() - game.t0) / 1000).toFixed(1);
   game.raf = requestAnimationFrame(clock);
 }
-$('#play').onclick = () => {
+// A new round. Focus moves with the round so keyboard and screen reader users stay in it.
+function newRound(e) {
   const o = [0, 1, 2]; for (let i = 2; i; i--) { const j = Math.random() * (i + 1) | 0; [o[i], o[j]] = [o[j], o[i]]; }
   const all = ROADS.flatMap(r => r.to).filter(x => x !== game.goal);
   Object.assign(game, { state: 'play', order: o, goal: all[Math.random() * all.length | 0], pick: null, secs: 0 });
-  drawGame(); game.t0 = performance.now(); clock(); signs[0].focus({ preventScroll: true });
-};
-signs.forEach((s, i) => s.onclick = () => {
-  if (game.state !== 'play') return;
+  drawGame(); game.t0 = performance.now(); clock();
+  if (!e) return;
+  signs[0].focus({ preventScroll: true, focusVisible: e.detail === 0 });
+  // On short screens, bring the signs and the car into view together
+  if ($('.dash').getBoundingClientRect().bottom > innerHeight) scrollTo({ top: scrollY + signs[0].getBoundingClientRect().top - 104, behavior: calm.matches ? 'auto' : 'smooth' });
+}
+function choose(i, e) {
   game.secs = (performance.now() - game.t0) / 1000; game.pick = i;
   game.state = ROADS[game.order[i]].to.includes(game.goal) ? 'right' : 'wrong';
-  cancelAnimationFrame(game.raf); drawGame(); $('#play').focus({ preventScroll: true });
+  cancelAnimationFrame(game.raf); steer(); drawGame(); $('#play').focus({ preventScroll: true, focusVisible: !!e && e.detail === 0 });
+  if (game.state === 'right' && !calm.matches) { const b = signs[i].getBoundingClientRect(); window.sparks?.(b.left + b.width / 2, b.top + b.height / 2); }
+}
+$('#play').onclick = newRound;
+signs.forEach((s, i) => {
+  s.onclick = e => { if (game.state === 'play') choose(i, e); else if (game.state === 'idle') newRound(e); };
+  // With a mouse, the car leans towards the sign you are pointing at
+  s.onpointerenter = e => { if (e.pointerType === 'mouse' && game.state === 'play' && !hold) steer((i - 1) * 26, -10, .96, (i - 1) * 4); };
+  s.onpointerleave = () => { if (!hold) steer(); };
 });
+
+/* Driving the car by hand: it follows the pointer, gets smaller up the road, and lights up the sign it is heading for */
+const car = $('.hero .car'); let hold = null;
+function steer(x, y, size = 1, turn = 0) {
+  const c = car.style;
+  if (x === undefined) { c.translate = c.scale = c.rotate = ''; car.style.removeProperty('--s'); return; }
+  c.translate = `${x}px ${y}px`; c.scale = size; c.rotate = `${turn}deg`; c.setProperty('--s', size);
+}
+function aimAt(i) {
+  if (hold.aim === i) return; hold.aim = i;
+  signs.forEach((s, k) => s.classList.toggle('aim', k === i));
+  if (i === null) delete hero.dataset.aim; else { hero.dataset.aim = i; if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8); }
+}
+const centre = b => b.left + b.width / 2;
+car.onpointerdown = e => {
+  if (e.button || hold || (game.state !== 'idle' && game.state !== 'play')) return;
+  const c = car.getBoundingClientRect(), s = signs.map(x => x.getBoundingClientRect());
+  hold = { id: e.pointerId, x: e.clientX, y: e.clientY, last: e.clientX, turn: 0, aim: null, on: false, cx: centre(c), lanes: s.map(centre), up: Math.max(60, c.top - s[0].bottom + c.height * .5) };
+  car.setPointerCapture(e.pointerId);
+};
+car.onpointermove = e => {
+  if (!hold || e.pointerId !== hold.id) return;
+  let x = e.clientX - hold.x, y = e.clientY - hold.y;
+  if (!hold.on) { if (Math.hypot(x, y) < 6) return; hold.on = true; hero.classList.add('drag'); if (game.state === 'idle') newRound(); }
+  x = Math.min(hero.clientWidth - 36, Math.max(36, hold.cx + x)) - hold.cx; y = Math.min(22, Math.max(-hold.up, y));
+  hold.turn = hold.turn * .8 + Math.max(-14, Math.min(14, (e.clientX - hold.last) * 1.6)) * .2; hold.last = e.clientX;
+  const far = Math.max(0, -y / hold.up), at_ = hold.cx + x;
+  steer(x, y, 1 - .4 * far, hold.turn);
+  clearTimeout(hold.rest); hold.rest = setTimeout(() => { if (hold) { hold.turn = 0; car.style.rotate = '0deg'; } }, 90);   // straighten up when the hand stops
+  aimAt(far < .3 ? null : hold.lanes.reduce((best, l, i) => Math.abs(l - at_) < Math.abs(hold.lanes[best] - at_) ? i : best, 0));
+};
+const letGo = keep => e => {
+  if (!hold || e.pointerId !== hold.id) return;
+  const { on, aim } = hold; aimAt(null); hold = null; hero.classList.remove('drag');
+  if (keep && on && aim !== null) choose(aim); else { steer(); if (keep && !on && game.state === 'idle') newRound(); }
+};
+hero.ondragstart = e => e.preventDefault();   // otherwise the browser drags the road picture instead and cancels ours
+car.onpointerup = letGo(true); car.onpointercancel = letGo(false);
 addEventListener('resize', camera);
 redraw.push(drawGame);
 
@@ -78,11 +129,11 @@ const DRIVES = [
   { id: 'lane', poster: 'wrong', warn: 1, name: ['Tersalah lorong', 'In the wrong lane'], text: ['Laluan jingga memberi amaran lebih awal.', 'An orange path gives you early warning.'], steps: [
     [0, ['130 m', '130 m'], ['Lorong ini menuju ke Cheras.', 'This lane goes to Cheras.']],
     [6, ['50 m', '50 m'], ['Masuk ke tengah apabila selamat.', 'Move to the middle when safe.']],
-    [10, ['Sekarang', 'Now'], ['Kembali ke laluan yang betul.', 'You’re back on the right path.']]] },
+    [10, ['Sekarang', 'Now'], ['Anda kembali ke laluan yang betul.', 'You’re back on the right path.']]] },
   { id: 'toll', poster: 'toll', name: ['Menghampiri tol', 'Nearing a toll'], text: ['Lorong tol mengikut cara bayaran anda.', 'The toll lane matches how you pay.'], steps: [
     [0, ['500 m', '500 m'], ['Semak lorong tol lebih awal.', 'Check your toll lane early.']],
     [12, ['300 m', '300 m'], ['RFID? Ikut lorong tengah.', 'RFID? Take the centre lane.']],
-    [22, ['150 m', '150 m'], ['Perlahan dan kekal di lorong.', 'Slow down and stay in lane.']],
+    [22, ['150 m', '150 m'], ['Perlahankan kereta dan kekal di lorong.', 'Slow down and stay in lane.']],
     [31, ['Plaza tol', 'Toll plaza'], ['Ikut laluan biru ke plaza tol.', 'Follow the blue path through.']]] },
   { id: 'best', poster: 'simple', name: ['Memandu terus', 'Driving straight on'], text: ['Lorong yang lebih lancar dicadangkan.', 'The smoother lane is suggested for you.'], steps: [
     [0, ['1.5 km', '1.5 km'], ['Teruskan seperti biasa.', 'Carry on as usual.']],
@@ -188,20 +239,20 @@ const ROUTES = [
   { road: 'MRR2', km: 76, mins: 105, toll: 0, water: 0, at: 0, path: 'M70 250V292H510V160H560V92' }
 ];
 const VEH = [{ i: 'motorbike', n: ['Motosikal', 'Motorcycle'], max: 8, free: 1 }, { i: 'car', n: ['Kereta', 'Car'], max: 15 }, { i: 'van', n: ['SUV / MPV', 'SUV / MPV'], max: 25 }, { i: 'truck', n: ['Pikap', 'Pickup'], max: 40 }];
-const PREF = [{ i: 'gauge', n: ['Cepat', 'Fast'], o: [0, 1, 2] }, { i: 'piggy-bank', n: ['Kurang tol', 'Less toll'], o: [1, 2, 0] }, { i: 'ban', n: ['Tanpa tol', 'No toll'], o: [2, 1, 0] }];
+const PREF = [{ i: 'gauge', n: ['Cepat', 'Fast'], o: [0, 1, 2] }, { i: 'less-toll', n: ['Kurang tol', 'Less toll'], o: [1, 2, 0] }, { i: 'ban', n: ['Tanpa tol', 'No toll'], o: [2, 1, 0] }];
 const PRAY = [['Subuh', 355], ['Zohor', 793], ['Asar', 996], ['Maghrib', 1149], ['Isyak', 1224]];
 const plan = { v: 1, p: 0, leave: 1110, trips: 44, rain: false };
 const hm = m => m < 60 ? L([`${m} minit`, `${m} min`]) : L([`${m / 60 | 0} jam${m % 60 ? ` ${m % 60} minit` : ''}`, `${m / 60 | 0} h${m % 60 ? ` ${m % 60} min` : ''}`]);
-const at = m => { m = (m + 1440) % 1440; const h = m / 60 | 0; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${L([h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam', h < 12 ? 'AM' : 'PM'])}`; };
+const at = m => { m = (m + 1440) % 1440; const h = m / 60 | 0; return `${h % 12 || 12}${L(['.', ':'])}${String(m % 60).padStart(2, '0')} ${L([h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam', h < 12 ? 'AM' : 'PM'])}`; };
 const rm = x => 'RM' + x.toFixed(2);
-const I = { why: 'check', moon: 'moon-star', rain: 'umbrella', stop: 'square-parking', coin: 'coins' };
+const I = { why: 'check', moon: 'moon', rain: 'umbrella', stop: 'square-parking', coin: 'coins' };
 const fact = (i, t) => `<li>${ico(I[i])}<span>${t}</span></li>`;
 function solve() {
   const v = VEH[plan.v], toll = r => v.free ? 0 : r.toll, wet = r => plan.rain && r.water > v.max;
   const order = v.free ? PREF[0].o : PREF[plan.p].o, best = ROUTES[order.find(i => !wet(ROUTES[i]))], want = ROUTES[order[0]];
-  const why = best !== want ? L([`${want.road} dielakkan, air ${want.water} cm.`, `${want.road} skipped, ${want.water} cm of water.`])
+  const why = best !== want ? L([`${want.road} dielakkan kerana paras air ${want.water} cm.`, `${want.road} avoided because of ${want.water} cm of water.`])
     : best === ROUTES[0] ? L(['Laluan paling cepat untuk anda.', 'The fastest route for you.'])
-    : best === ROUTES[1] ? L(['Tol lebih rendah, masa munasabah.', 'Lower toll, reasonable time.']) : L(['Tiada tol di laluan ini.', 'No tolls on this route.']);
+    : best === ROUTES[1] ? L(['Tol lebih rendah, masa yang munasabah.', 'A lower toll and a reasonable time.']) : L(['Tiada tol di laluan ini.', 'No tolls on this route.']);
   const pr = PRAY.filter(p => p[1] >= plan.leave && p[1] <= plan.leave + best.mins).map(p => ({ name: p[0], t: p[1], km: Math.max(1, Math.round(best.km * (p[1] - plan.leave) / best.mins)) }));
   // monthly trade-off against the fastest route, or the cheapest one if this is the fastest
   const other = best === ROUTES[0] ? ROUTES.filter(r => !wet(r)).sort((a, b) => toll(a) - toll(b) || a.mins - b.mins)[0] : ROUTES[0];
@@ -209,15 +260,15 @@ function solve() {
   let month = '';
   if (v.free) month = L(['Tiada tol untuk motosikal.', 'No toll for motorcycles.']);
   else if (other !== best && money) month = best === ROUTES[0]
-    ? L([`${other.road} jimat ${rm(money)} sebulan, tambah ${h} jam.`, `${other.road} saves ${rm(money)} a month, adds ${h} hours.`])
-    : L([`Jimat ${rm(money)} sebulan, tambah ${h} jam.`, `Saves ${rm(money)} a month, adds ${h} hours.`]);
+    ? L([`${other.road} menjimatkan ${rm(money)} sebulan, tetapi masa bertambah ${h} jam.`, `${other.road} saves ${rm(money)} a month but adds ${h} hours.`])
+    : L([`Menjimatkan ${rm(money)} sebulan, tetapi masa bertambah ${h} jam.`, `Saves ${rm(money)} a month but adds ${h} hours.`]);
   return { v, toll, wet, best, why, pr, month };
 }
 function planText() {
   const { best, toll, why, pr, month } = solve();
   return [L(['Rancangan TuJu ke One Utama', 'TuJu plan to One Utama']), `${best.road}: ${hm(best.mins)}, ${best.km} km, ${toll(best) ? rm(toll(best)) : L(['tanpa tol', 'no toll'])}`,
     L([`Bertolak ${at(plan.leave)}, tiba ${at(plan.leave + best.mins)}`, `Leave ${at(plan.leave)}, arrive ${at(plan.leave + best.mins)}`]), why, ...pr.map(p => L([`${p.name} ${at(p.t)}, sekitar km ${p.km}`, `${p.name} ${at(p.t)}, around km ${p.km}`])), month,
-    L(['(Data contoh)', '(Sample data)'])].filter(Boolean).join('\n');
+    L(['(Angka ialah ilustrasi)', '(Illustrative figures)'])].filter(Boolean).join('\n');
 }
 function drawPlan() {
   const { v, toll, wet, best, why, pr, month } = solve(), rows = [...ROUTES].sort((a, b) => (a === best) - (b === best));
@@ -229,7 +280,7 @@ function drawPlan() {
   facts.push(fact('stop', L(['R&R USJ ada 42 petak kosong.', 'R&R USJ has 42 free spaces.'])));
   if (month) facts.push(fact('coin', month));
   $('#planOut').innerHTML = `
-  <svg class="map" viewBox="0 14 640 292" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${L([`Peta contoh, laluan ${best.road} dipilih`, `Sample map, ${best.road} selected`])}">
+  <svg class="map" viewBox="0 14 640 292" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${L([`Peta laluan, ${best.road} dipilih`, `Route map, ${best.road} selected`])}">
     <g class="st"><path d="M0 48H640M0 120H640M0 224H640M130 0V340M240 0V340M390 0V340M480 0V340M600 0V340"/></g><path d="M-10 320C120 300 180 330 300 322S520 250 650 270" fill="none" stroke="#b4d8f5" stroke-width="26"/>
     ${rows.map(r => `<path class="rt${r === best ? ' on' : ''}${wet(r) ? ' bad' : ''}" d="${r.path}"/>`).join('')}
     <circle cx="70" cy="250" r="13" fill="#fff" stroke="#0862cf" stroke-width="7"/><path d="M560 98c-22-26-25-34-25-44a25 25 0 0 1 50 0c0 10-3 18-25 44z" fill="#0d2c54"/><circle cx="560" cy="54" r="9" fill="#fff"/>
@@ -239,7 +290,7 @@ function drawPlan() {
   <ul class="opts">${ROUTES.map(r => `<li><b>${r.road}</b><span>${hm(r.mins)}</span><span>${toll(r) ? rm(toll(r)) : L(['Tanpa tol', 'No toll'])}</span><span class="${r === best ? 'on' : wet(r) ? 'no' : ''}">${r === best ? L(['Dicadangkan', 'Suggested']) : wet(r) ? L([`Air ${r.water} cm`, `${r.water} cm deep`]) : plan.rain && !r.water ? L(['Tiada air', 'No water']) : ''}</span></li>`).join('')}</ul>
   <ul class="facts">${facts.join('')}</ul>
   <div class="pact"><button class="btn small" type="button" id="pCopy">${ico('copy')}${L(['Salin', 'Copy'])}</button><a class="btn small line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(planText())}"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a></div>
-  <p class="sample">${L(['Contoh sahaja, bukan untuk perjalanan sebenar.', 'Sample only, not for a real trip.'])}</p></div>`;
+  <p class="sample">${L(['Angka ialah ilustrasi. Semak keadaan jalan sebelum bertolak.', 'Figures are illustrative. Check road conditions before you leave.'])}</p></div>`;
   $('#planOut').dataset.road = best.road; if (window.drawRoute) drawRoute(best.road);
   $('#pCopy').onclick = () => copy(planText(), L(['Rancangan disalin', 'Plan copied']));
 }
@@ -260,30 +311,30 @@ const BETA = ['Beta', 'Beta'], SOON = ['Akan datang', 'Soon'];
 const FEATS = [   // category, screen, name, one line, badge, icon
   [0, 'toll', ['Lorong tol', 'Toll lanes'], ['Lorong dipilih mengikut cara bayaran anda.', 'The lane matches the way you pay.'], 0, 'ticket'],
   [0, 'routes', ['Bandingkan laluan', 'Compare routes'], ['Masa, jarak dan tol bagi tiga laluan.', 'Time, distance and toll for three routes.'], 0, 'route'],
-  [0, 'flood', ['Elak banjir', 'Flood-safe routes'], ['Laluan yang sesuai dengan kenderaan anda.', 'Routes that suit the vehicle you drive.'], 0, 'waves'],
-  [0, 'event', ['Penutupan jalan', 'Road closures'], ['Lihat jalan ditutup dan laluan alternatif.', 'See closed roads and the way around.'], 0, 'traffic-cone'],
+  [0, 'flood', ['Elakkan banjir', 'Flood-safe routes'], ['Laluan yang sesuai dengan kenderaan anda.', 'Routes that suit the vehicle you drive.'], 0, 'waves'],
+  [0, 'event', ['Penutupan jalan', 'Road closures'], ['Lihat jalan yang ditutup dan laluan alternatif.', 'See closed roads and the way around.'], 0, 'traffic-cone'],
   [0, 'cameras', ['Kamera dan CCTV', 'Cameras and CCTV'], ['Semak kamera AES dan keadaan trafik.', 'Check AES cameras and live traffic views.'], 0, 'cctv'],
-  [1, 'lane', ['Panduan lorong 3D', '3D lane guidance'], ['Lorong anda bertanda biru dari 600 meter.', 'Your lane turns blue from 600 metres.'], 0, 'split'],
+  [1, 'lane', ['Panduan lorong 3D', '3D lane guidance'], ['Lorong anda bertanda biru dari jarak 600 meter.', 'Your lane turns blue from 600 metres.'], 0, 'split'],
   [1, 'signs', ['Papan tanda sebenar', 'Real road signs'], ['Papan tanda lebuh raya muncul pada skrin.', 'The highway sign appears on your screen.'], 0, 'signpost'],
-  [1, 'wrong', ['Amaran salah lorong', 'Wrong lane alert'], ['Laluan bertukar jingga sebagai amaran.', 'The path turns orange to warn you.'], 0, 'triangle-alert'],
+  [1, 'wrong', ['Amaran salah lorong', 'Wrong-lane alert'], ['Laluan bertukar jingga sebagai amaran.', 'The path turns orange to warn you.'], 0, 'triangle-alert'],
   [1, 'level', ['Jalan bertingkat', 'Stacked roads'], ['Pilih jejambat atau jalan di bawahnya.', 'Choose the flyover or the road below.'], 0, 'layers-2'],
   [1, 'simple', ['Mod Ringkas', 'Simple Mode'], ['Hanya maklumat penting pada skrin.', 'Only the essentials stay on screen.'], 0, 'feather'],
   [2, 'alerts', ['Amaran di hadapan', 'Alerts ahead'], ['Bonggol, haiwan, kemalangan dan kamera.', 'Speed bumps, animals, accidents and cameras.'], 0, 'bell-ring'],
-  [2, 'report', ['Lapor kejadian', 'Report an incident'], ['Sembilan butang besar, satu ketikan sahaja.', 'Nine big buttons, just one tap.'], 0, 'megaphone'],
+  [2, 'report', ['Laporkan kejadian', 'Report an incident'], ['Sembilan butang besar, satu ketikan sahaja.', 'Nine big buttons, just one tap.'], 0, 'megaphone'],
   [2, 'shelter', ['Tempat berteduh', 'Rain shelter'], ['Hentian motosikal sebelum kawasan hujan.', 'Motorcycle stops before the rain starts.'], 0, 'umbrella'],
   [2, 'assist', ['Bantuan kereta rosak', 'Breakdown assist'], ['Cari peronda lebuh raya yang terdekat.', 'Find the nearest highway patrol.'], SOON, 'wrench'],
   [3, 'stops', ['Parkir R&R', 'R&R parking'], ['Semak petak kosong sebelum anda singgah.', 'Check free spaces before you pull in.'], 0, 'square-parking'],
   [3, 'rnr', ['Kemudahan R&R', 'R&R facilities'], ['Surau, tandas, makanan dan minyak.', 'Surau, toilets, food and fuel.'], 0, 'utensils'],
   [3, 'ev', ['Pengecasan EV', 'EV charging'], ['Bandingkan harga DC, AC dan anggaran kos.', 'Compare DC, AC and estimated cost.'], 0, 'plug-zap'],
-  [3, 'prayer', ['Waktu solat', 'Prayer times'], ['Rancang hentian untuk solat dan berbuka.', 'Plan your stop for prayer and iftar.'], 0, 'moon-star'],
+  [3, 'prayer', ['Waktu solat', 'Prayer times'], ['Rancang hentian untuk solat dan berbuka puasa.', 'Plan your stop for prayer and iftar.'], 0, 'moon'],
   [3, 'parking', ['Lokasi parkir', 'Saved parking'], ['Simpan aras dan nombor petak kereta.', 'Save your level and bay number.'], 0, 'map-pin'],
   [3, 'explore', ['Teroka tempat', 'Explore places'], ['Tempat makan, tarikan dan penginapan.', 'Places to eat, see and stay.'], 0, 'compass'],
   [4, 'rides', ['Tambang e-hailing', 'E-hailing fares'], ['Bandingkan anggaran sebelum menempah.', 'Compare estimates before you book.'], 0, 'car-taxi-front'],
   [4, 'driver', ['Jejak pemandu', 'Track your driver'], ['Lihat lokasi dan hantar mesej.', 'See where they are and message them.'], 0, 'message-circle'],
-  [4, 'mrt', ['MRT berdekatan', 'MRT near you'], ['Tren seterusnya dan parkir stesen.', 'Next trains and station parking.'], BETA, 'train-front'],
+  [4, 'mrt', ['MRT berdekatan', 'MRT near you'], ['Tren seterusnya dan parkir di stesen.', 'Next trains and station parking.'], BETA, 'train-front'],
   [5, 'rewards', ['TuJu Rewards', 'TuJu Rewards'], ['Kumpul mata dan tebus ganjaran.', 'Collect points and redeem rewards.'], 0, 'gift'],
-  [5, 'voice', ['Panduan suara', 'Voice guidance'], ['Pilih Bahasa Melayu atau Inggeris.', 'Choose Malay or English.'], 0, 'audio-lines'],
-  [5, 'night', ['Siang dan malam', 'Day and night'], ['Tukar tema, gaya peta dan kenderaan.', 'Change the theme, map and vehicle.'], 0, 'sun-moon'],
+  [5, 'voice', ['Panduan suara', 'Voice guidance'], ['Pilih Bahasa Melayu atau Bahasa Inggeris.', 'Choose Malay or English.'], 0, 'audio-lines'],
+  [5, 'night', ['Siang dan malam', 'Day and night'], ['Tukar tema, gaya peta dan ikon kenderaan.', 'Change the theme, map style and vehicle icon.'], 0, 'sun-moon'],
   [5, 'places', ['Sejarah lokasi', 'Location history'], ['Lihat, jeda atau padam bila-bila masa.', 'View, pause or delete it any time.'], 0, 'history'],
   [5, 'feedback', ['Maklum balas', 'Feedback'], ['Hantar cadangan, gambar atau video.', 'Send ideas, photos or videos.'], 0, 'star'],
   [5, 'themes', ['Tema aplikasi', 'App themes'], ['Rainforest, Batik Gold dan lagi.', 'Rainforest, Batik Gold and more.'], SOON, 'palette']
@@ -316,7 +367,7 @@ redraw.push(drawFeats);
 
 /* ---------- 5. rewards ---------- */
 const GIFTS = [
-  { id: 'BTL', n: ['Botol air TuJu', 'TuJu water bottle'], c: 3500 }, { id: 'TOT', n: ['Beg tote TuJu', 'TuJu tote bag'], c: 2000 }, { id: 'BDG', n: ['Lencana TuJu', 'TuJu badge'], c: 300 }, { id: 'LYD', n: ['Lanyard TuJu', 'TuJu lanyard'], c: 800 }, { id: 'PLN', n: ['Planner 2027', '2027 planner'], c: 2500 },
+  { id: 'BTL', n: ['Botol air TuJu', 'TuJu water bottle'], c: 3500 }, { id: 'TOT', n: ['Beg tote TuJu', 'TuJu tote bag'], c: 2000 }, { id: 'BDG', n: ['Lencana TuJu', 'TuJu badge'], c: 300 }, { id: 'LYD', n: ['Lanyard TuJu', 'TuJu lanyard'], c: 800 }, { id: 'PLN', n: ['Perancang 2027', '2027 planner'], c: 2500 },
   { b: 'ZUS', w: 68, brand: 'ZUS Coffee', n: ['Latte', 'Latte'], c: 200 },
   { b: 'TEA', w: 127, brand: 'Tealive', n: ['Teh susu', 'Milk tea'], c: 600 },
   { b: 'SBX', w: 67, brand: 'Starbucks', n: ['Grande', 'Grande'], c: 1200 },
@@ -355,7 +406,7 @@ $('#rwTabs').onclick = e => {
 const TIERS = [
   { n: 'Explorer', xp: 0, c: '#0862cf', p: [['coins', 'Mata bagi setiap perjalanan', 'Points for every trip'], ['megaphone', 'Mata bagi laporan R&R', 'Points for R&R updates'], ['ticket', 'Tebus baucar dan barangan', 'Redeem vouchers and gifts']] },
   { n: 'Navigator', xp: 2000, c: '#6543ac', need: [100, 20], p: [['clock', 'Akses awal kepada ganjaran', 'Early access to rewards'], ['coins', 'Kempen mata bonus', 'Bonus point campaigns'], ['check', 'Semua manfaat Explorer', 'Every Explorer perk']] },
-  { n: 'Trailblazer', xp: 5000, c: '#895019', need: [500, 50], p: [['gift', 'Ganjaran eksklusif', 'Exclusive rewards'], ['star', 'Keutamaan menebus', 'First chance to redeem'], ['check', 'Semua manfaat Navigator', 'Every Navigator perk']] }
+  { n: 'Trailblazer', xp: 5000, c: '#895019', need: [500, 50], p: [['gift', 'Ganjaran eksklusif', 'Exclusive rewards'], ['star', 'Keutamaan untuk menebus', 'First chance to redeem'], ['check', 'Semua manfaat Navigator', 'Every Navigator perk']] }
 ];
 const xpIn = $('#fXp'), tierBox = $('#tier'); let tierNow = -1, xpRun = null;
 function drawTier() {

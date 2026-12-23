@@ -48,6 +48,7 @@
     ['.next', 'li', { scale: [.8, 1], translate: ['0 50px', '0 0'] }, SOFT, 1200, 130],
     ['.next', '.nx', { scale: [0, 1], rotate: ['-14deg', '0deg'] }, POP, 1300, 130, 250],
     ['.news', '.news-txt,.news-act', { scale: [.88, 1], translate: ['0 40px', '0 0'] }, SOFT, 1200, 120],
+    ['.news', '.ms', { scale: [.6, 1], translate: ['0 34cqw', '0 0'] }, POP, 1500, 150, 300],
     ['.rels', '.rel', { scale: [.9, 1], translate: ['0 60px', '0 0'] }, SOFT, 1200, 90],
     ['.rels', '.rel-sign', { scale: [0, 1], rotate: ['-10deg', '0deg'] }, POP, 1300, 90, 250],
     ['.faq', 'details', { translate: ['40px 0', '0 0'] }, SOFT, 1100, 70],
@@ -78,6 +79,7 @@
   });
 
   const drop = (cls, bg) => { const d = document.createElement('i'); d.className = cls; if (bg) d.style.background = bg; document.body.append(d); return d; };
+  window.sparks = sparks;
   function sparks(x, y, hues = ['#ffc91f', '#0a7cf0', '#ff5c9d', '#1fb56b', '#fff']) {
     if (!x && !y) return;                       // pressed from the keyboard
     for (let i = 0; i < 14; i++) {

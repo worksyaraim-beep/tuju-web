@@ -1,6 +1,6 @@
 /* Scroll-led moments: the opening statement, the pinned drive and the growing film. */
 (() => {
-  const SAY = ['Pada 90 km/j, satu saat ialah 25 meter. TuJu tunjukkan lorong anda dari 600 meter.', 'At 90 km/h, one second is 25 metres. TuJu shows your lane from 600 metres away.'];
+  const SAY = ['Pada 90 km/j, satu saat bersamaan dengan 25 meter. TuJu menunjukkan lorong anda dari jarak 600 meter.', 'At 90 km/h, one second is 25 metres. TuJu shows your lane from 600 metres away.'];
   const say = $('#say'), beats = $('#beats'), story = $('#story'), pin = $('.pin'), phone = $('.pin .phone'), film = $('#film');
   const reel = $('#reel'), pen = reel.getContext('2d'), FPS = 4, TOTAL = 108, STEPS = DRIVES[0].steps;
   // [scroll position, second in the recording]: gives every distance a fair share of the scroll

@@ -5,20 +5,20 @@
   const NOTES = {
     routes: [
       [.45, 'route', ['Tiga pilihan laluan', 'Three ways to go'], ['Cepat, kurang tol atau tanpa tol.', 'Fastest, less toll or no toll.']],
-      [.555, 'clock', ['Kelewatan 8 minit', 'An 8 minute delay'], ['Merah menandakan jalan perlahan.', 'Red marks the slow part.']],
+      [.555, 'clock', ['Kelewatan 8 minit', 'An 8-minute delay'], ['Merah menandakan trafik perlahan.', 'Red marks slow traffic.']],
       [.665, 'cctv', ['Di sepanjang laluan', 'Along the way'], ['Lampu isyarat, kamera, hujan.', 'Traffic lights, cameras and rain.']]],
     toll: [
       [.13, 'milestone', ['Plaza tol 500 m lagi', 'Toll plaza in 500 m'], ['Masih sempat menukar lorong.', 'Time to change lanes.']],
-      [.24, 'credit-card', ['Lorong ikut cara bayaran', 'Lanes by payment'], ['Touch ’n Go, RFID atau kad.', 'Touch ’n Go, RFID or card.']],
-      [.4, 'navigation', ['Ikut jalur biru', 'Follow the blue lane'], ['Lorong tengah untuk RFID.', 'The centre lane is for RFID.']]],
+      [.24, 'credit-card', ['Lorong mengikut bayaran', 'Lanes by payment'], ['Touch ’n Go, RFID atau kad.', 'Touch ’n Go, RFID or card.']],
+      [.4, 'navigation', ['Ikut laluan biru', 'Follow the blue lane'], ['Lorong tengah untuk RFID.', 'The centre lane is for RFID.']]],
     stops: [
-      [.4, 'utensils', ['Tapis ikut keperluan', 'Filter by need'], ['Kurang sesak atau kemudahan.', 'Low crowd or facilities.']],
+      [.4, 'utensils', ['Tapis mengikut keperluan', 'Filter by need'], ['Mengikut kesesakan atau kemudahan.', 'By crowd or by facilities.']],
       [.5, 'square-parking', ['59 petak kosong', '59 free spaces'], ['Di R&R USJ, 7 minit lagi.', 'At R&R USJ, 7 minutes away.']],
       [.65, 'triangle-alert', ['Semakin penuh', 'Filling up'], ['R&R Seremban tinggal 37 petak.', 'R&R Seremban has 37 left.']]],
     rides: [
       [.49, 'repeat', ['Memandu atau e-hailing', 'Drive or ride'], ['Tukar pada skrin yang sama.', 'Switch on the same screen.']],
       [.58, 'car-taxi-front', ['Tempah terus', 'Book directly'], ['Tanpa keluar dari TuJu.', 'Without leaving TuJu.']],
-      [.69, 'tag', ['Bermula RM15', 'From RM15'], ['Tiga anggaran untuk dibanding.', 'Three estimates to compare.']]],
+      [.69, 'tag', ['Bermula RM15', 'From RM15'], ['Tiga anggaran untuk dibandingkan.', 'Three estimates to compare.']]],
     rewards: [
       [.21, 'coins', ['Baki 24,500 mata', '24,500 points'], ['Sentiasa di bahagian atas.', 'Always at the top.']],
       [.36, 'coffee', ['Kopi, 200 mata', 'Coffee, 200 points'], ['ZUS Latte, panas atau sejuk.', 'ZUS Latte, hot or iced.']],

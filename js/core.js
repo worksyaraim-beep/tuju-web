@@ -64,10 +64,11 @@ $('#newsF').onsubmit = e => {
   e.preventDefault();
   const f = e.target, box = $('#newsE'), m = $('#newsM'), v = box.value.trim(), bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   box.setAttribute('aria-invalid', bad);
-  m.innerHTML = bad ? `<span>${L(v ? ['Semak semula e-mel anda, contohnya nama@mel.com.', 'Check your email, for example nama@mel.com.'] : ['Masukkan e-mel anda dahulu.', 'Enter your email first.'])}</span>` : '';
+  m.innerHTML = bad ? `<span>${L(v ? ['Semak semula e-mel anda, contohnya nama@contoh.com.', 'Check your email, for example name@example.com.'] : ['Masukkan e-mel anda dahulu.', 'Enter your email first.'])}</span>` : '';
   if (bad) { box.focus(); if (!calm.matches) f.animate({ translate: ['0', '-9px', '7px', '-4px', '0'] }, { duration: 420 }); return; }
-  f.reset(); f.hidden = true; const ok = $('#newsOk'); ok.hidden = false; ok.focus({ preventScroll: true });
+  f.reset(); f.hidden = true; $('#berita').classList.add('sent'); const ok = $('#newsOk'); ok.hidden = false; ok.focus({ preventScroll: true });
+  if (!calm.matches) setTimeout(() => { const r = $('.m-seal').getBoundingClientRect(); if (r.top > 0 && r.top < innerHeight) window.sparks?.(r.left + r.width / 2, r.top + r.height / 2); }, 1650);
   if (!calm.matches) ok.animate({ scale: [.8, 1], opacity: [0, 1] }, { duration: 1000, easing: window.SPRING || 'ease-out' });
 };
 $('#newsE').oninput = e => { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.removeAttribute('aria-invalid'); $('#newsM').textContent = ''; } };
-redraw.push(() => { $('#newsM').textContent = ''; $('#newsE').removeAttribute('aria-invalid'); });
+redraw.push(() => { $('#newsE').placeholder = L(['E-mel anda', 'Your email']); $('#newsM').textContent = ''; $('#newsE').removeAttribute('aria-invalid'); });
