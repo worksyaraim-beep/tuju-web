@@ -1,7 +1,7 @@
 /* Scroll-led moments: the opening statement, the pinned drive and the growing film. */
 (() => {
   const SAY = ['Pada 90 km/j, satu saat ialah 25 meter. TuJu tunjukkan lorong anda dari 600 meter.', 'At 90 km/h, one second is 25 metres. TuJu shows your lane from 600 metres away.'];
-  const say = $('#say'), beats = $('#beats'), story = $('#story'), phone = $('.pin .phone'), film = $('#film');
+  const say = $('#say'), beats = $('#beats'), story = $('#story'), pin = $('.pin'), phone = $('.pin .phone'), film = $('#film');
   const reel = $('#reel'), pen = reel.getContext('2d'), FPS = 4, TOTAL = 108, STEPS = DRIVES[0].steps;
   // [scroll position, second in the recording]: gives every distance a fair share of the scroll
   const MAP = [[0, 0], [.08, 0], [.36, 11.5], [.6, 20], [.8, 24.5], [.96, 26.75], [1, 26.75]];
@@ -31,7 +31,8 @@
     const lit = clamp((vh * .82 - top.top) / (vh * .42 + top.height * .6)) * words.length;
     for (let i = 0; i < words.length; i++) words[i].classList.toggle('lit', i < lit);
 
-    const r = story.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh));
+    const r = story.getBoundingClientRect(); story.classList.toggle('done', r.bottom < pin.offsetHeight + 22);   // unpin once it is over
+    const p = clamp(-r.top / (r.height - vh));
     const k = MAP.findIndex(m => m[0] >= p), [p1, t1] = MAP[Math.max(1, k)], [p0, t0] = MAP[Math.max(1, k) - 1];
     const t = t0 + (t1 - t0) * (p1 > p0 ? (p - p0) / (p1 - p0) : 0);
     want = Math.min(TOTAL - 1, Math.floor(t * FPS + .01)); draw();

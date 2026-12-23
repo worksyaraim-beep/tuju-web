@@ -2,7 +2,7 @@
    stops where it can be read, then passes overhead. */
 (() => {
   // Expected quarters. The countdown runs to the last day of each one.
-  const DUE = ['2027-03-31', '2027-06-30', '2027-09-30'];
+  const DUE = ['2027-03-31', '2027-06-30', '2027-09-30', '2027-12-31'];
   const days = DUE.map(d => Math.max(0, Math.ceil((new Date(d + 'T23:59:59+08:00') - Date.now()) / 864e5)));
 
   const trip = $('.trip'), pin = $('.trip-pin'), stage = $('.stage', trip), car = $('.car', trip), road = $('.road', trip);
@@ -11,7 +11,7 @@
 
   function hud(i) {
     shown = i; const g = gates[i];
-    $('#tdTitle').textContent = `TuJu ${$('.gate-v', g).textContent}: ${$('h2', g).textContent}`;
+    $('#tdTitle').textContent = `${$('.gate-v', g).textContent}: ${$('h2', g).textContent}`;
     $('#tdSub').textContent = $('.gate-date', g).textContent;
     next.innerHTML = i < gates.length - 1 || now < i - .3 ? L(['Pandu', 'Drive']) : L(['Versi lepas', 'Past versions']);
   }
@@ -61,7 +61,7 @@
     if (Math.abs(to - now) < .0008) { now = to; frame = 0; } else frame = requestAnimationFrame(step);
     draw();
   }
-  const go = () => { if (!frame) frame = requestAnimationFrame(step); };
+  const go = () => { if (live && !frame) frame = requestAnimationFrame(step); };
 
   let glide = 0;
   function drive(y) {
@@ -71,20 +71,27 @@
   }
   ['wheel', 'touchstart'].forEach(n => addEventListener(n, () => cancelAnimationFrame(glide), { passive: true }));
 
-  if (calm.matches) { shown = 0; }                                      // signs stay in a plain list
-  else {
-    trip.classList.add('live'); measure(); now = aim(); draw();
+  // Signs stay in a plain list when motion is off or the screen is too short (a phone on its side)
+  const flat = matchMedia('(max-height:500px)'); let live = false;
+  function mode() {
+    if (document.activeElement?.matches('input')) return;             // a keyboard opening is not a short screen
+    const on = !calm.matches && !flat.matches; if (on === live) return; live = on;
+    trip.classList.toggle('live', on); trip.classList.remove('done');
+    if (on) { measure(); now = aim(); draw(); } else [title, ...gates].forEach(e => e.removeAttribute('style'));
+  }
+  mode(); flat.addEventListener('change', mode); calm.addEventListener('change', mode);
+  {
     addEventListener('scroll', go, { passive: true });
     // Unpin once the drive is over, so nothing of it is left at the edge of the screen
-    const free = () => trip.classList.toggle('done', trip.getBoundingClientRect().bottom < pin.offsetHeight + 22);
+    const free = () => trip.classList.toggle('done', live && trip.getBoundingClientRect().bottom < pin.offsetHeight + 22);
     addEventListener('scroll', free, { passive: true }); addEventListener('resize', free); free();
-    new ResizeObserver(() => { measure(); draw(); }).observe(pin);
-    document.fonts.ready.then(() => { measure(); draw(); });
+    new ResizeObserver(() => { if (live) { measure(); draw(); } }).observe(pin);
+    document.fonts.ready.then(() => { if (live) { measure(); draw(); } });
     next.onclick = () => {
       const to = gates.findIndex((g, i) => i > aim() + .1), top = trip.offsetTop, run = trip.offsetHeight - pin.offsetHeight;
       drive(to < 0 ? $('#sejarah').offsetTop : top + run * (to - START) / (END - START));
     };
-    redraw.push(() => hud(Math.max(0, shown)), draw);
+    redraw.push(() => { if (live) { hud(Math.max(0, shown)); measure(); draw(); } });
   }
 
   // Filter the history: everything, only new, only fixed

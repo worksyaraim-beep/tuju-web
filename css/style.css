@@ -829,7 +829,7 @@ body{position:relative}
 .gate h2{font-size:clamp(23px,2.2vw,30px);line-height:1.1;letter-spacing:-.035em}
 .gate ul{display:grid;gap:7px;margin-top:12px}.gate li{display:flex;align-items:center;gap:10px;font-size:16.5px;line-height:1.3;color:#e9f7ef}.gate .ic{width:21px;height:21px;flex:none}
 /* driving: on when the script runs and motion is allowed */
-.trip.live{height:460vh}
+.trip.live{height:580vh}
 .live .trip-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;padding:0;overflow:clip}
 .live .stage{display:block}.live .trip-dash{display:flex}
 .live .trip-title{position:absolute;z-index:12;left:var(--pad);right:var(--pad);top:clamp(104px,17svh,190px)}
@@ -875,5 +875,37 @@ body{position:relative}
 .live.done .trip-pin{position:absolute;top:auto;bottom:0;left:0;right:0}
 /* Safari tints its toolbars from pinned elements it can touch at the screen edge, and keeps that tint for the rest of the page.
    So on phones the scene stays 24px clear of the edges; its two colour shadows fill the gap and carry on behind the toolbars. */
-@media(max-width:860px){.live:not(.done) .trip-pin{top:24px}.live .trip-pin{height:calc(100svh - 48px);min-height:512px;pointer-events:none}.live:not(.done) .trip-dash{pointer-events:auto}}
-@media(max-width:860px){.live:not(.done) .trip-pin{box-shadow:0 -200px 0 #0a6fe0,0 200px 0 #2a2e35}}
+@media(max-width:860px),(hover:none){.live:not(.done) .trip-pin{top:24px}.live .trip-pin{height:calc(100svh - 48px);min-height:0;pointer-events:none}.live:not(.done) .trip-dash{pointer-events:auto}}
+@media(max-width:860px),(hover:none){.live:not(.done) .trip-pin{box-shadow:0 -200px 0 #0a6fe0,0 200px 0 #2a2e35}}
+
+/* ==== v21: Android and Huawei, newsletter, Instagram ==== */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.next .n-shop .nx{background:none;box-shadow:none}.next .n-shop .nx img{width:auto;height:76px}
+.gate li img{flex:none;width:21px;height:21px;object-fit:contain}
+@media(min-width:861px){.next ul{grid-template-columns:repeat(6,1fr)}.next li{grid-column:span 2}.next .n-shop{grid-column:span 3}}
+@media(max-width:860px){.next .n-shop .nx img{height:58px}}
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 56px;align-items:center;margin-top:56px;padding:40px 44px;border-radius:var(--r1);background:rgba(255,255,255,.78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),var(--lift)}
+.news h3{font-size:clamp(25px,2.6vw,34px);line-height:1.12;letter-spacing:-.035em}.news-txt p{margin-top:10px;font-size:17px;line-height:1.5;color:#31496a}
+.news-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.news form{display:flex;gap:10px;flex:1 1 100%}.news [hidden]{display:none}
+.news label{position:relative;flex:1;min-width:0;display:block}.news label x-i{position:absolute;left:17px;top:50%;translate:0 -50%;display:flex;color:var(--deep);pointer-events:none}.news label .ic{width:20px;height:20px}
+.news input{width:100%;min-height:50px;padding:0 14px 0 45px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:500 16px/1.2 var(--body);box-shadow:inset 0 0 0 1.5px #8ba6c4;transition:box-shadow .25s}
+.news input::placeholder{color:#5b7391}.news input:focus{outline:0;box-shadow:inset 0 0 0 2.5px var(--deep)}.news input[aria-invalid=true]{box-shadow:inset 0 0 0 2.5px var(--warn-ink)}
+.news-err{flex-basis:100%;font-size:15px;color:var(--warn-ink);font-weight:600}.news-err:empty{display:none}
+.news-ok{flex:1 1 100%;min-height:50px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:16.5px;line-height:1.4;color:var(--good);outline:0}.news-ok .ic{flex:none;width:26px;height:26px}
+.news small{flex:1 1 200px;font-size:14px;line-height:1.5;color:#3f587a}
+.foot-ig{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;color:#fff;font-weight:600;text-decoration:none}.foot-ig .ic{width:22px;height:22px}.foot-ig:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.news{grid-template-columns:1fr;gap:20px;padding:30px 22px;margin-top:40px;text-align:center}.news-act{justify-content:center}.news form{flex:1 1 100%}.news-ok{justify-content:center;text-align:left}}
+@media(max-width:400px){.gate-face{gap:13px}.gate-v{font-size:46px}}
+/* The junction scene on the home page keeps clear of the screen edges too, for the same reason as the drive */
+.story{position:relative}.story.done .pin{position:absolute;top:auto;bottom:0;left:0;right:0}
+@media(max-width:860px),(hover:none){.story:not(.done) .pin{top:24px}.pin{height:calc(100svh - 48px);pointer-events:none}}
+@media(max-width:860px),(hover:none){.pin{overflow-x:clip;overflow-y:visible}}
+@media(max-width:1080px){.dots button{min-width:24px}}
+.faq p a{display:inline-block;padding:3px 0}
+/* Phones on their side: the distance and the phone sit next to each other */
+@media(max-height:500px) and (orientation:landscape){.pin{align-items:center}.pin .phone{--ph:calc(100svh - 118px);margin:58px auto 0}
+ .beat{inset:58px 0 0;grid-template-columns:1fr 1fr;column-gap:calc((100svh - 118px)*.46 + 56px);justify-items:start;align-items:center;text-align:left}.beat b{justify-self:end;font-size:54px}.beat p{font-size:19px;max-width:17ch}}
+.trip:not(.live) .trip-title p{display:none}
+@media(max-width:360px){.film-tabs button{padding:10px 9px;gap:5px}.film-tabs b{font-size:14px}.film-tabs span{font-size:13px}.pact .btn{padding-inline:12px;gap:6px;font-size:14.5px}.segs button{letter-spacing:-.03em;font-size:12.5px}}
+@media(max-width:360px){.pact{grid-template-columns:auto auto}.pact .btn{padding-inline:9px}.segs button{white-space:normal;line-height:1.15}}
+@media(max-width:360px){.segs button{padding-inline:2px;font-size:12px}}

@@ -1,11 +1,4 @@
 'use strict';
-/* Fill these in to show contact buttons in the Status section. Empty ones stay hidden. */
-const SITE = {
-  instagram: '',   // e.g. 'https://instagram.com/…'
-  feedback: '',    // e.g. a Google Form link
-  email: ''
-};
-
 const links = $$('#menu a[href^="#"]'), secs = links.map(a => $(a.getAttribute('href')));
 let tick = 0;
 function onScroll() {
@@ -418,11 +411,6 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- end ---------- */
-redraw.push(() => {
-  const c = [[SITE.feedback, ['Beri maklum balas', 'Give feedback']], [SITE.instagram, ['Instagram', 'Instagram']], [SITE.email && 'mailto:' + SITE.email, ['E-mel', 'Email']]].filter(x => x[0]);
-  $('#contact').hidden = !c.length; $('#contact').innerHTML = c.map(([h, n]) => `<li><a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${L(n)}</a></li>`).join('');
-});
-
 /* ---------- the highlight slides to the choice you make ---------- */
 const pills = ['.lang', '#chips', '.kempen .film-tabs', '#fVeh', '#fPref', '#rwTabs', '#brands'].map(q => $(q));
 const slidePills = () => pills.forEach(slidePill);

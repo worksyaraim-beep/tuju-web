@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><b data-sky="pagi"></b><b data-sky="siang"></b><b data-sky="petang"></b><b data-sky="emas"></b><b data-sky="senja"></b><i class="cl far"></i><i class="cl near"></i></div>
@@ -64,6 +64,10 @@
       <article class="gate"><div class="gate-in">
         <p class="gate-date" data-en="Expected third quarter of 2027">Dijangka suku ketiga 2027</p>
         <div class="gate-face"><b class="gate-v">1.1</b><div><h2 data-en="Breakdown assist">Bantuan kereta rosak</h2><ul><li><x-i n="wrench"></x-i><span data-en="Nearest highway patrol">Peronda lebuh raya terdekat</span></li></ul></div></div>
+      </div></article>
+      <article class="gate"><div class="gate-in">
+        <p class="gate-date" data-en="Expected fourth quarter of 2027">Dijangka suku keempat 2027</p>
+        <div class="gate-face"><b class="gate-v">1.2</b><div><h2 data-en="Android and Huawei">Android dan Huawei</h2><ul><li><img src="img/brands/GPLAY.svg" alt="" width="22" height="22"><span data-en="Android on Google Play">Android di Google Play</span></li><li><img src="img/brands/HAG.svg" alt="" width="22" height="22"><span data-en="AppGallery: EMUI 16 (global)">AppGallery: EMUI 16 (global)</span></li><li><img src="img/brands/HAG.svg" alt="" width="22" height="22"><span data-en="AppGallery: HarmonyOS 7 (China ROM)">AppGallery: HarmonyOS 7 (ROM China)</span></li></ul></div></div>
       </div></article>
     </div>
     <div class="dash trip-dash">
@@ -118,6 +122,17 @@
       <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/lane.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
     </article>
     </div>
+    <section class="news" id="berita" aria-labelledby="newsT">
+      <div class="news-txt"><h3 id="newsT" data-en="Don’t miss any TuJu news">Jangan terlepas berita TuJu</h3>
+        <p data-en="New versions and release dates, straight to you.">Versi baharu dan tarikh pelancaran, terus kepada anda.</p></div>
+      <div class="news-act">
+        <form id="newsF" novalidate><label><x-i n="mail"></x-i><span class="vh" data-en="Your email">E-mel anda</span><input type="email" id="newsE" autocomplete="email" inputmode="email" required maxlength="120" placeholder="nama@mel.com" aria-describedby="newsM newsN"></label><button class="btn" type="submit" data-en="Join">Sertai</button></form>
+        <p class="news-ok" id="newsOk" tabindex="-1" hidden><x-i n="check"></x-i><span data-en="Thank you! Follow our Instagram for the latest news.">Terima kasih! Ikuti Instagram kami untuk berita terkini.</span></p>
+        <p class="news-err" id="newsM" role="alert"></p>
+        <a class="btn line news-ig" href="https://www.instagram.com/tujuapp.my/" target="_blank" rel="noopener"><x-i n="instagram"></x-i><span>@tujuapp.my</span></a>
+        <small id="newsN" data-en="This is a sample form. Your email isn’t sent or saved.">Borang ini contoh. E-mel anda tidak dihantar atau disimpan.</small>
+      </div>
+    </section>
     <p class="past-note" data-en="Versions 0.1 to 0.3 are development builds and can’t be downloaded yet. Days are counted to the end of each quarter, and expected dates may change.">Versi 0.1 hingga 0.3 ialah binaan pembangunan dan belum boleh dimuat turun. Hari dikira hingga hujung suku tahun, dan tarikh jangkaan mungkin berubah.</p>
     <p class="past-act"><button class="btn" type="button" data-share><x-i n="share-2"></x-i><span data-en="Share TuJu">Kongsi TuJu</span></button><a class="btn line" href="./"><span data-en="Back to home">Kembali ke laman utama</span></a></p>
   </div>
@@ -128,7 +143,8 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand"><a class="brand" href="./" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
-        <p data-en="Navigation made for Malaysian roads.">Navigasi untuk jalan raya Malaysia.</p></div>
+        <p data-en="Navigation made for Malaysian roads.">Navigasi untuk jalan raya Malaysia.</p>
+        <a class="foot-ig" href="https://www.instagram.com/tujuapp.my/" target="_blank" rel="noopener"><x-i n="instagram"></x-i><span>@tujuapp.my</span></a></div>
       <nav aria-label="Panduan"><h3 data-en="On the road">Di jalan</h3><ul>
         <li><a href="./#slides" data-slide="0" data-en="3D lane guidance">Panduan lorong 3D</a></li>
         <li><a href="./#slides" data-slide="1" data-en="Wrong lane alert">Amaran salah lorong</a></li>
@@ -143,7 +159,7 @@
         <li><a href="./#filem" data-en="Watch the film">Tonton filem</a></li>
         <li><a href="./#akan-datang" data-en="What’s next">Akan datang</a></li>
         <li><a href="kemas-kini.html" data-en="Updates">Kemas kini</a></li>
-        <li><a href="./#soalan" data-en="FAQ">Soalan lazim</a></li></ul><ul id="contact" hidden></ul></nav>
+        <li><a href="./#soalan" data-en="FAQ">Soalan lazim</a></li></ul></nav>
     </div>
     <div class="foot-end">
       <p data-en="Follow the road signs and conditions. All data and brands are examples, not official partners. TuJu is an academic project.">Patuhi papan tanda dan keadaan jalan. Semua data dan jenama ialah contoh, bukan rakan rasmi. TuJu ialah projek akademik.</p>
@@ -154,10 +170,10 @@
 </footer>
 <div class="toast" role="status" id="toast"></div>
 
-<script src="js/icons.js?v=20"></script>
-<script src="js/core.js?v=20"></script>
-<script src="js/updates.js?v=20"></script>
-<script src="js/glass.js?v=20"></script>
-<script src="js/pop.js?v=20"></script><script src="js/fresh.js?v=20"></script>
+<script src="js/icons.js?v=21"></script>
+<script src="js/core.js?v=21"></script>
+<script src="js/updates.js?v=21"></script>
+<script src="js/glass.js?v=21"></script>
+<script src="js/pop.js?v=21"></script><script src="js/fresh.js?v=21"></script>
 </body>
 </html>

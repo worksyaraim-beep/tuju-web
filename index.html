@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><b data-sky="pagi"></b><b data-sky="siang"></b><b data-sky="petang"></b><b data-sky="emas"></b><b data-sky="senja"></b><i class="cl far"></i><i class="cl near"></i></div>
@@ -214,9 +214,22 @@
       <li class="n-mrt"><i class="nx"><img src="img/brands/RKL.webp" alt="RapidKL" width="480" height="100" loading="lazy"></i><em data-en="Beta">Beta</em><b data-en="MRT near you">MRT berdekatan</b><span data-en="Next trains and station parking">Tren seterusnya dan parkir stesen</span></li>
       <li class="n-fix"><i class="nx"><img src="img/brands/JPJ.webp" alt="JPJ" width="320" height="335" loading="lazy"></i><em data-en="Q3 2027">Suku ke-3 2027</em><b data-en="Breakdown assist">Bantuan kereta rosak</b><span data-en="The nearest highway patrol">Peronda lebuh raya yang terdekat</span></li>
       <li class="n-art"><i class="nx" aria-hidden="true"><u></u><u></u><u></u></i><em data-en="Q2 2027">Suku ke-2 2027</em><b data-en="New app themes">Tema aplikasi baharu</b><span data-en="Rainforest, Batik Gold and more">Rainforest, Batik Gold dan lagi</span></li>
+      <li class="n-shop"><i class="nx"><img src="img/brands/GPLAY.svg" alt="Google Play" width="29" height="32" loading="lazy"></i><em data-en="Q4 2027">Suku ke-4 2027</em><b data-en="TuJu for Android">TuJu untuk Android</b><span data-en="Available on Google Play">Boleh didapati di Google Play</span></li>
+      <li class="n-shop"><i class="nx"><img src="img/brands/HAG.svg" alt="Huawei AppGallery" width="36" height="36" loading="lazy"></i><em data-en="Q4 2027">Suku ke-4 2027</em><b data-en="TuJu for Huawei">TuJu untuk Huawei</b><span data-en="AppGallery: EMUI 16 (global) and HarmonyOS 7 (China ROM)">AppGallery: EMUI 16 (global) dan HarmonyOS 7 (ROM China)</span></li>
     </ul>
   </div>
-  <p class="next-all"><a class="btn line" href="kemas-kini.html"><x-i n="milestone"></x-i><span data-en="See every update">Lihat semua kemas kini</span></a></p></div>
+  <p class="next-all"><a class="btn line" href="kemas-kini.html"><x-i n="milestone"></x-i><span data-en="See every update">Lihat semua kemas kini</span></a></p>
+    <section class="news" id="berita" aria-labelledby="newsT">
+      <div class="news-txt"><h3 id="newsT" data-en="Don’t miss any TuJu news">Jangan terlepas berita TuJu</h3>
+        <p data-en="New versions and release dates, straight to you.">Versi baharu dan tarikh pelancaran, terus kepada anda.</p></div>
+      <div class="news-act">
+        <form id="newsF" novalidate><label><x-i n="mail"></x-i><span class="vh" data-en="Your email">E-mel anda</span><input type="email" id="newsE" autocomplete="email" inputmode="email" required maxlength="120" placeholder="nama@mel.com" aria-describedby="newsM newsN"></label><button class="btn" type="submit" data-en="Join">Sertai</button></form>
+        <p class="news-ok" id="newsOk" tabindex="-1" hidden><x-i n="check"></x-i><span data-en="Thank you! Follow our Instagram for the latest news.">Terima kasih! Ikuti Instagram kami untuk berita terkini.</span></p>
+        <p class="news-err" id="newsM" role="alert"></p>
+        <a class="btn line news-ig" href="https://www.instagram.com/tujuapp.my/" target="_blank" rel="noopener"><x-i n="instagram"></x-i><span>@tujuapp.my</span></a>
+        <small id="newsN" data-en="This is a sample form. Your email isn’t sent or saved.">Borang ini contoh. E-mel anda tidak dihantar atau disimpan.</small>
+      </div>
+    </section></div>
 </section>
 
 <!-- 8. FAQ -->
@@ -224,7 +237,7 @@
   <div class="wrap st">
     <h2 data-en="Questions people often ask">Soalan yang sering ditanya</h2>
     <div class="faq">
-      <details open><summary><x-i n="calendar-days"></x-i><span data-en="When can I download TuJu?">Bilakah TuJu boleh dimuat turun?</span></summary><p data-en="Expected in the second quarter of 2027. &lt;a href=&quot;kemas-kini.html&quot;&gt;See the updates&lt;/a&gt;.">Dijangka pada suku kedua 2027. <a href="kemas-kini.html">Lihat kemas kini</a>.</p></details>
+      <details open><summary><x-i n="calendar-days"></x-i><span data-en="When can I download TuJu?">Bilakah TuJu boleh dimuat turun?</span></summary><p data-en="Expected in the second quarter of 2027 for iPhone, and the fourth quarter for Android and Huawei. &lt;a href=&quot;kemas-kini.html&quot;&gt;See the updates&lt;/a&gt;.">Dijangka pada suku kedua 2027 untuk iPhone, dan suku keempat untuk Android serta Huawei. <a href="kemas-kini.html">Lihat kemas kini</a>.</p></details>
       <details><summary><x-i n="split"></x-i><span data-en="What makes TuJu different?">Apakah yang membezakan TuJu?</span></summary><p data-en="TuJu shows the right lane, not just the direction.">TuJu tunjukkan lorong yang betul, bukan arah sahaja.</p></details>
       <details><summary><x-i n="audio-lines"></x-i><span data-en="Can I use it in Malay?">Bolehkah saya guna Bahasa Melayu?</span></summary><p data-en="Yes. Voice guidance comes in two languages.">Boleh. Panduan suara tersedia dalam dua bahasa.</p></details>
       <details><summary><x-i n="car-taxi-front"></x-i><span data-en="What if I’m not driving?">Bagaimana jika saya tidak memandu?</span></summary><p data-en="Compare e-hailing fares and book from TuJu.">Bandingkan tambang e-hailing dan tempah dari TuJu.</p></details>
@@ -245,7 +258,8 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand"><a class="brand" href="#top" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
-        <p data-en="Navigation made for Malaysian roads.">Navigasi untuk jalan raya Malaysia.</p></div>
+        <p data-en="Navigation made for Malaysian roads.">Navigasi untuk jalan raya Malaysia.</p>
+        <a class="foot-ig" href="https://www.instagram.com/tujuapp.my/" target="_blank" rel="noopener"><x-i n="instagram"></x-i><span>@tujuapp.my</span></a></div>
       <nav aria-label="Panduan"><h3 data-en="On the road">Di jalan</h3><ul>
         <li><a href="#slides" data-slide="0" data-en="3D lane guidance">Panduan lorong 3D</a></li>
         <li><a href="#slides" data-slide="1" data-en="Wrong lane alert">Amaran salah lorong</a></li>
@@ -260,7 +274,7 @@
         <li><a href="#filem" data-en="Watch the film">Tonton filem</a></li>
         <li><a href="#akan-datang" data-en="What’s next">Akan datang</a></li>
         <li><a href="kemas-kini.html" data-en="Updates">Kemas kini</a></li>
-        <li><a href="#soalan" data-en="FAQ">Soalan lazim</a></li></ul><ul id="contact" hidden></ul></nav>
+        <li><a href="#soalan" data-en="FAQ">Soalan lazim</a></li></ul></nav>
     </div>
     <div class="foot-end">
       <p data-en="Follow the road signs and conditions. All data and brands are examples, not official partners. TuJu is an academic project.">Patuhi papan tanda dan keadaan jalan. Semua data dan jenama ialah contoh, bukan rakan rasmi. TuJu ialah projek akademik.</p>
@@ -272,14 +286,14 @@
 <div class="toast" role="status" id="toast"></div>
 
 <script src="js/captions.js"></script>
-<script src="js/icons.js?v=20"></script>
-<script src="js/core.js?v=20"></script>
-<script src="js/app.js?v=20"></script>
-<script src="js/story.js?v=20"></script>
-<script src="js/glass.js?v=20"></script>
+<script src="js/icons.js?v=21"></script>
+<script src="js/core.js?v=21"></script>
+<script src="js/app.js?v=21"></script>
+<script src="js/story.js?v=21"></script>
+<script src="js/glass.js?v=21"></script>
 <script src="js/vendor/motion.js"></script>
-<script src="js/motion.js?v=20"></script>
-<script src="js/peek.js?v=20"></script>
-<script src="js/pop.js?v=20"></script><script src="js/fresh.js?v=20"></script>
+<script src="js/motion.js?v=21"></script>
+<script src="js/peek.js?v=21"></script>
+<script src="js/pop.js?v=21"></script><script src="js/fresh.js?v=21"></script>
 </body>
 </html>
