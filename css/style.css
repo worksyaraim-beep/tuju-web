@@ -871,3 +871,9 @@ body{position:relative}
  .rel-lists,.rel-lists:has([hidden]) ul{grid-template-columns:1fr}
 }
 @media(max-width:860px) and (max-height:640px){.gate ul{margin-top:8px;gap:4px}}
+
+.live.done .trip-pin{position:absolute;top:auto;bottom:0;left:0;right:0}
+/* Safari tints its toolbars from pinned elements it can touch at the screen edge, and keeps that tint for the rest of the page.
+   So on phones the scene stays 24px clear of the edges; its two colour shadows fill the gap and carry on behind the toolbars. */
+@media(max-width:860px){.live:not(.done) .trip-pin{top:24px}.live .trip-pin{height:calc(100svh - 48px);min-height:512px;pointer-events:none}.live:not(.done) .trip-dash{pointer-events:auto}}
+@media(max-width:860px){.live:not(.done) .trip-pin{box-shadow:0 -200px 0 #0a6fe0,0 200px 0 #2a2e35}}

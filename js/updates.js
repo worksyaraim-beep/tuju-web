@@ -75,6 +75,9 @@
   else {
     trip.classList.add('live'); measure(); now = aim(); draw();
     addEventListener('scroll', go, { passive: true });
+    // Unpin once the drive is over, so nothing of it is left at the edge of the screen
+    const free = () => trip.classList.toggle('done', trip.getBoundingClientRect().bottom < pin.offsetHeight + 22);
+    addEventListener('scroll', free, { passive: true }); addEventListener('resize', free); free();
     new ResizeObserver(() => { measure(); draw(); }).observe(pin);
     document.fonts.ready.then(() => { measure(); draw(); });
     next.onclick = () => {
