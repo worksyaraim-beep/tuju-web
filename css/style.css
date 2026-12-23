@@ -228,3 +228,44 @@ legend,.range>span{font-weight:650;font-size:16px}legend{margin-bottom:10px}
 @media (max-width:1080px){html{scroll-padding-top:26px}}
 
 @media (max-width:860px){.hero:not([data-lane]) .car{top:73%;width:13%}}
+
+/* liquid glass: only on things that float over pictures or moving content.
+   --lens is an edge-refraction filter made in js/glass.js (Chrome, Edge). Other browsers get blur, tint and rim light. */
+.nav,.dash,.merch span,.post i,.box-x,.toast,.end .btn.white{
+ --rim:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1.5px 1px -.5px rgba(255,255,255,.85),inset 0 -1.5px 1px -.5px rgba(255,255,255,.4),inset 0 10px 18px -12px rgba(255,255,255,.55)}
+.nav{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:31px;box-shadow:0 12px 34px -14px rgba(3,20,50,.5);transition:color .3s}
+.nav::before,.nav nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:var(--rim);transition:background-color .3s;background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(9px) saturate(1.7);backdrop-filter:blur(9px) saturate(1.7)}
+.nav[data-tone=dark]{color:#fff}
+.nav[data-tone=dark]::before,.nav[data-tone=dark] nav::before{background:rgba(6,36,84,.3);-webkit-backdrop-filter:blur(9px) saturate(1.7) brightness(.62);backdrop-filter:blur(9px) saturate(1.7) brightness(.62)}
+.nav[data-tone=dark] .brand,.nav[data-tone=dark] nav a[aria-current]{color:#fff}
+.nav nav a{border-radius:999px}.nav nav a:hover{background:rgba(10,124,240,.12)}.nav nav a[aria-current]{background:rgba(255,255,255,.62)}
+.nav[data-tone=dark] nav a:hover{background:rgba(255,255,255,.14)}.nav[data-tone=dark] nav a[aria-current]{background:rgba(255,255,255,.24)}
+.lang{border-radius:999px;background:rgba(10,80,170,.1)}.lang button{border-radius:999px;color:var(--ink)}
+.nav[data-tone=dark] .lang{background:rgba(255,255,255,.16)}.nav[data-tone=dark] .lang button{color:#fff}.nav[data-tone=dark] .lang button[aria-pressed=true]{color:var(--deep)}
+.menu-btn{border-radius:999px}.route{left:30px;right:30px;background:rgba(10,80,170,.2)}
+.nav[data-tone=dark] .route{background:rgba(255,255,255,.28)}.nav[data-tone=dark] .route-fill{background:#fff}
+
+.dash,.merch span,.post i,.box-x,.toast,.end .btn.white{color:#fff;background:rgba(6,36,84,.3);-webkit-backdrop-filter:blur(7px) saturate(1.7) brightness(.62);backdrop-filter:blur(7px) saturate(1.7) brightness(.62);box-shadow:var(--rim),0 18px 40px -18px rgba(3,20,50,.6)}
+.dash{border-radius:34px}.dash-text span,.clock small{color:#e6f0fb}
+.hero[data-state=wrong] .dash-text strong{color:#ffc3a3}.hero[data-state=right] .dash-text strong{color:#9df5bd}
+.dash .btn.line{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}.dash .btn.line:hover{background:rgba(255,255,255,.16)}
+.merch span{border-radius:15px;padding:8px 14px}.merch button[aria-pressed=true] span{background:var(--sun);color:#171b22;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.post i svg{fill:#fff}
+.end .btn.white:hover{background:rgba(255,255,255,.2)}
+.toast{border-radius:999px;background:rgba(6,36,84,.6)}
+
+.lens.dash,.merch .lens,.post .lens,.lens.box-x,.end .lens{backdrop-filter:blur(3px) var(--lens) saturate(1.7) brightness(.62)}
+.nav.lens::before{backdrop-filter:blur(6px) var(--lens) saturate(1.7)}
+.nav.lens[data-tone=dark]::before{backdrop-filter:blur(6px) var(--lens) saturate(1.7) brightness(.62)}
+.merch button[aria-pressed=true] .lens{backdrop-filter:none}
+
+.nav[data-tone=dark][data-clear]::before{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(9px) saturate(1.5) brightness(.84);backdrop-filter:blur(9px) saturate(1.5) brightness(.84)}
+.nav.lens[data-tone=dark][data-clear]::before{backdrop-filter:blur(6px) var(--lens) saturate(1.5) brightness(.84)}
+@media(min-width:1081px){.nav nav::before{display:none}}
+@media(max-width:1080px){.nav nav{background:none;border-radius:30px}.nav nav::before{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}.nav[data-tone=dark] nav::before{background:rgba(6,36,84,.62)}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ .nav::before,.nav nav::before{background:#fff!important}.nav[data-tone=dark]::before,.nav[data-tone=dark] nav::before,.dash,.merch button[aria-pressed=false] span,.post i,.box-x,.toast,.end .btn.white{background:#0b2f66!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .nav::before,.nav nav::before{background:#fff}.nav[data-tone=dark]::before,.nav[data-tone=dark] nav::before,.dash,.merch span,.post i,.box-x,.toast,.end .btn.white{background:#0b2f66}}
+
+.nav[data-tone=dark] .menu-btn{background:#fff;color:var(--deep)}
