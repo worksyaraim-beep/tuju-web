@@ -1,6 +1,6 @@
 /* Scroll-led moments: the opening statement, the pinned drive and the growing film. */
 (() => {
-  const SAY = ['Bawa 90 km/j, sesaat je dah 25 meter. TuJu tunjuk lorong kau dari 600 meter lagi.', 'At 90 km/h, one second is 25 metres. TuJu shows your lane from 600 metres away.'];
+  const SAY = ['Pada kelajuan 90 km/j, kereta bergerak 25 meter sesaat. TuJu tunjukkan lorong anda dari 600 meter lagi.', 'At 90 km/h, one second is 25 metres. TuJu shows your lane from 600 metres away.'];
   const say = $('#say'), beats = $('#beats'), story = $('#story'), phone = $('.pin .phone'), film = $('#film');
   const reel = $('#reel'), pen = reel.getContext('2d'), FPS = 4, TOTAL = 108, STEPS = DRIVES[0].steps;
   // [scroll position, second in the recording]: gives every distance a fair share of the scroll
@@ -47,7 +47,7 @@
   const render = () => {
     say.innerHTML = L(SAY).split(' ').map(w => `<span>${w}</span>`).join(' ');
     beats.innerHTML = STEPS.map(s => `<div class="beat"><b>${L(s[1])}</b><p>${L(s[2])}</p></div>`).join('');
-    reel.setAttribute('aria-label', L(['Rakaman prototaip TuJu nak sampai exit', 'TuJu prototype approaching an exit']));
+    reel.setAttribute('aria-label', L(['Panduan TuJu menghampiri susur keluar', 'TuJu guidance approaching an exit']));
     frame(); onScroll();
   };
   redraw.push(render); render();
