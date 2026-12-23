@@ -133,32 +133,90 @@ const DRIVES = [
     [0, ['1.5 km', '1.5 km'], ['Teruskan perjalanan seperti biasa.', 'Carry on. Nothing to do yet.']],
     [8, ['1.4 km', '1.4 km'], ['Lorong kanan kurang sesak, jadi TuJu cadangkan lorong itu.', 'The right lane has less traffic, so TuJu suggests it.']]] }
 ];
-const dv = $('#driveVideo'); let cur = 0, wantPlay = !calm.matches, seen = false;
-function loadDrive(i, keep) {
-  cur = i; const d = DRIVES[i], src = `video/drive-${d.id}.mp4`;
-  $('#scenes').innerHTML = DRIVES.map((x, n) => `<button type="button" data-i="${n}" aria-pressed="${n === i}"><b>${L(x.name)}</b><span>${L(x.text)}</span></button>`).join('');
-  $('#steps').className = 'steps' + (d.warn ? ' warn' : '');
-  $('#steps').innerHTML = d.steps.map((s, n) => `<li><button type="button" data-t="${s[0]}"${n ? '' : ' aria-current="step"'}><b>${L(s[1])}</b>${L(s[2])}</button></li>`).join('');
-  dv.setAttribute('aria-label', L(d.name));
-  if (!keep) { dv.poster = `img/app/${d.poster}.webp`; dv.src = src; if (seen && wantPlay) dv.play().catch(() => {}); }
-  mark();
-}
-function mark() {
-  const bs = $$('#steps button'); let on = 0; DRIVES[cur].steps.forEach((s, i) => { if (dv.currentTime >= s[0] - .05) on = i; });
-  bs.forEach((b, i) => i === on ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+const rail = $('#slides'), IC = { play: 'M7 4.5v15L19.5 12z', pause: 'M8 5v14M16 5v14', on: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', off: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5' };
+let cur = 0, wantPlay = !calm.matches, seen = false, loud = false;
+rail.innerHTML = DRIVES.map((d, i) => `<article class="slide s-${d.id}" role="group" aria-roledescription="slide" style="--shot:url(../img/app/${d.poster}.webp)"><div class="slide-in">
+  <div class="slide-txt"><h3></h3><p></p></div>
+  <div class="phone"><video playsinline muted preload="${i ? 'none' : 'metadata'}" poster="img/app/${d.poster}.webp" src="video/drive-${d.id}.mp4"></video></div>
+  <div class="slide-now"><p aria-live="off"></p><div class="segs">${d.steps.map((s, n) => `<button type="button" data-n="${n}"><i><u></u></i><b></b></button>`).join('')}</div></div>
+  <div class="slide-btn"><button type="button" class="b-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button type="button" class="b-sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button></div>
+</div></article>`).join('');
+$('#dots').innerHTML = DRIVES.map((d, i) => `<button type="button" data-i="${i}"><i></i></button>`).join('');
+const slides = $$('.slide'), vids = slides.map(s => $('video', s));
+const mid = i => slides[i].offsetLeft + slides[i].offsetWidth / 2 - rail.clientWidth / 2;
+const goTo = i => rail.scrollTo({ left: mid((i + slides.length) % slides.length), behavior: calm.matches ? 'instant' : 'smooth' });
+const start = v => v.play().catch(() => {});
+function mark(i) {                                 // progress segments and the line that goes with them
+  const v = vids[i], st = DRIVES[i].steps, t = v.currentTime; let on = 0; st.forEach((s, n) => { if (t >= s[0] - .05) on = n; });
+  $$('.segs button', slides[i]).forEach((b, n) => {
+    const from = st[n][0], to = n + 1 < st.length ? st[n + 1][0] : v.duration || from + 9;
+    b.style.setProperty('--f', Math.min(1, Math.max(0, (t - from) / (to - from))).toFixed(3));
+    n === on ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+  });
+  const line = $('.slide-now p', slides[i]), text = L(st[on][2]);
+  if (line.textContent !== text) { line.textContent = text; if (!calm.matches && line.animate) line.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 450, easing: 'ease-out' }); }
 }
 function driveCtl() {
-  $('#drivePlay').textContent = dv.paused ? L(['Main', 'Play']) : L(['Jeda', 'Pause']);
-  $('#driveSound').textContent = dv.muted ? L(['Hidupkan suara', 'Turn sound on']) : L(['Matikan suara', 'Turn sound off']);
+  slides.forEach((s, i) => {
+    const v = vids[i], p = $('.b-play', s), q = $('.b-sound', s);
+    $('path', p).setAttribute('d', v.paused ? IC.play : IC.pause); p.classList.toggle('is-play', v.paused); p.setAttribute('aria-label', v.paused ? L(['Main', 'Play']) : L(['Jeda', 'Pause']));
+    $('path', q).setAttribute('d', loud ? IC.on : IC.off); q.setAttribute('aria-label', loud ? L(['Matikan suara', 'Turn sound off']) : L(['Hidupkan suara', 'Turn sound on']));
+  });
 }
-$('#scenes').onclick = e => { const b = e.target.closest('button'); if (b) { const i = +b.dataset.i; loadDrive(i); $(`#scenes [data-i="${i}"]`).focus({ preventScroll: true }); } };
-$('#steps').onclick = e => { const b = e.target.closest('button'); if (!b) return; const go = () => { dv.currentTime = +b.dataset.t; mark(); if (wantPlay) dv.play().catch(() => {}); }; dv.readyState ? go() : (dv.addEventListener('loadedmetadata', go, { once: true }), dv.load()); };
-$('#drivePlay').onclick = () => { wantPlay = dv.paused; dv.paused ? dv.play().catch(() => {}) : dv.pause(); };
-$('#driveSound').onclick = () => { dv.muted = !dv.muted; if (!dv.muted) { wantPlay = true; dv.play().catch(() => {}); } driveCtl(); };
-dv.addEventListener('timeupdate', mark); ['play', 'pause', 'volumechange'].forEach(n => dv.addEventListener(n, driveCtl));
-new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? wantPlay && dv.play().catch(() => {}) : dv.pause(); }, { threshold: .25 }).observe(dv);
-let first = true;
-redraw.push(() => { loadDrive(cur, !first); first = false; driveCtl(); });
+function focusSlide(i) {
+  cur = i;
+  slides.forEach((s, n) => { s.inert = n !== i; vids[n].muted = !loud; if (n !== i) { vids[n].pause(); } });
+  $$('#dots button').forEach((b, n) => n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  $('#sPrev').disabled = i === 0; $('#sNext').disabled = i === slides.length - 1;
+  if (seen && wantPlay) { if (vids[i].ended) vids[i].currentTime = 0; start(vids[i]); }
+  mark(i); driveCtl();
+}
+let railQ = false;
+function rack() {                                  // the further a slide is from the centre, the softer it gets
+  railQ = false; const c = rail.scrollLeft + rail.clientWidth / 2; let best = 0, near = 9;
+  slides.forEach((s, i) => {
+    const d = Math.max(-1, Math.min(1, (s.offsetLeft + s.offsetWidth / 2 - c) / s.offsetWidth)), a = Math.abs(d);
+    s.style.setProperty('--d', d.toFixed(3)); s.style.setProperty('--a', a.toFixed(3)); if (a < near) { near = a; best = i; }
+  });
+  if (best !== cur) focusSlide(best);
+}
+const askRack = () => { if (!railQ) { railQ = true; requestAnimationFrame(rack); } };
+rail.addEventListener('scroll', askRack, { passive: true });
+addEventListener('resize', () => { rail.scrollLeft = mid(cur); askRack(); });
+$('#sPrev').onclick = () => goTo(Math.max(0, cur - 1)); $('#sNext').onclick = () => goTo(Math.min(slides.length - 1, cur + 1));
+$('#dots').onclick = e => { const b = e.target.closest('button'); if (b) goTo(+b.dataset.i); };
+rail.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); goTo(Math.min(slides.length - 1, Math.max(0, cur + (e.key === 'ArrowRight' ? 1 : -1)))); } };
+let grab = null, slid = false;                     // drag with a mouse; touch and trackpads scroll natively
+rail.addEventListener('pointerdown', e => { slid = false; if (e.pointerType === 'mouse' && e.button === 0) grab = { x: e.clientX, left: rail.scrollLeft, i: cur }; });
+addEventListener('pointermove', e => { if (!grab) return; const dx = e.clientX - grab.x; if (!slid && Math.abs(dx) < 6) return; slid = true; rail.classList.add('drag'); rail.scrollLeft = grab.left - dx; });
+addEventListener('pointerup', e => {
+  if (!grab) return; const dx = e.clientX - grab.x, g = grab; grab = null; if (!slid) return;
+  goTo(Math.min(slides.length - 1, Math.max(0, g.i + (dx < -60 ? 1 : dx > 60 ? -1 : 0)))); setTimeout(() => rail.classList.remove('drag'), 650);
+});
+addEventListener('pointercancel', () => { grab = null; rail.classList.remove('drag'); });
+rail.onclick = e => {
+  if (slid) { slid = false; return; }
+  const v = vids[cur], seg = e.target.closest('.segs button'), r = slides[cur].getBoundingClientRect();
+  if (seg) { const go = () => { v.currentTime = DRIVES[cur].steps[+seg.dataset.n][0]; mark(cur); if (wantPlay) start(v); }; v.readyState ? go() : (v.addEventListener('loadedmetadata', go, { once: true }), v.load()); }
+  else if (e.target.closest('.b-play')) { wantPlay = v.paused; if (v.ended) v.currentTime = 0; v.paused ? start(v) : v.pause(); }
+  else if (e.target.closest('.b-sound')) { loud = !loud; v.muted = !loud; if (loud) { wantPlay = true; start(v); } driveCtl(); }
+  else if (e.detail && e.clientX < r.left) goTo(Math.max(0, cur - 1));
+  else if (e.detail && e.clientX > r.right) goTo(Math.min(slides.length - 1, cur + 1));
+};
+vids.forEach((v, i) => {
+  v.addEventListener('timeupdate', () => mark(i)); v.addEventListener('loadedmetadata', () => mark(i)); ['play', 'pause'].forEach(n => v.addEventListener(n, driveCtl));
+  v.addEventListener('ended', () => { if (i === cur && wantPlay && seen) goTo(i + 1); });
+});
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? wantPlay && start(vids[cur]) : vids[cur].pause(); }, { threshold: .4 }).observe(rail);
+redraw.push(() => {
+  slides.forEach((s, i) => {
+    const d = DRIVES[i]; s.setAttribute('aria-label', `${L(d.name)}, ${i + 1} / ${slides.length}`); vids[i].setAttribute('aria-label', L(d.name));
+    $('h3', s).textContent = L(d.name); $('.slide-txt p', s).textContent = L(d.text); $$('.segs b', s).forEach((b, n) => b.textContent = L(d.steps[n][1])); mark(i);
+  });
+  $$('#dots button').forEach((b, i) => b.setAttribute('aria-label', L(DRIVES[i].name)));
+  $('#sPrev').setAttribute('aria-label', L(['Sebelumnya', 'Previous'])); $('#sNext').setAttribute('aria-label', L(['Seterusnya', 'Next']));
+  focusSlide(cur); rack();
+});
 
 /* ---------- 3. planner (sample trip) ---------- */
 const ROUTES = [
@@ -222,6 +280,7 @@ function drawPlan() {
   <ul class="facts">${facts.join('')}</ul>
   <div class="pact"><button class="btn small" type="button" id="pCopy">${L(['Salin rancangan', 'Copy plan'])}</button><a class="btn small line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(planText())}">${L(['Hantar melalui WhatsApp', 'Send on WhatsApp'])}</a></div>
   <p class="sample">${L(['Data contoh sahaja. Jangan gunakannya untuk perjalanan sebenar.', 'Sample data only. Don’t use it for a real trip.'])}</p></div>`;
+  $('#planOut').dataset.road = best.road; if (window.drawRoute) drawRoute(best.road);
   $('#pCopy').onclick = () => copy(planText(), L(['Rancangan disalin', 'Plan copied']));
 }
 const radios = (box, name, list, key) => { $(box).innerHTML = list.map((x, i) => `<label><input type="radio" name="${name}" value="${i}"${plan[key] === i ? ' checked' : ''}><span>${L(x.n)}</span></label>`).join(''); };
@@ -236,24 +295,24 @@ $('#planForm').oninput = e => {
 redraw.push(() => { radios('#fVeh', 'veh', VEH, 'v'); radios('#fPref', 'pref', PREF, 'p'); $('#fLeave').value = plan.leave; $('#fTrips').value = plan.trips; $('#fRain').checked = plan.rain; $$('.range input').forEach(fillRange); drawPlan(); });
 
 /* ---------- 4. features ---------- */
-const WHEN = [['Semua', 'All'], ['Sebelum bertolak', 'Before you leave'], ['Semasa memandu', 'While driving'], ['Singgah dan teroka', 'Stopping and exploring'], ['Tanpa kereta', 'Without a car'], ['Ikut pilihan anda', 'Your way']];
+const WHEN = [['Laluan dan tol', 'Routes and tolls'], ['Panduan lorong', 'Lane guidance'], ['Keselamatan', 'Safety'], ['Hentian dan R&R', 'Stops and R&R'], ['Tanpa memandu', 'Not driving'], ['Peribadi', 'Personal']];
 const BETA = ['Beta', 'Beta'], SOON = ['Akan datang', 'Coming soon'];
 const FEATS = [
-  [2, 'lane', ['Panduan lorong 3D', '3D lane guidance'], ['Lorong anda bertanda biru di atas jalan, dengan kiraan jarak dari 600 m.', 'Your lane is painted blue on the road, with a countdown from 600 m.']],
-  [2, 'signs', ['Papan tanda sebenar', 'Real road signs'], ['Papan tanda hijau yang sama seperti di lebuh raya dipaparkan pada skrin.', 'The same green sign you see above the highway appears on screen.']],
-  [2, 'wrong', ['Amaran salah lorong', 'Wrong lane alert'], ['Laluan bertukar jingga dan TuJu beritahu arah lorong itu.', 'The path turns orange and TuJu tells you where that lane goes.']],
-  [2, 'level', ['Jejambat atau jalan bawah', 'Flyover or road below'], ['Jalan bertingkat? Sahkan aras anda dan TuJu ikut laluan yang betul.', 'Stacked roads? Confirm your level and TuJu follows the right one.']],
-  [2, 'toll', ['Lorong tol ikut cara bayar', 'Toll lane by payment'], ['Touch ’n Go, RFID atau kad: ketahui lorong anda sebelum sampai di plaza tol.', 'Touch ’n Go, RFID or card: know your lane before the plaza.']],
-  [2, 'simple', ['Mod Ringkas', 'Simple Mode'], ['Paparan yang lebih ringkas dengan maklumat penting sahaja.', 'A calmer screen with only the essentials.']],
+  [1, 'lane', ['Panduan lorong 3D', '3D lane guidance'], ['Lorong anda bertanda biru di atas jalan, dengan kiraan jarak dari 600 m.', 'Your lane is painted blue on the road, with a countdown from 600 m.']],
+  [1, 'signs', ['Papan tanda sebenar', 'Real road signs'], ['Papan tanda hijau yang sama seperti di lebuh raya dipaparkan pada skrin.', 'The same green sign you see above the highway appears on screen.']],
+  [1, 'wrong', ['Amaran salah lorong', 'Wrong lane alert'], ['Laluan bertukar jingga dan TuJu beritahu arah lorong itu.', 'The path turns orange and TuJu tells you where that lane goes.']],
+  [1, 'level', ['Jejambat atau jalan bawah', 'Flyover or road below'], ['Jalan bertingkat? Sahkan aras anda dan TuJu ikut laluan yang betul.', 'Stacked roads? Confirm your level and TuJu follows the right one.']],
+  [0, 'toll', ['Lorong tol ikut cara bayar', 'Toll lane by payment'], ['Touch ’n Go, RFID atau kad: ketahui lorong anda sebelum sampai di plaza tol.', 'Touch ’n Go, RFID or card: know your lane before the plaza.']],
+  [1, 'simple', ['Mod Ringkas', 'Simple Mode'], ['Paparan yang lebih ringkas dengan maklumat penting sahaja.', 'A calmer screen with only the essentials.']],
   [2, 'alerts', ['Amaran jalan di hadapan', 'Alerts for the road ahead'], ['Bonggol, haiwan liar, kemalangan dan kamera, sebelum anda sampai.', 'Speed bumps, wild animals, accidents and cameras, before you reach them.']],
   [2, 'report', ['Lapor kejadian', 'Report an incident'], ['Sembilan butang besar. Satu ketikan sudah cukup.', 'Nine big buttons. One tap is enough.']],
-  [2, 'event', ['Penutupan jalan', 'Roads closed for events'], ['Lihat jalan yang ditutup semasa maraton, waktu dibuka semula dan laluan alternatif.', 'See what’s closed for a marathon, when it reopens and the detour.']],
-  [1, 'routes', ['Bandingkan laluan dan tol', 'Compare routes and tolls'], ['Masa, jarak dan kadar tol bagi tiga laluan dalam satu skrin.', 'Time, distance and toll for three routes on one screen.']],
-  [1, 'flood', ['Laluan selamat daripada banjir', 'Flood-safe routes'], ['Pilih jenis kenderaan dan lihat laluan yang sesuai untuknya.', 'Choose your vehicle type and see which routes suit it.']],
-  [1, 'prayer', ['Waktu solat dan berbuka', 'Prayer and iftar times'], ['Ketahui lokasi anda apabila masuk waktu, dan surau yang kurang sesak.', 'Know where you’ll be at prayer time, and which surau isn’t busy.']],
-  [1, 'shelter', ['Tempat berteduh motosikal', 'Rain shelter for motorcycles'], ['Tempat berhenti yang bertanda sebelum kawasan hujan.', 'Marked places to stop before the rain.']],
-  [1, 'cameras', ['Kamera AES dan CCTV', 'AES cameras and CCTV'], ['Semak kamera had laju dan keadaan trafik di laluan anda.', 'Check speed cameras and traffic along your route.']],
-  [1, 'assist', ['Bantuan kereta rosak', 'Breakdown assist'], ['Akan datang: cari peronda lebuh raya terdekat apabila kereta anda rosak.', 'Planned: find the nearest highway patrol when your car stops.'], SOON],
+  [0, 'event', ['Penutupan jalan', 'Roads closed for events'], ['Lihat jalan yang ditutup semasa maraton, waktu dibuka semula dan laluan alternatif.', 'See what’s closed for a marathon, when it reopens and the detour.']],
+  [0, 'routes', ['Bandingkan laluan dan tol', 'Compare routes and tolls'], ['Masa, jarak dan kadar tol bagi tiga laluan dalam satu skrin.', 'Time, distance and toll for three routes on one screen.']],
+  [0, 'flood', ['Laluan selamat daripada banjir', 'Flood-safe routes'], ['Pilih jenis kenderaan dan lihat laluan yang sesuai untuknya.', 'Choose your vehicle type and see which routes suit it.']],
+  [3, 'prayer', ['Waktu solat dan berbuka', 'Prayer and iftar times'], ['Ketahui lokasi anda apabila masuk waktu, dan surau yang kurang sesak.', 'Know where you’ll be at prayer time, and which surau isn’t busy.']],
+  [2, 'shelter', ['Tempat berteduh motosikal', 'Rain shelter for motorcycles'], ['Tempat berhenti yang bertanda sebelum kawasan hujan.', 'Marked places to stop before the rain.']],
+  [0, 'cameras', ['Kamera AES dan CCTV', 'AES cameras and CCTV'], ['Semak kamera had laju dan keadaan trafik di laluan anda.', 'Check speed cameras and traffic along your route.']],
+  [2, 'assist', ['Bantuan kereta rosak', 'Breakdown assist'], ['Akan datang: cari peronda lebuh raya terdekat apabila kereta anda rosak.', 'Planned: find the nearest highway patrol when your car stops.'], SOON],
   [3, 'stops', ['Tempat letak kereta R&R', 'R&R parking'], ['Semak petak kosong sebelum anda singgah.', 'See free spaces and crowds before you pull in.']],
   [3, 'rnr', ['Kemudahan R&R', 'R&R facilities'], ['Surau, tandas, makanan, minyak dan pengecas EV di setiap R&R.', 'Surau, toilets, food, fuel and EV charging at each stop.']],
   [3, 'ev', ['Kadar pengecasan EV', 'EV charging rates'], ['Bandingkan harga DC dan AC berserta anggaran kos.', 'Compare DC and AC prices with an estimated cost.']],
@@ -273,19 +332,18 @@ let fWhen = 0, fSel = 0; const narrow = matchMedia('(max-width: 860px)'), fview 
 function drawFeats() {
   board.append(fview);                       // keep it out of the list while the list is rebuilt
   $('#chips').innerHTML = WHEN.map((w, i) => `<button type="button" data-i="${i}" aria-pressed="${i === fWhen}">${L(w)}</button>`).join('');
-  const list = FEATS.map((f, i) => [f, i]).filter(([f]) => !fWhen || f[0] === fWhen);
+  const list = FEATS.map((f, i) => [f, i]).filter(([f]) => f[0] === fWhen);
   if (!list.some(([, i]) => i === fSel)) fSel = list[0][1];
-  $('#flist').innerHTML = list.map(([f, i]) => `<li><button type="button" data-i="${i}" aria-pressed="${i === fSel}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>${L(f[2])}${f[4] ? `<em>${L(f[4])}</em>` : ''}</button></li>`).join('');
+  $('#flist').innerHTML = list.map(([f, i]) => `<li><button type="button" data-i="${i}" aria-pressed="${i === fSel}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>${L(f[2])}${f[4] ? `<em>${L(f[4])}</em>` : ''}</button><p>${L(f[3])}</p></li>`).join('');
   showFeat();
 }
 function showFeat() {
   const f = FEATS[fSel];
   $$('#flist button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === fSel));
   $('#fImg').src = `img/app/${f[1]}.webp`; $('#fImg').alt = L([`Skrin TuJu: ${f[2][0]}`, `TuJu screen: ${f[2][1]}`]);
-  $('#fName').textContent = L(f[2]); $('#fText').textContent = L(f[3]); $('#fTag').textContent = f[4] ? L(f[4]) : '';
   if (narrow.matches) $(`#flist [data-i="${fSel}"]`).parentElement.append(fview); else board.append(fview);
 }
-$('#chips').onclick = e => { const b = e.target.closest('button'); if (b) { fWhen = +b.dataset.i; drawFeats(); $(`#chips [data-i="${fWhen}"]`).focus({ preventScroll: true }); } };
+$('#chips').onclick = e => { const b = e.target.closest('button'); if (b) { fWhen = +b.dataset.i; fSel = -1; drawFeats(); $(`#chips [data-i="${fWhen}"]`).focus({ preventScroll: true }); } };
 $('#flist').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; fSel = +b.dataset.i;
   const y = b.getBoundingClientRect().top; showFeat(); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });   // the tapped row stays put
@@ -301,61 +359,50 @@ const GIFTS = [
 let gift = 1;
 const gb = (g, i) => g.id ? `<button type="button" data-i="${i}" aria-pressed="${i === gift}"><img src="img/merch/${g.id}.webp" alt="" loading="lazy" width="696" height="696"><span>${L(g.n)}<small>${nf(g.c)} ${L(['mata', 'points'])}</small></span></button>` : `<button type="button" data-i="${i}" aria-pressed="${i === gift}">${L(g.n)}, ${nf(g.c)} ${L(['mata', 'points'])}</button>`;
 function drawCalc() {
-  const g = GIFTS[gift], t = +$('#fWeek').value, r = $('#fReport').checked, per = t * 20 + (r ? 10 : 0), w = Math.ceil(g.c / per);
-  $('#oWeek').textContent = t; $('#cName').textContent = L(g.n); $('#cWeeks').textContent = L([`${w} minggu`, `${w} week${w > 1 ? 's' : ''}`]);
+  const g = GIFTS[gift], t = +$('#fWeek').value, r = $('#fReport').checked, km = +$('#fKm').value, per = t * km + (r ? 10 : 0), w = Math.ceil(g.c / per);
+  $('#oWeek').textContent = t; $('#oKm').textContent = `${km} km`; $('#cName').textContent = L(g.n);
+  const wk = L([`${w} minggu`, `${w} week${w > 1 ? 's' : ''}`]); window.rollNumber ? rollNumber($('#cWeeks'), wk) : $('#cWeeks').textContent = wk;
   $('#cMath').textContent = L([`${nf(g.c)} mata, pada kadar ${nf(per)} mata seminggu`, `${nf(g.c)} points, at ${nf(per)} points a week`]);
   $$('#merch button, #vouchers button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === gift));
 }
-$('#ganjaran').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { gift = +b.dataset.i; drawCalc(); if (narrow.matches && b.closest('#merch')) toast(`${L(GIFTS[gift].n)}: ${$('#cWeeks').textContent}`); } };
-$('#fWeek').oninput = e => { fillRange(e.target); drawCalc(); }; $('#fReport').onchange = drawCalc;
+$('#ganjaran').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { gift = +b.dataset.i; drawCalc(); if (narrow.matches && b.closest('#merch')) toast(L(GIFTS[gift].n)); } };
+$('#fWeek').oninput = $('#fKm').oninput = e => { fillRange(e.target); drawCalc(); }; $('#fReport').onchange = drawCalc;
 redraw.push(() => { $('#merch').innerHTML = GIFTS.map((g, i) => g.id ? gb(g, i) : '').join(''); $('#vouchers').innerHTML = GIFTS.map((g, i) => g.id ? '' : gb(g, i)).join(''); drawCalc(); });
 
-/* ---------- 6. campaign ---------- */
-const film = $('#film'); let reel = 'film';
-function loadFilm(play) {
+/* ---------- 6. film: plays by itself, muted, while it is on screen ---------- */
+const film = $('#film'), filmSnd = $('#filmSnd'); let reel = 'film', filmSeen = false, filmStop = calm.matches;
+const filmPlay = () => { if (filmSeen && !filmStop) film.play().catch(() => {}); };
+function loadFilm() {
   const k = `${reel}-${lang}`; film.pause(); film.poster = `img/${reel}.webp`; film.src = `video/${k}.mp4`;
   [...film.textTracks].forEach(t => t.mode = 'disabled');
   let t = [...film.textTracks].find(t => t.label === k);          // captions are added from data so they also work from a folder
   if (!t) { t = film.addTextTrack('captions', k, lang); CAPTIONS[k].forEach(c => t.addCue(new VTTCue(...c))); }
   t.mode = 'showing';
   $$('[data-film]').forEach(b => b.setAttribute('aria-pressed', b.dataset.film === reel));
-  if (play) film.play().catch(() => {});
+  filmSnd.textContent = L(['Tonton dengan suara', 'Watch with sound']); filmPlay();
 }
-$$('[data-film]').forEach(b => b.onclick = () => { reel = b.dataset.film; loadFilm(true); });
-redraw.push(() => loadFilm(false));
+$$('[data-film]').forEach(b => b.onclick = () => { reel = b.dataset.film; filmStop = false; loadFilm(); });
+filmSnd.onclick = () => { film.muted = false; film.currentTime = 0; filmStop = false; film.play().catch(() => {}); };
+film.addEventListener('volumechange', () => { filmSnd.hidden = !film.muted; });
+film.addEventListener('click', () => { filmStop = !film.paused; });   // pressing pause means stay paused
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && filmSeen) filmStop = film.paused; filmSeen = e.isIntersecting; filmSeen ? filmPlay() : film.pause(); }, { threshold: .35 }).observe(film);
+redraw.push(loadFilm);
 
-const POSTS = [
-  ['akan-datang-1-kiri', ['Kiri ke kanan eh?', 'Left or right?']], ['akan-datang-2-tengah', ['Akan datang', 'Coming soon']], ['akan-datang-3-kanan', ['Teman perjalanan anda', 'Your travel companion']],
-  ['carousel-01-cover', ['Memandu lebih tenang', 'A calmer drive']], ['carousel-02-lorong-3d', ['Panduan lorong 3D', '3D lane guidance']], ['carousel-03-papan-tanda', ['Papan tanda sebenar', 'Real road signs']], ['carousel-04-salah-lorong', ['Amaran salah lorong', 'Wrong lane alert']], ['carousel-05-atas-bawah', ['Atas atau bawah?', 'Above or below?']], ['carousel-06-laluan-tol', ['Banding laluan dan tol', 'Compare routes and tolls']], ['carousel-07-hentian-rnr', ['Rancang hentian R&R', 'Plan an R&R stop']], ['carousel-08-e-hailing', ['Pilihan e-hailing', 'E-hailing options']], ['carousel-09-mod-ringkas', ['Mod Ringkas', 'Simple Mode']], ['carousel-10-rewards', ['TuJu Rewards', 'TuJu Rewards']]
-];
-const SHOTS = [['s-road-signs', 'Jelas di skrin, tenang di jalan'], ['s-family-journey', 'Nikmati masa bersama ke mana pun TuJu'], ['s-rest-stops', 'Nak singgah R&R? Semak dengan TuJu'], ['s-tuju-intro', 'Tak perlu kalut, TuJu tunjuk laluan'], ['s-safe-arrival', 'Arah tepat, rindu terubat'], ['s-rewards', 'Jalan-jalan pun dapat ganjaran']];
-const post = ([f, n], i) => `<button class="post" type="button" data-p="${i}" aria-label="${L(['Tonton poster', 'Watch poster'])}: ${L(n)}"><img src="img/poster/${f}.webp" alt="" loading="lazy" width="800" height="1067"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 1.5v17L18 10z"/></svg></i></button>`;
-redraw.push(() => {
-  const x = $('#strip').scrollLeft;
-  $('#tri').innerHTML = POSTS.slice(0, 3).map(post).join(''); $('#strip').innerHTML = POSTS.slice(3).map((p, i) => post(p, i + 3)).join(''); $('#strip').scrollLeft = x;
-  $('#wall').innerHTML = SHOTS.map(([f, a]) => `<img src="img/poster/${f}.webp" alt="Poster TuJu: ${a}" loading="lazy" width="900" height="883">`).join('');
-  $('#prev').setAttribute('aria-label', L(['Sebelumnya', 'Previous'])); $('#next').setAttribute('aria-label', L(['Seterusnya', 'Next'])); $('.box-x').setAttribute('aria-label', L(['Tutup', 'Close'])); ends();
+/* ---------- links that open a slide or a feature category ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-slide],[data-cat]'); if (!a) return;
+  if (a.dataset.slide) goTo(+a.dataset.slide); else { fWhen = +a.dataset.cat; fSel = -1; drawFeats(); }
 });
-const strip = $('#strip'); function ends() { $('#prev').disabled = strip.scrollLeft < 8; $('#next').disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8; }
-strip.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends);
-$('#prev').onclick = () => strip.scrollBy({ left: -strip.clientWidth * .7, behavior: calm.matches ? 'auto' : 'smooth' }); $('#next').onclick = () => strip.scrollBy({ left: strip.clientWidth * .7, behavior: calm.matches ? 'auto' : 'smooth' });
-const box = $('#box');
-$('#kempen').addEventListener('click', e => {
-  const b = e.target.closest('[data-p]'); if (!b) return; const [f, n] = POSTS[+b.dataset.p], src = `video/poster/${f}.mp4`; film.pause();
-  $('.box-media').innerHTML = `<video src="${src}" poster="img/poster/${f}.webp" controls autoplay loop playsinline></video>`;
-  $('#boxName').textContent = L(n); $('#boxDl').href = src; $('#boxDl').download = `TuJu-${f}.mp4`; box.showModal();
-});
-$('.box-x').onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); }; box.addEventListener('close', () => $('.box-media').innerHTML = '');
 
 /* ---------- end ---------- */
-$('#share').onclick = async () => {
+$$('[data-share]').forEach(b => b.onclick = async () => {
   const d = { title: document.title, text: L(['Kiri ke kanan eh? Uji diri anda dengan TuJu.', 'Left or right? Test yourself with TuJu.']), url: location.href.split('#')[0] };
   if (navigator.share && d.url.startsWith('http')) { try { await navigator.share(d); return; } catch (e) { if (e.name === 'AbortError') return; } }
   copy(`${d.text} ${d.url}`, L(['Pautan disalin', 'Link copied']));
-};
+});
 redraw.push(() => {
   const c = [[SITE.feedback, ['Beri maklum balas', 'Give feedback']], [SITE.instagram, ['Instagram', 'Instagram']], [SITE.email && 'mailto:' + SITE.email, ['E-mel', 'Email']]].filter(x => x[0]);
-  $('#contact').hidden = !c.length; $('#contact').innerHTML = c.map(([h, n], i) => `<a class="btn${i ? ' ghost' : ''}" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${L(n)}</a>`).join('');
+  $('#contact').hidden = !c.length; $('#contact').innerHTML = c.map(([h, n]) => `<li><a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${L(n)}</a></li>`).join('');
 });
 
 setLang(lang); onScroll();

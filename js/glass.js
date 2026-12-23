@@ -3,7 +3,7 @@
    2. In Chromium, each glass element gets a displacement map that bends the picture at its edges, like a real lens. */
 (() => {
   const nav = document.querySelector('.nav');
-  const dark = [...document.querySelectorAll('.hero,.board,.ganjaran,.kempen,.end')];
+  const dark = [...document.querySelectorAll('.hero,.board,.ganjaran,.kempen,.end,.foot')];
   let queued = false;
   const tone = () => {
     queued = false;
@@ -56,9 +56,9 @@
     e.style.setProperty('--lens', lens(w, h, getComputedStyle(e).borderTopLeftRadius.includes('%') ? Math.floor(Math.min(w, h) / 2) : r));
     e.classList.add('lens');
   }));
-  const PICK = '.nav,.dash,.merch span,.post i,.box-x,.end .btn.white', seen = new WeakSet();
+  const PICK = '.nav,.dash,.merch span,.end .btn.white', seen = new WeakSet();
   const scan = () => document.querySelectorAll(PICK).forEach(e => { if (!seen.has(e)) { seen.add(e); sized.observe(e); } });
   scan();
-  // Merchandise and posters are redrawn when the language or gift changes.
-  ['#merch', '#tri', '#strip'].forEach(s => new MutationObserver(scan).observe(document.querySelector(s), { childList: true, subtree: true }));
+  // Merchandise is redrawn when the language or gift changes.
+  ['#merch'].forEach(s => new MutationObserver(scan).observe(document.querySelector(s), { childList: true, subtree: true }));
 })();
