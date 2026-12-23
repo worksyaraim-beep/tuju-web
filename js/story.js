@@ -39,7 +39,7 @@
     [...beats.children].forEach((b, i) => { b.classList.toggle('on', i === on); b.classList.toggle('past', i < on); });
     const enter = clamp((vh - r.top) / vh);
     phone.style.setProperty('--z', (1.08 - .08 * enter).toFixed(3));
-    film.style.setProperty('--grow', (.92 + .08 * clamp((vh - film.parentElement.getBoundingClientRect().top) / (vh * .75))).toFixed(3));
+    film.parentElement.style.setProperty('--grow', (.92 + .08 * clamp((vh - film.parentElement.getBoundingClientRect().top) / (vh * .75))).toFixed(3));
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { ask(); onScroll(); });
