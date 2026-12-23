@@ -2,19 +2,41 @@
 /* Shared by every page: language, menu, copying, sharing and the sliding highlight. */
 /* ---------- language ---------- */
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+/* Malay and English sit side by side in the page. Every other language is one file, js/lang/xx.js, that maps
+   the English text to its own. To add a language: add that file, a line here, and its script tag in both pages. */
+const LANGS = {
+  ms: { tag: 'ms', name: 'Bahasa Melayu', short: 'BM' },
+  en: { tag: 'en', name: 'English', short: 'EN' },
+  zh: { tag: 'zh-Hans', name: '简体中文', short: '中文' },
+  ta: { tag: 'ta', name: 'தமிழ்', short: 'தமிழ்' }
+};
+const WORDS = window.WORDS || {};
 let lang = 'ms';
 try { lang = localStorage.getItem('tuju-lang') || 'ms'; } catch {}
-const L = p => p[lang === 'en' ? 1 : 0];                       // p = [Malay, English]
-$$('[data-en]').forEach(e => e._ms = e.innerHTML);
+if (!LANGS[lang]) lang = 'ms';
+// p = [Malay, English]; {0}, {1} are filled from the rest. 'PM|night' tells translators which PM is meant; readers see 'PM'.
+const L = (p, ...a) => {
+  const t = lang === 'ms' ? p[0] : (lang !== 'en' && WORDS[lang]?.[p[1]]) || p[1].split('|')[0];
+  return a.length ? t.replace(/\{(\d)\}/g, (_, i) => a[i]) : t;
+};
+$$('[data-en]').forEach(e => e._ms = e.innerHTML); $$('[data-aria]').forEach(e => e._ms_ = e.getAttribute('aria-label'));
 const redraw = [];
 function setLang(l) {
-  lang = l; document.documentElement.lang = l;
+  lang = l; document.documentElement.lang = LANGS[l].tag;
   try { localStorage.setItem('tuju-lang', l); } catch {}
-  $$('[data-en]').forEach(e => e.innerHTML = l === 'en' ? e.dataset.en : e._ms);
+  $$('[data-en]').forEach(e => e.innerHTML = L([e._ms, e.dataset.en]));
+  $$('[data-aria]').forEach(e => e.setAttribute('aria-label', L([e._ms_, e.dataset.aria])));
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  $('.lang-now').textContent = LANGS[l].short;
   redraw.forEach(f => f());
 }
+/* the language menu */
+const langBox = $('.lang'), langBtn = $('.lang-btn'), langList = $('.lang-list');
+langList.innerHTML = Object.entries(LANGS).map(([k, x]) => `<button type="button" data-lang="${k}" lang="${x.tag}">${x.name}</button>`).join('');
+const openLang = on => { langBox.classList.toggle('open', on); langBtn.setAttribute('aria-expanded', on); };
+langBtn.onclick = () => { openMenu(false); openLang(!langBox.classList.contains('open')); };
 $$('[data-lang]').forEach(b => b.onclick = () => {
+  setTimeout(() => { openLang(false); if (langList.contains(document.activeElement)) langBtn.focus({ preventScroll: true }); }, calm.matches ? 0 : 420);   // long enough to see the choice land
   if (b.dataset.lang === lang) return;
   setLang(b.dataset.lang);
   if (!calm.matches) $$('main [data-en], .foot [data-en]').forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' }));
@@ -31,16 +53,20 @@ async function copy(t, done) {
     const ok = document.execCommand('copy'); a.remove();
     if (!ok) return toast(L(['Tidak dapat disalin. Cuba lagi.', 'Couldn’t copy. Try again.']));
   }
-  toast(done);
+  toast(done); sfx('done');
 }
 
 /* ---------- nav ---------- */
 const menu = $('#menu'), menuBtn = $('.menu-btn');
 const openMenu = on => { menu.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); };
-menuBtn.onclick = () => openMenu(!menu.classList.contains('open'));
+menuBtn.onclick = () => { openLang(false); openMenu(!menu.classList.contains('open')); };
 menu.onclick = e => { if (e.target.closest('a')) openMenu(false); };
-addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { openMenu(false); menuBtn.focus(); } });
-document.addEventListener('click', e => { if (!e.target.closest('.nav')) openMenu(false); });
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (menu.classList.contains('open')) { openMenu(false); menuBtn.focus(); }
+  if (langBox.classList.contains('open')) { openLang(false); langBtn.focus(); }
+});
+document.addEventListener('click', e => { if (!e.target.closest('.nav')) openMenu(false); if (!e.target.closest('.lang')) openLang(false); });
 
 /* ---------- share ---------- */
 $$('[data-share]').forEach(b => b.onclick = async () => {
@@ -65,6 +91,7 @@ $('#newsF').onsubmit = e => {
   const f = e.target, box = $('#newsE'), m = $('#newsM'), v = box.value.trim(), bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   box.setAttribute('aria-invalid', bad);
   m.innerHTML = bad ? `<span>${L(v ? ['Semak semula e-mel anda, contohnya nama@contoh.com.', 'Check your email, for example name@example.com.'] : ['Masukkan e-mel anda dahulu.', 'Enter your email first.'])}</span>` : '';
+  sfx(bad ? 'error' : 'post');
   if (bad) { box.focus(); if (!calm.matches) f.animate({ translate: ['0', '-9px', '7px', '-4px', '0'] }, { duration: 420 }); return; }
   f.reset(); f.hidden = true; $('#berita').classList.add('sent'); const ok = $('#newsOk'); ok.hidden = false; ok.focus({ preventScroll: true });
   if (!calm.matches) setTimeout(() => { const r = $('.m-seal').getBoundingClientRect(); if (r.top > 0 && r.top < innerHeight) window.sparks?.(r.left + r.width / 2, r.top + r.height / 2); }, 1650);

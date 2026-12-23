@@ -33,32 +33,34 @@ function drawGame() {
     s.disabled = state === 'right' || state === 'wrong';
     $('.tag', s).textContent = live ? L(r.tag) : '';
     $('.face', s).innerHTML = arrow(i) + (live ? `<span>${r.to.join('<br>')}</span>` : '');
-    s.setAttribute('aria-label', live ? r.to.join(', ') : L([['Kiri', 'Tengah', 'Kanan'], ['Left', 'Middle', 'Right']])[i] + L([': mula main', ': start playing']));
+    s.setAttribute('aria-label', live ? r.to.join(', ') : L(['{0}: mula main', '{0}: start playing'], L([['Kiri', 'Left'], ['Tengah', 'Middle'], ['Kanan', 'Right']][i])));
     s.classList.toggle('right', (state === 'right' || state === 'wrong') && hit);
     s.classList.toggle('miss', (state === 'right' || state === 'wrong') && !hit);
   });
   const m = Math.round(secs * 25), s = secs.toFixed(1), T = $('#dashTitle'), S = $('#dashSub');
-  const metres = L([`Pada 90 km/j, kereta anda sudah bergerak ${nf(m)} meter.`, `At 90 km/h, your car has gone ${nf(m)} metres.`]);
+  const metres = L(['Pada 90 km/j, kereta anda sudah bergerak {0} meter.', 'At 90 km/h, your car has gone {0} metres.'], nf(m));
   if (state === 'idle') { T.textContent = L(['Jom main! Cari lorong anda.', 'Let’s play! Find your lane.']); S.textContent = L(['Seret kereta ke papan tanda yang betul, sepantas yang boleh.', 'Drag the car to the correct sign, as fast as you can.']); }
-  if (state === 'play') { T.textContent = L([`Destinasi anda: ${goal}.`, `You’re going to ${goal}.`]); S.textContent = L(['Seret kereta atau tekan papan tanda yang betul.', 'Drag the car, or tap the correct sign.']); }
-  if (state === 'right') { T.textContent = L([`Betul! ${s} saat.`, `Correct! ${s} seconds.`]); S.textContent = metres; }
-  if (state === 'wrong') { const to = ROADS[order[pick]].to.join(L([' dan ', ' and '])); T.textContent = L([`Salah lorong. Lorong itu ke ${to}.`, `Wrong lane. That goes to ${to}.`]); S.textContent = metres; }
+  if (state === 'play') { T.textContent = L(['Destinasi anda: {0}.', 'You’re going to {0}.'], goal); S.textContent = L(['Seret kereta atau tekan papan tanda yang betul.', 'Drag the car, or tap the correct sign.']); }
+  if (state === 'right') { T.textContent = L(['Betul! {0} saat.', 'Correct! {0} seconds.'], s); S.textContent = metres; }
+  if (state === 'wrong') { const to = ROADS[order[pick]].to.join(L([' dan ', ' and '])); T.textContent = L(['Salah lorong. Lorong itu ke {0}.', 'Wrong lane. That goes to {0}.'], to); S.textContent = metres; }
   $('.clock').hidden = state !== 'play';
   const b = $('#play'); b.hidden = state === 'play'; b.innerHTML = ico(state === 'idle' ? 'play' : 'repeat') + L(state === 'idle' ? ['Main sekarang', 'Play now'] : ['Main lagi', 'Play again']);
-  $('#carTip').textContent = state === 'play' ? L([`Ke ${goal}`, `To ${goal}`]) : L(['Seret saya ke papan tanda!', 'Drag me to a sign!']);
+  $('#carTip').textContent = state === 'play' ? L(['Ke {0}', 'To {0}'], goal) : L(['Seret saya ke papan tanda!', 'Drag me to a sign!']);
   $('#dashNext').hidden = state === 'play' || state === 'idle';
   camera();
 }
 function clock() {
   if (game.state !== 'play') return;
-  $('#clockS').textContent = ((performance.now() - game.t0) / 1000).toFixed(1);
+  const s = (performance.now() - game.t0) / 1000; $('#clockS').textContent = s.toFixed(1);
+  if ((s | 0) > game.beat) { game.beat = s | 0; if (s < 20) sfx('tock'); }
   game.raf = requestAnimationFrame(clock);
 }
 // A new round. Focus moves with the round so keyboard and screen reader users stay in it.
 function newRound(e) {
   const o = [0, 1, 2]; for (let i = 2; i; i--) { const j = Math.random() * (i + 1) | 0; [o[i], o[j]] = [o[j], o[i]]; }
   const all = ROADS.flatMap(r => r.to).filter(x => x !== game.goal);
-  Object.assign(game, { state: 'play', order: o, goal: all[Math.random() * all.length | 0], pick: null, secs: 0 });
+  Object.assign(game, { state: 'play', order: o, goal: all[Math.random() * all.length | 0], pick: null, secs: 0, beat: 0 });
+  sfx('start');
   drawGame(); game.t0 = performance.now(); clock();
   if (!e) return;
   signs[0].focus({ preventScroll: true, focusVisible: e.detail === 0 });
@@ -68,7 +70,7 @@ function newRound(e) {
 function choose(i, e) {
   game.secs = (performance.now() - game.t0) / 1000; game.pick = i;
   game.state = ROADS[game.order[i]].to.includes(game.goal) ? 'right' : 'wrong';
-  cancelAnimationFrame(game.raf); steer(); drawGame(); $('#play').focus({ preventScroll: true, focusVisible: !!e && e.detail === 0 });
+  sfx(game.state); cancelAnimationFrame(game.raf); steer(); drawGame(); $('#play').focus({ preventScroll: true, focusVisible: !!e && e.detail === 0 });
   if (game.state === 'right' && !calm.matches) { const b = signs[i].getBoundingClientRect(); window.sparks?.(b.left + b.width / 2, b.top + b.height / 2); }
 }
 $('#play').onclick = newRound;
@@ -89,7 +91,7 @@ function steer(x, y, size = 1, turn = 0) {
 function aimAt(i) {
   if (hold.aim === i) return; hold.aim = i;
   signs.forEach((s, k) => s.classList.toggle('aim', k === i));
-  if (i === null) delete hero.dataset.aim; else { hero.dataset.aim = i; if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8); }
+  if (i === null) delete hero.dataset.aim; else { hero.dataset.aim = i; sfx('aim', i); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8); }
 }
 const centre = b => b.left + b.width / 2;
 car.onpointerdown = e => {
@@ -105,13 +107,13 @@ car.onpointermove = e => {
   x = Math.min(hero.clientWidth - 36, Math.max(36, hold.cx + x)) - hold.cx; y = Math.min(22, Math.max(-hold.up, y));
   hold.turn = hold.turn * .8 + Math.max(-14, Math.min(14, (e.clientX - hold.last) * 1.6)) * .2; hold.last = e.clientX;
   const far = Math.max(0, -y / hold.up), at_ = hold.cx + x;
-  steer(x, y, 1 - .4 * far, hold.turn);
-  clearTimeout(hold.rest); hold.rest = setTimeout(() => { if (hold) { hold.turn = 0; car.style.rotate = '0deg'; } }, 90);   // straighten up when the hand stops
+  steer(x, y, 1 - .4 * far, hold.turn); sfx.engine(Math.min(1, far * .8 + Math.abs(hold.turn) / 40));
+  clearTimeout(hold.rest); hold.rest = setTimeout(() => { if (hold) { hold.turn = 0; car.style.rotate = '0deg'; sfx.engine(0); } }, 90);   // straighten up when the hand stops
   aimAt(far < .3 ? null : hold.lanes.reduce((best, l, i) => Math.abs(l - at_) < Math.abs(hold.lanes[best] - at_) ? i : best, 0));
 };
 const letGo = keep => e => {
   if (!hold || e.pointerId !== hold.id) return;
-  const { on, aim } = hold; aimAt(null); hold = null; hero.classList.remove('drag');
+  const { on, aim } = hold; aimAt(null); hold = null; hero.classList.remove('drag'); sfx.engine();
   if (keep && on && aim !== null) choose(aim); else { steer(); if (keep && !on && game.state === 'idle') newRound(); }
 };
 hero.ondragstart = e => e.preventDefault();   // otherwise the browser drags the road picture instead and cancels ours
@@ -242,15 +244,16 @@ const VEH = [{ i: 'motorbike', n: ['Motosikal', 'Motorcycle'], max: 8, free: 1 }
 const PREF = [{ i: 'gauge', n: ['Cepat', 'Fast'], o: [0, 1, 2] }, { i: 'less-toll', n: ['Kurang tol', 'Less toll'], o: [1, 2, 0] }, { i: 'ban', n: ['Tanpa tol', 'No toll'], o: [2, 1, 0] }];
 const PRAY = [['Subuh', 355], ['Zohor', 793], ['Asar', 996], ['Maghrib', 1149], ['Isyak', 1224]];
 const plan = { v: 1, p: 0, leave: 1110, trips: 44, rain: false };
-const hm = m => m < 60 ? L([`${m} minit`, `${m} min`]) : L([`${m / 60 | 0} jam${m % 60 ? ` ${m % 60} minit` : ''}`, `${m / 60 | 0} h${m % 60 ? ` ${m % 60} min` : ''}`]);
-const at = m => { m = (m + 1440) % 1440; const h = m / 60 | 0; return `${h % 12 || 12}${L(['.', ':'])}${String(m % 60).padStart(2, '0')} ${L([h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam', h < 12 ? 'AM' : 'PM'])}`; };
+const hm = m => m < 60 ? L(['{0} minit', '{0} min'], m) : m % 60 ? L(['{0} jam {1} minit', '{0} h {1} min'], m / 60 | 0, m % 60) : L(['{0} jam', '{0} h'], m / 60 | 0);
+const DAY = [['pagi', 'AM|morning'], ['tengah hari', 'PM|noon'], ['petang', 'PM|afternoon'], ['malam', 'PM|night']];
+const at = m => { m = (m + 1440) % 1440; const h = m / 60 | 0; return L(['{0}.{1} {2}', '{0}:{1} {2}'], h % 12 || 12, String(m % 60).padStart(2, '0'), L(DAY[h < 12 ? 0 : h < 14 ? 1 : h < 19 ? 2 : 3])); };
 const rm = x => 'RM' + x.toFixed(2);
 const I = { why: 'check', moon: 'moon', rain: 'umbrella', stop: 'square-parking', coin: 'coins' };
 const fact = (i, t) => `<li>${ico(I[i])}<span>${t}</span></li>`;
 function solve() {
   const v = VEH[plan.v], toll = r => v.free ? 0 : r.toll, wet = r => plan.rain && r.water > v.max;
   const order = v.free ? PREF[0].o : PREF[plan.p].o, best = ROUTES[order.find(i => !wet(ROUTES[i]))], want = ROUTES[order[0]];
-  const why = best !== want ? L([`${want.road} dielakkan kerana paras air ${want.water} cm.`, `${want.road} avoided because of ${want.water} cm of water.`])
+  const why = best !== want ? L(['{0} dielakkan kerana paras air {1} cm.', '{0} avoided because of {1} cm of water.'], want.road, want.water)
     : best === ROUTES[0] ? L(['Laluan paling cepat untuk anda.', 'The fastest route for you.'])
     : best === ROUTES[1] ? L(['Tol lebih rendah, masa yang munasabah.', 'A lower toll and a reasonable time.']) : L(['Tiada tol di laluan ini.', 'No tolls on this route.']);
   const pr = PRAY.filter(p => p[1] >= plan.leave && p[1] <= plan.leave + best.mins).map(p => ({ name: p[0], t: p[1], km: Math.max(1, Math.round(best.km * (p[1] - plan.leave) / best.mins)) }));
@@ -260,34 +263,34 @@ function solve() {
   let month = '';
   if (v.free) month = L(['Tiada tol untuk motosikal.', 'No toll for motorcycles.']);
   else if (other !== best && money) month = best === ROUTES[0]
-    ? L([`${other.road} menjimatkan ${rm(money)} sebulan, tetapi masa bertambah ${h} jam.`, `${other.road} saves ${rm(money)} a month but adds ${h} hours.`])
-    : L([`Menjimatkan ${rm(money)} sebulan, tetapi masa bertambah ${h} jam.`, `Saves ${rm(money)} a month but adds ${h} hours.`]);
+    ? L(['{0} menjimatkan {1} sebulan, tetapi masa bertambah {2} jam.', '{0} saves {1} a month but adds {2} hours.'], other.road, rm(money), h)
+    : L(['Menjimatkan {0} sebulan, tetapi masa bertambah {1} jam.', 'Saves {0} a month but adds {1} hours.'], rm(money), h);
   return { v, toll, wet, best, why, pr, month };
 }
 function planText() {
   const { best, toll, why, pr, month } = solve();
   return [L(['Rancangan TuJu ke One Utama', 'TuJu plan to One Utama']), `${best.road}: ${hm(best.mins)}, ${best.km} km, ${toll(best) ? rm(toll(best)) : L(['tanpa tol', 'no toll'])}`,
-    L([`Bertolak ${at(plan.leave)}, tiba ${at(plan.leave + best.mins)}`, `Leave ${at(plan.leave)}, arrive ${at(plan.leave + best.mins)}`]), why, ...pr.map(p => L([`${p.name} ${at(p.t)}, sekitar km ${p.km}`, `${p.name} ${at(p.t)}, around km ${p.km}`])), month,
+    L(['Bertolak {0}, tiba {1}', 'Leave {0}, arrive {1}'], at(plan.leave), at(plan.leave + best.mins)), why, ...pr.map(p => L(['{0} {1}, sekitar km {2}', '{0} {1}, around km {2}'], p.name, at(p.t), p.km)), month,
     L(['(Angka ialah ilustrasi)', '(Illustrative figures)'])].filter(Boolean).join('\n');
 }
 function drawPlan() {
   const { v, toll, wet, best, why, pr, month } = solve(), rows = [...ROUTES].sort((a, b) => (a === best) - (b === best));
   $('#oLeave').textContent = at(plan.leave); $('#oTrips').textContent = plan.trips;
   const facts = [fact('why', why)];
-  if (pr.length) pr.forEach(p => facts.push(fact('moon', L([`${p.name} ${at(p.t)}, sekitar km\u00a0${p.km}.`, `${p.name} ${at(p.t)}, around km\u00a0${p.km}.`]))));
+  if (pr.length) pr.forEach(p => facts.push(fact('moon', L(['{0} {1}, sekitar km\u00a0{2}.', '{0} {1}, around km\u00a0{2}.'], p.name, at(p.t), p.km))));
   else facts.push(fact('moon', L(['Tiada waktu solat dalam perjalanan.', 'No prayer time on this drive.'])));
   if (plan.rain && v.free) facts.push(fact('rain', L(['Berteduh di hentian yang bertanda.', 'Wait out the rain at a marked stop.'])));
   facts.push(fact('stop', L(['R&R USJ ada 42 petak kosong.', 'R&R USJ has 42 free spaces.'])));
   if (month) facts.push(fact('coin', month));
   $('#planOut').innerHTML = `
-  <svg class="map" viewBox="0 14 640 292" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${L([`Peta laluan, ${best.road} dipilih`, `Route map, ${best.road} selected`])}">
+  <svg class="map" viewBox="0 14 640 292" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${L(['Peta laluan, {0} dipilih', 'Route map, {0} selected'], best.road)}">
     <g class="st"><path d="M0 48H640M0 120H640M0 224H640M130 0V340M240 0V340M390 0V340M480 0V340M600 0V340"/></g><path d="M-10 320C120 300 180 330 300 322S520 250 650 270" fill="none" stroke="#b4d8f5" stroke-width="26"/>
     ${rows.map(r => `<path class="rt${r === best ? ' on' : ''}${wet(r) ? ' bad' : ''}" d="${r.path}"/>`).join('')}
     <circle cx="70" cy="250" r="13" fill="#fff" stroke="#0862cf" stroke-width="7"/><path d="M560 98c-22-26-25-34-25-44a25 25 0 0 1 50 0c0 10-3 18-25 44z" fill="#0d2c54"/><circle cx="560" cy="54" r="9" fill="#fff"/>
     <text x="70" y="222" text-anchor="middle">${L(['Anda', 'You'])}</text><text x="528" y="46" text-anchor="end">One Utama</text></svg>
-  <div class="pbody"><div class="pick"><div><h3>${L([`Ikut ${best.road}`, `Take the ${best.road}`])}</h3><p>${best.km} km, ${toll(best) ? L([`tol ${rm(toll(best))}`, `${rm(toll(best))} toll`]) : L(['tanpa tol', 'no toll'])}</p></div>
-    <div class="big">${hm(best.mins)}<small>${L([`tiba ${at(plan.leave + best.mins)}`, `arrive ${at(plan.leave + best.mins)}`])}</small></div></div>
-  <ul class="opts">${ROUTES.map(r => `<li><b>${r.road}</b><span>${hm(r.mins)}</span><span>${toll(r) ? rm(toll(r)) : L(['Tanpa tol', 'No toll'])}</span><span class="${r === best ? 'on' : wet(r) ? 'no' : ''}">${r === best ? L(['Dicadangkan', 'Suggested']) : wet(r) ? L([`Air ${r.water} cm`, `${r.water} cm deep`]) : plan.rain && !r.water ? L(['Tiada air', 'No water']) : ''}</span></li>`).join('')}</ul>
+  <div class="pbody"><div class="pick"><div><h3>${L(['Ikut {0}', 'Take the {0}'], best.road)}</h3><p>${best.km} km, ${toll(best) ? L(['tol {0}', '{0} toll'], rm(toll(best))) : L(['tanpa tol', 'no toll'])}</p></div>
+    <div class="big">${hm(best.mins)}<small>${L(['tiba {0}', 'arrive {0}'], at(plan.leave + best.mins))}</small></div></div>
+  <ul class="opts">${ROUTES.map(r => `<li><b>${r.road}</b><span>${hm(r.mins)}</span><span>${toll(r) ? rm(toll(r)) : L(['Tanpa tol', 'No toll'])}</span><span class="${r === best ? 'on' : wet(r) ? 'no' : ''}">${r === best ? L(['Dicadangkan', 'Suggested']) : wet(r) ? L(['Air {0} cm', '{0} cm deep'], r.water) : plan.rain && !r.water ? L(['Tiada air', 'No water']) : ''}</span></li>`).join('')}</ul>
   <ul class="facts">${facts.join('')}</ul>
   <div class="pact"><button class="btn small" type="button" id="pCopy">${ico('copy')}${L(['Salin', 'Copy'])}</button><a class="btn small line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(planText())}"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a></div>
   <p class="sample">${L(['Angka ialah ilustrasi. Semak keadaan jalan sebelum bertolak.', 'Figures are illustrative. Check road conditions before you leave.'])}</p></div>`;
@@ -344,7 +347,7 @@ function drawFeats() {
   board.append(fview);                       // keep it out of the list while the list is rebuilt
   const sameLang = chipsLang === lang; chipsLang = lang;
   if (sameLang) $$('#chips button').forEach((b, i) => b.setAttribute('aria-pressed', i === fWhen));
-  else $('#chips').innerHTML = WHEN.map((w, i) => `<button type="button" data-i="${i}" aria-pressed="${i === fWhen}">${ico(w[2])}${L(w)}</button>`).join('');
+  else $('#chips').innerHTML = WHEN.map((w, i) => `<button type="button" data-i="${i}" aria-pressed="${i === fWhen}">${ico(w[2])}${L([w[0], w[1]])}</button>`).join('');
   const list = FEATS.map((f, i) => [f, i]).filter(([f]) => f[0] === fWhen);
   if (!list.some(([, i]) => i === fSel)) fSel = list[0][1];
   $('#flist').innerHTML = list.map(([f, i], k) => `<li style="--i:${k}"><button type="button" data-i="${i}" aria-pressed="${i === fSel}">${ico(f[5])}<span>${L(f[2])}</span>${f[4] ? `<em>${L(f[4])}</em>` : ''}</button><div class="fold"><div><p>${L(f[3])}</p></div></div></li>`).join('');
@@ -354,7 +357,7 @@ function drawFeats() {
 function showFeat() {
   const f = FEATS[fSel];
   $$('#flist button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === fSel));
-  $('#fImg').src = `img/app/${f[1]}.webp`; $('#fImg').alt = L([`Skrin TuJu: ${f[2][0]}`, `TuJu screen: ${f[2][1]}`]);
+  $('#fImg').src = `img/app/${f[1]}.webp`; $('#fImg').alt = L(['Skrin TuJu: {0}', 'TuJu screen: {0}'], L(f[2]));
   if (narrow.matches) $(`#flist [data-i="${fSel}"]`).parentElement.append(fview); else board.append(fview);
 }
 $('#chips').onclick = e => { const b = e.target.closest('button'); if (b) { fWhen = +b.dataset.i; fSel = -1; drawFeats(); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } };
@@ -382,7 +385,7 @@ const GIFTS = [
   { b: 'UNQ', w: 55, brand: 'UNIQLO', n: ['RM50', 'RM50'], c: 5000 },
 ];
 let gift = GIFTS.findIndex(g => g.b === 'PET');
-const pts = g => `${nf(g.c)} ${L(['mata', 'points'])}`;
+const pts = g => L(['{0} mata', '{0} points'], nf(g.c));
 const gb = (g, i) => g.id ? `<button class="rw-item" type="button" data-i="${i}"><img src="img/merch/${g.id}.webp" alt="" loading="lazy" width="696" height="696"><span>${L(g.n)}</span></button>`
   : `<button class="rw-logo" type="button" data-i="${i}" aria-label="${g.brand}, ${L(g.n)}, ${pts(g)}"><img src="img/brands/${g.b}.webp" alt="" style="--w:${g.w}px"></button>`;
 const showTab = k => {
@@ -392,8 +395,8 @@ const showTab = k => {
 function drawCalc() {
   const g = GIFTS[gift], t = +$('#fWeek').value, km = +$('#fKm').value, per = t * km, w = Math.ceil(g.c / per);
   $('#oWeek').textContent = t; $('#oKm').textContent = `${km} km`; $('#cName').textContent = g.brand ? `${g.brand}, ${L(g.n)}` : L(g.n);
-  const wk = L([`${w} minggu`, `${w} week${w > 1 ? 's' : ''}`]); window.rollNumber ? rollNumber($('#cWeeks'), wk) : $('#cWeeks').textContent = wk;
-  $('#cMath').textContent = L([`${pts(g)}, ${nf(per)} seminggu`, `${pts(g)}, ${nf(per)} a week`]);
+  const wk = L(['{0} minggu', w > 1 ? '{0} weeks' : '{0} week'], w); window.rollNumber ? rollNumber($('#cWeeks'), wk) : $('#cWeeks').textContent = wk;
+  $('#cMath').textContent = L(['{0}, {1} seminggu', '{0}, {1} a week'], pts(g), nf(per));
   $$('#merch button, #brands button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === gift));
 }
 $('.rw-stage').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { gift = +b.dataset.i; drawCalc(); if ($('.rw-out').getBoundingClientRect().bottom < 90) toast(`${$('#cName').textContent}: ${$('#cWeeks').dataset.to || $('#cWeeks').textContent}`); } };
@@ -413,14 +416,14 @@ function drawTier() {
   const xp = Math.round(+xpIn.value), k = TIERS.findLastIndex(t => xp >= t.xp), t = TIERS[k], next = TIERS[k + 1];
   tierBox.style.setProperty('--p', xp / 5000);
   xpIn.setAttribute('aria-valuetext', `${nf(xp)} XP, ${t.n}`);
-  $('#tLeft').textContent = next ? L([`${nf(next.xp - xp)} XP lagi ke ${next.n}`, `${nf(next.xp - xp)} XP to ${next.n}`]) : L(['Tahap tertinggi', 'Top tier']);
+  $('#tLeft').textContent = next ? L(['{0} XP lagi ke {1}', '{0} XP to {1}'], nf(next.xp - xp), next.n) : L(['Tahap tertinggi', 'Top tier']);
   if (k === tierNow) return;
-  const first = tierNow < 0; tierNow = k; tierBox.style.setProperty('--c', t.c);
+  const first = tierNow < 0; if (!first) sfx(k > tierNow ? 'level' : 'close'); tierNow = k; tierBox.style.setProperty('--c', t.c);
   $('#tName').textContent = t.n;
   $$('#tStops button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
   $('#tPerks').innerHTML = t.p.map(p => `<li>${ico(p[0])}<span>${L([p[1], p[2]])}</span></li>`).join('');
   const w = (next || t), n = w.need;
-  $('#tNeed').textContent = L([`${w.n} juga memerlukan ${n[0]} sumbangan dan ${n[1]} penebusan.`, `${w.n} also needs ${n[0]} contributions and ${n[1]} redemptions.`]);
+  $('#tNeed').textContent = L(['{0} juga memerlukan {1} sumbangan dan {2} penebusan.', '{0} also needs {1} contributions and {2} redemptions.'], w.n, n[0], n[1]);
   if (!first && !calm.matches) [...$$('#tPerks li'), $('#tName')].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: (i % 3) * 90, easing: 'cubic-bezier(.4,.05,.12,1)', fill: 'backwards' }));
 }
 function xpTo(v) {
@@ -440,10 +443,11 @@ redraw.push(() => { $('#merch').innerHTML = GIFTS.map((g, i) => g.id ? gb(g, i) 
 const film = $('#film'), filmSnd = $('#filmSnd'); let reel = 'film', filmSeen = false, filmStop = calm.matches;
 const filmPlay = () => { if (filmSeen && !filmStop) film.play().catch(() => {}); };
 function loadFilm() {
-  const k = `${reel}-${lang}`; film.pause(); film.poster = `img/${reel}.webp`; film.src = `video/${k}.mp4`;
+  const k = `${reel}-${lang}`, voice = `${reel}-${lang === 'ms' ? 'ms' : 'en'}`, own = WORDS[lang]?.[`cc-${reel}`];   // other languages: the English film with their own captions
+  film.pause(); film.poster = `img/${reel}.webp`; film.src = `video/${voice}.mp4`;
   [...film.textTracks].forEach(t => t.mode = 'disabled');
   let t = [...film.textTracks].find(t => t.label === k);          // captions are added from data so they also work from a folder
-  if (!t) { t = film.addTextTrack('captions', k, lang); CAPTIONS[k].forEach(c => t.addCue(new VTTCue(...c))); }
+  if (!t) { t = film.addTextTrack('captions', k, LANGS[lang].tag); CAPTIONS[voice].forEach((c, i) => t.addCue(new VTTCue(c[0], c[1], own?.[i] || c[2]))); }
   t.mode = 'showing';
   $$('[data-film]').forEach(b => b.setAttribute('aria-pressed', b.dataset.film === reel));
   filmSnd.innerHTML = ico('volume-2') + L(['Hidupkan suara', 'Turn on sound']); filmPlay();
@@ -463,7 +467,7 @@ document.addEventListener('click', e => {
 
 /* ---------- end ---------- */
 /* ---------- the highlight slides to the choice you make ---------- */
-const pills = ['.lang', '#chips', '.kempen .film-tabs', '#fVeh', '#fPref', '#rwTabs', '#brands'].map(q => $(q));
+const pills = ['.lang-list', '#chips', '.kempen .film-tabs', '#fVeh', '#fPref', '#rwTabs', '#brands'].map(q => $(q));
 const slidePills = () => pills.forEach(slidePill);
 pills.forEach(b => { ['click', 'change'].forEach(t => b.addEventListener(t, () => requestAnimationFrame(() => slidePill(b)))); new ResizeObserver(() => slidePill(b)).observe(b); });
 document.addEventListener('click', e => { if (e.target.closest('[data-cat]')) slidePills(); });

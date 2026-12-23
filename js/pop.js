@@ -73,7 +73,7 @@
 
   // Squash and bounce back on press
   document.addEventListener('click', e => {
-    const b = e.target.closest('.btn,.slide-ctl>button,.menu-btn,.chips button,.film-tabs button,.rw-logo,.rw-item,.seg label,.lang button,.next li,.tier-stops button');
+    const b = e.target.closest('.btn,.slide-ctl>button,.menu-btn,.chips button,.film-tabs button,.rw-logo,.rw-item,.seg label,.lang button,.snd-btn,.next li,.tier-stops button');
     if (b) b.animate({ scale: [.86, 1] }, { duration: 950, easing: POP });
     if (b && b.matches('[data-share],#pCopy')) sparks(e.clientX, e.clientY);
   });
@@ -94,6 +94,7 @@
     const a = b.getBoundingClientRect(), t = $('#cWeeks'), z = t.getBoundingClientRect();
     if (z.bottom < 80 || z.top > innerHeight) return;
     const x = a.left + a.width / 2, y = a.top + a.height / 2, X = z.left + Math.min(z.width, 220) / 2, Y = z.top + z.height / 2;
+    sfx('coins');
     for (let i = 0; i < 7; i++) {
       const c = drop('coin'), ox = (Math.random() - .5) * 90, up = 70 + Math.random() * 70;
       c.animate([{ transform: `translate(${x}px,${y}px) scale(0)` }, { transform: `translate(${x + ox}px,${y - up}px) scale(1.1)`, offset: .35, easing: 'cubic-bezier(.5,0,.8,.6)' }, { transform: `translate(${X}px,${Y}px) scale(.5)` }], { duration: 900 + i * 70, easing: 'cubic-bezier(.2,.8,.4,1)', fill: 'both' }).onfinish = () => c.remove();

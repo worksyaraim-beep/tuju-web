@@ -114,6 +114,6 @@
   }, { passive: true });
   addEventListener('resize', () => close());
 
-  const names = () => $$('[data-peek]').forEach(el => el.setAttribute('aria-label', L([`Lihat skrin penuh: ${(el.closest('.card')?.querySelector('h3') || { textContent: FEATS[fSel][2][0] }).textContent}`, `See the full screen: ${(el.closest('.card')?.querySelector('h3') || { textContent: FEATS[fSel][2][1] }).textContent}`])));
+  const names = () => $$('[data-peek]').forEach(el => el.setAttribute('aria-label', L(['Lihat skrin penuh: {0}', 'See the full screen: {0}'], el.closest('.card')?.querySelector('h3').textContent || L(FEATS[fSel][2]))));
   names(); redraw.push(names); $('#semua').addEventListener('click', () => setTimeout(names));
 })();

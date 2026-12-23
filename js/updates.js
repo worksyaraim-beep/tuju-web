@@ -104,7 +104,7 @@
       if (on && !was && !calm.matches) g.animate({ opacity: [0, 1], scale: [.9, 1] }, { duration: 900, easing: window.SPRING || 'ease-out' });
     });
   };
-  const boxes = [$('.lang'), tabs], place = () => boxes.forEach(slidePill);
+  const boxes = [langList, tabs], place = () => boxes.forEach(slidePill);
   boxes.forEach(b => { b.addEventListener('click', () => requestAnimationFrame(() => slidePill(b))); new ResizeObserver(() => slidePill(b)).observe(b); });
   const here = $('#menu a[aria-current]'), mark = () => { menu.classList.add('has'); menu.style.setProperty('--gx', here.offsetLeft + 'px'); menu.style.setProperty('--gw', here.offsetWidth + 'px'); };
   addEventListener('resize', mark); document.fonts.ready.then(() => { mark(); place(); }); redraw.push(mark, place);

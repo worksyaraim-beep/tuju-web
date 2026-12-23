@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><b data-sky="pagi"></b><b data-sky="siang"></b><b data-sky="petang"></b><b data-sky="emas"></b><b data-sky="senja"></b><i class="cl far"></i><i class="cl near"></i></div>
@@ -23,7 +23,7 @@
 
 <header class="nav" id="top">
   <a class="brand" href="#top" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
-  <nav id="menu" aria-label="Utama"><i class="glider" aria-hidden="true"></i>
+  <nav id="menu" aria-label="Utama" data-aria="Main"><i class="glider" aria-hidden="true"></i>
     <a href="#pandu" data-en="Guidance">Panduan</a>
     <a href="#ciri" data-en="Features">Ciri</a>
     <a href="#rancang" data-en="Routes">Laluan</a>
@@ -32,9 +32,12 @@
     <a href="#soalan" data-en="FAQ">Soalan</a>
     <a href="kemas-kini.html" data-en="Updates">Kemas kini</a>
   </nav>
-  <div class="lang" role="group" aria-label="Bahasa / Language">
-    <button type="button" data-lang="ms" aria-pressed="true" aria-label="Bahasa Melayu">BM</button>
-    <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+  <div class="nav-tools">
+    <div class="lang">
+      <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langList"><x-i n="globe"></x-i><span class="vh">Bahasa / Language: </span><span class="lang-now">BM</span></button>
+      <div class="lang-list" id="langList" role="group" aria-label="Bahasa / Language"></div>
+    </div>
+    <button class="snd-btn" type="button" id="snd"></button>
   </div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-en="Menu">Menu</button>
 </header>
@@ -81,7 +84,7 @@
       <p data-en="Swipe to watch. Turn on the sound to listen.">Leret untuk menonton. Hidupkan suara untuk mendengar.</p>
     </header>
   </div>
-  <div class="slides" id="slides" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Situasi"></div>
+  <div class="slides" id="slides" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Situasi" data-aria="Situations"></div>
   <div class="slide-ctl">
     <button type="button" id="sPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="dots" id="dots"></div>
@@ -122,7 +125,7 @@
   <div class="board" id="semua">
     <div class="board-main">
       <h2 data-en="Every feature, sorted by need">Semua ciri mengikut keperluan anda</h2>
-      <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+      <div class="chips" id="chips" role="group" aria-label="Kategori" data-aria="Categories"></div>
       <ul class="flist" id="flist"></ul>
     </div>
     <aside class="fview" id="fview"><div class="phone" role="button" tabindex="0" data-peek=""><img id="fImg" alt="" width="603" height="1311" loading="lazy"></div></aside>
@@ -161,8 +164,8 @@
         <label class="range"><span class="lab"><x-i n="repeat"></x-i><span data-en="Trips a week">Perjalanan seminggu</span></span><output id="oWeek"></output><input type="range" id="fWeek" min="1" max="20" step="1" value="10"></label>
       </div>
       <div class="rw-pick">
-        <div class="film-tabs rw-tabs" id="rwTabs" role="group" aria-label="Ganjaran"><button type="button" data-tab="0" aria-pressed="true" data-en="Brand vouchers">Baucar jenama</button><button type="button" data-tab="1" aria-pressed="false" data-en="TuJu gifts">Barangan TuJu</button></div>
-        <div class="rw-stage"><div class="rw-logos" id="brands" role="group" aria-label="Jenama"></div><div class="rw-items" id="merch" role="group" aria-label="Barangan TuJu" inert></div></div>
+        <div class="film-tabs rw-tabs" id="rwTabs" role="group" aria-label="Ganjaran" data-aria="Rewards"><button type="button" data-tab="0" aria-pressed="true" data-en="Brand vouchers">Baucar jenama</button><button type="button" data-tab="1" aria-pressed="false" data-en="TuJu gifts">Barangan TuJu</button></div>
+        <div class="rw-stage"><div class="rw-logos" id="brands" role="group" aria-label="Jenama" data-aria="Brands"></div><div class="rw-items" id="merch" role="group" aria-label="Barangan TuJu" data-aria="TuJu gifts" inert></div></div>
       </div>
     </div>
     <div class="tier" id="tier">
@@ -214,8 +217,9 @@
       <li class="n-mrt"><i class="nx"><img src="img/brands/RKL.webp" alt="Rapid KL" width="480" height="100" loading="lazy"></i><em data-en="Beta">Beta</em><b data-en="MRT near you">MRT berdekatan</b><span data-en="Next trains and station parking">Tren seterusnya dan parkir di stesen</span></li>
       <li class="n-fix"><i class="nx"><img src="img/brands/JPJ.webp" alt="JPJ" width="320" height="335" loading="lazy"></i><em data-en="Q3 2027">Suku ke-3 2027</em><b data-en="Breakdown assist">Bantuan kereta rosak</b><span data-en="The nearest highway patrol">Peronda lebuh raya yang terdekat</span></li>
       <li class="n-art"><i class="nx" aria-hidden="true"><u></u><u></u><u></u></i><em data-en="Q2 2027">Suku ke-2 2027</em><b data-en="New app themes">Tema aplikasi baharu</b><span data-en="Rainforest, Batik Gold and more">Rainforest, Batik Gold dan lagi</span></li>
+      <li class="n-lang"><i class="nx" aria-hidden="true"><i lang="zh-Hans">文</i><i>A</i><i lang="ta">த</i></i><em data-en="Q3 2027">Suku ke-3 2027</em><b data-en="More languages">Lebih banyak bahasa</b><span data-en="Chinese and Tamil in the app">Bahasa Cina dan Tamil dalam aplikasi</span></li>
       <li class="n-shop"><i class="nx"><img src="img/brands/GPLAY.svg" alt="Google Play" width="29" height="32" loading="lazy"></i><em data-en="Q4 2027">Suku ke-4 2027</em><b data-en="TuJu for Android">TuJu untuk Android</b><span data-en="Available on Google Play">Boleh didapati di Google Play</span></li>
-      <li class="n-shop"><i class="nx"><img src="img/brands/HAG.svg" alt="Huawei AppGallery" width="36" height="36" loading="lazy"></i><em data-en="Q4 2027">Suku ke-4 2027</em><b data-en="TuJu for Huawei">TuJu untuk Huawei</b><span data-en="AppGallery: EMUI 16 (global) and HarmonyOS 7 (China ROM)">AppGallery: EMUI 16 (global) dan HarmonyOS 7 (ROM China)</span></li>
+      <li class="n-shop"><i class="nx"><img src="img/brands/HAG.svg" alt="Huawei AppGallery" width="36" height="36" loading="lazy"></i><em data-en="Q4 2027">Suku ke-4 2027</em><b data-en="TuJu for Huawei">TuJu untuk Huawei</b><span data-en="Huawei EMUI 16 (Global)">Huawei EMUI 16 (Global)</span></li>
     </ul>
   </div>
   <p class="next-all"><a class="btn line" href="kemas-kini.html"><x-i n="milestone"></x-i><span data-en="See every update">Lihat semua kemas kini</span></a></p>
@@ -250,7 +254,7 @@
     <div class="faq">
       <details open><summary><x-i n="calendar-days"></x-i><span data-en="When can I download TuJu?">Bilakah TuJu boleh dimuat turun?</span></summary><p data-en="Expected in the second quarter of 2027 for iPhone, and the fourth quarter for Android and Huawei. &lt;a href=&quot;kemas-kini.html&quot;&gt;See the updates&lt;/a&gt;.">Dijangka pada suku kedua 2027 untuk iPhone, dan suku keempat untuk Android serta Huawei. <a href="kemas-kini.html">Lihat kemas kini</a>.</p></details>
       <details><summary><x-i n="split"></x-i><span data-en="What makes TuJu different from other apps?">Apakah yang membezakan TuJu daripada aplikasi lain?</span></summary><p data-en="TuJu shows the right lane, not just the direction.">TuJu menunjukkan lorong yang betul, bukan arah sahaja.</p></details>
-      <details><summary><x-i n="audio-lines"></x-i><span data-en="Can I use it in Malay?">Bolehkah saya menggunakan Bahasa Melayu?</span></summary><p data-en="Yes. Voice guidance comes in two languages.">Boleh. Panduan suara tersedia dalam dua bahasa.</p></details>
+      <details><summary><x-i n="languages"></x-i><span data-en="Which languages does TuJu support?">TuJu tersedia dalam bahasa apa?</span></summary><p data-en="The app and its voice guidance come in Malay and English. Chinese and Tamil are expected in the third quarter of 2027.">Aplikasi dan panduan suara tersedia dalam Bahasa Melayu dan Bahasa Inggeris. Bahasa Cina dan Tamil dijangka pada suku ketiga 2027.</p></details>
       <details><summary><x-i n="car-taxi-front"></x-i><span data-en="What if I’m not driving?">Bagaimana jika saya tidak memandu?</span></summary><p data-en="Compare e-hailing fares and book from TuJu.">Bandingkan tambang e-hailing dan tempah dari TuJu.</p></details>
       <details><summary><x-i n="clock"></x-i><span data-en="Is the data on this page live?">Adakah data di laman ini data semasa?</span></summary><p data-en="No. The times, tolls and water levels shown are illustrative.">Bukan. Masa, tol dan paras air yang dipaparkan ialah ilustrasi.</p></details>
       <details><summary><x-i n="tag"></x-i><span data-en="Are the brands here official partners?">Adakah jenama di sini rakan rasmi TuJu?</span></summary><p data-en="No. Brand and agency logos are shown for illustration only.">Bukan. Logo jenama dan agensi dipaparkan sebagai ilustrasi sahaja.</p></details>
@@ -271,12 +275,12 @@
       <div class="foot-brand"><a class="brand" href="#top" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
         <p data-en="Navigation made for Malaysian roads.">Navigasi untuk jalan raya Malaysia.</p>
         <a class="foot-ig" href="https://www.instagram.com/tujuapp.my/" target="_blank" rel="noopener"><x-i n="instagram"></x-i><span>@tujuapp.my</span></a></div>
-      <nav aria-label="Panduan"><h3 data-en="On the road">Di jalan</h3><ul>
+      <nav aria-label="Panduan" data-aria="Guidance"><h3 data-en="On the road">Di jalan</h3><ul>
         <li><a href="#slides" data-slide="0" data-en="3D lane guidance">Panduan lorong 3D</a></li>
         <li><a href="#slides" data-slide="1" data-en="Wrong-lane alert">Amaran salah lorong</a></li>
         <li><a href="#slides" data-slide="2" data-en="Toll lanes">Lorong tol</a></li>
         <li><a href="#semua" data-cat="2" data-en="Safety">Keselamatan</a></li></ul></nav>
-      <nav aria-label="Rancang"><h3 data-en="Plan a trip">Rancang perjalanan</h3><ul>
+      <nav aria-label="Rancang" data-aria="Plan a trip"><h3 data-en="Plan a trip">Rancang perjalanan</h3><ul>
         <li><a href="#rancang" data-en="Compare routes">Bandingkan laluan</a></li>
         <li><a href="#semua" data-cat="3" data-en="R&amp;R stops">Hentian R&amp;R</a></li>
         <li><a href="#semua" data-cat="4" data-en="E-hailing and MRT">E-hailing dan MRT</a></li></ul></nav>
@@ -297,14 +301,17 @@
 <div class="toast" role="status" id="toast"></div>
 
 <script src="js/captions.js"></script>
-<script src="js/icons.js?v=22"></script>
-<script src="js/core.js?v=22"></script>
-<script src="js/app.js?v=22"></script>
-<script src="js/story.js?v=22"></script>
-<script src="js/glass.js?v=22"></script>
+<script src="js/icons.js?v=23"></script>
+<script src="js/lang/zh.js?v=23"></script>
+<script src="js/lang/ta.js?v=23"></script>
+<script src="js/core.js?v=23"></script>
+<script src="js/sound.js?v=23"></script>
+<script src="js/app.js?v=23"></script>
+<script src="js/story.js?v=23"></script>
+<script src="js/glass.js?v=23"></script>
 <script src="js/vendor/motion.js"></script>
-<script src="js/motion.js?v=22"></script>
-<script src="js/peek.js?v=22"></script>
-<script src="js/pop.js?v=22"></script><script src="js/fresh.js?v=22"></script>
+<script src="js/motion.js?v=23"></script>
+<script src="js/peek.js?v=23"></script>
+<script src="js/pop.js?v=23"></script><script src="js/fresh.js?v=23"></script>
 </body>
 </html>

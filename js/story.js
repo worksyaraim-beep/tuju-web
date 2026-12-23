@@ -46,7 +46,9 @@
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { ask(); onScroll(); });
 
   const render = () => {
-    say.innerHTML = L(SAY).split(' ').map(w => `<span>${w}</span>`).join(' ');
+    // Chinese has no spaces, so it lights up character by character; a number, a word or a full stop stays whole
+    const text = L(SAY), han = /[\u4e00-\u9fff]/.test(text), words = han ? text.match(/[A-Za-z0-9.\/]+|[^，。、]?[，。、]|./g) : text.split(' ');
+    say.innerHTML = words.map(w => `<span>${w}</span>`).join(han ? '' : ' ');
     beats.innerHTML = STEPS.map(s => `<div class="beat"><b>${L(s[1])}</b><p>${L(s[2])}</p></div>`).join('');
     reel.setAttribute('aria-label', L(['Panduan TuJu menghampiri susur keluar', 'TuJu guidance approaching an exit']));
     frame(); onScroll();

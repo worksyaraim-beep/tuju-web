@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><b data-sky="pagi"></b><b data-sky="siang"></b><b data-sky="petang"></b><b data-sky="emas"></b><b data-sky="senja"></b><i class="cl far"></i><i class="cl near"></i></div>
@@ -23,7 +23,7 @@
 
 <header class="nav" id="top">
   <a class="brand" href="./" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
-  <nav id="menu" aria-label="Utama"><i class="glider" aria-hidden="true"></i>
+  <nav id="menu" aria-label="Utama" data-aria="Main"><i class="glider" aria-hidden="true"></i>
     <a href="./#pandu" data-en="Guidance">Panduan</a>
     <a href="./#ciri" data-en="Features">Ciri</a>
     <a href="./#rancang" data-en="Routes">Laluan</a>
@@ -32,9 +32,12 @@
     <a href="./#soalan" data-en="FAQ">Soalan</a>
     <a href="kemas-kini.html" aria-current="page" data-en="Updates">Kemas kini</a>
   </nav>
-  <div class="lang" role="group" aria-label="Bahasa / Language">
-    <button type="button" data-lang="ms" aria-pressed="true" aria-label="Bahasa Melayu">BM</button>
-    <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+  <div class="nav-tools">
+    <div class="lang">
+      <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langList"><x-i n="globe"></x-i><span class="vh">Bahasa / Language: </span><span class="lang-now">BM</span></button>
+      <div class="lang-list" id="langList" role="group" aria-label="Bahasa / Language"></div>
+    </div>
+    <button class="snd-btn" type="button" id="snd"></button>
   </div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-en="Menu">Menu</button>
 </header>
@@ -63,11 +66,11 @@
       </div></article>
       <article class="gate"><div class="gate-in">
         <p class="gate-date" data-en="Expected third quarter of 2027">Dijangka suku ketiga 2027</p>
-        <div class="gate-face"><b class="gate-v">1.1</b><div><h2 data-en="Breakdown assist">Bantuan kereta rosak</h2><ul><li><x-i n="wrench"></x-i><span data-en="Nearest highway patrol">Peronda lebuh raya terdekat</span></li></ul></div></div>
+        <div class="gate-face"><b class="gate-v">1.1</b><div><h2 data-en="More languages">Lebih banyak bahasa</h2><ul><li><x-i n="languages"></x-i><span data-en="Chinese and Tamil">Bahasa Cina dan Tamil</span></li><li><x-i n="wrench"></x-i><span data-en="Breakdown assist">Bantuan kereta rosak</span></li></ul></div></div>
       </div></article>
       <article class="gate"><div class="gate-in">
         <p class="gate-date" data-en="Expected fourth quarter of 2027">Dijangka suku keempat 2027</p>
-        <div class="gate-face"><b class="gate-v">1.2</b><div><h2 data-en="Android and Huawei">Android dan Huawei</h2><ul><li><img src="img/brands/GPLAY.svg" alt="" width="22" height="22"><span data-en="Android on Google Play">Android di Google Play</span></li><li><img src="img/brands/HAG.svg" alt="" width="22" height="22"><span data-en="AppGallery: EMUI 16 (global)">AppGallery: EMUI 16 (global)</span></li><li><img src="img/brands/HAG.svg" alt="" width="22" height="22"><span data-en="AppGallery: HarmonyOS 7 (China ROM)">AppGallery: HarmonyOS 7 (ROM China)</span></li></ul></div></div>
+        <div class="gate-face"><b class="gate-v">1.2</b><div><h2 data-en="Android and Huawei">Android dan Huawei</h2><ul><li><img src="img/brands/GPLAY.svg" alt="" width="22" height="22"><span data-en="Android on Google Play">Android di Google Play</span></li><li><img src="img/brands/HAG.svg" alt="" width="22" height="22"><span data-en="Huawei EMUI 16 (Global)">Huawei EMUI 16 (Global)</span></li></ul></div></div>
       </div></article>
     </div>
     <div class="dash trip-dash">
@@ -82,7 +85,7 @@
 <section class="past" id="sejarah" data-at="siang">
   <div class="wrap">
     <div class="past-head"><h2 data-en="Already behind us">Sudah dilalui</h2>
-      <div class="film-tabs rw-tabs" id="relTabs" role="group" aria-label="Tapis / Filter"><button type="button" data-f="all" aria-pressed="true" data-en="All">Semua</button><button type="button" data-f="new" aria-pressed="false" data-en="New">Baharu</button><button type="button" data-f="fix" aria-pressed="false" data-en="Fixed">Dibaiki</button></div>
+      <div class="film-tabs rw-tabs" id="relTabs" role="group" aria-label="Tapis" data-aria="Filter"><button type="button" data-f="all" aria-pressed="true" data-en="All">Semua</button><button type="button" data-f="new" aria-pressed="false" data-en="New">Baharu</button><button type="button" data-f="fix" aria-pressed="false" data-en="Fixed">Dibaiki</button></div>
     </div>
     <div class="rels">
     <article class="rel">
@@ -156,12 +159,12 @@
       <div class="foot-brand"><a class="brand" href="./" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
         <p data-en="Navigation made for Malaysian roads.">Navigasi untuk jalan raya Malaysia.</p>
         <a class="foot-ig" href="https://www.instagram.com/tujuapp.my/" target="_blank" rel="noopener"><x-i n="instagram"></x-i><span>@tujuapp.my</span></a></div>
-      <nav aria-label="Panduan"><h3 data-en="On the road">Di jalan</h3><ul>
+      <nav aria-label="Panduan" data-aria="Guidance"><h3 data-en="On the road">Di jalan</h3><ul>
         <li><a href="./#slides" data-slide="0" data-en="3D lane guidance">Panduan lorong 3D</a></li>
         <li><a href="./#slides" data-slide="1" data-en="Wrong-lane alert">Amaran salah lorong</a></li>
         <li><a href="./#slides" data-slide="2" data-en="Toll lanes">Lorong tol</a></li>
         <li><a href="./#semua" data-cat="2" data-en="Safety">Keselamatan</a></li></ul></nav>
-      <nav aria-label="Rancang"><h3 data-en="Plan a trip">Rancang perjalanan</h3><ul>
+      <nav aria-label="Rancang" data-aria="Plan a trip"><h3 data-en="Plan a trip">Rancang perjalanan</h3><ul>
         <li><a href="./#rancang" data-en="Compare routes">Bandingkan laluan</a></li>
         <li><a href="./#semua" data-cat="3" data-en="R&amp;R stops">Hentian R&amp;R</a></li>
         <li><a href="./#semua" data-cat="4" data-en="E-hailing and MRT">E-hailing dan MRT</a></li></ul></nav>
@@ -181,10 +184,13 @@
 </footer>
 <div class="toast" role="status" id="toast"></div>
 
-<script src="js/icons.js?v=22"></script>
-<script src="js/core.js?v=22"></script>
-<script src="js/updates.js?v=22"></script>
-<script src="js/glass.js?v=22"></script>
-<script src="js/pop.js?v=22"></script><script src="js/fresh.js?v=22"></script>
+<script src="js/icons.js?v=23"></script>
+<script src="js/lang/zh.js?v=23"></script>
+<script src="js/lang/ta.js?v=23"></script>
+<script src="js/core.js?v=23"></script>
+<script src="js/sound.js?v=23"></script>
+<script src="js/updates.js?v=23"></script>
+<script src="js/glass.js?v=23"></script>
+<script src="js/pop.js?v=23"></script><script src="js/fresh.js?v=23"></script>
 </body>
 </html>
