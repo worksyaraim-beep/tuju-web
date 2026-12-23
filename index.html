@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TuJu: teman perjalanan anda</title>
+<meta name="description" content="TuJu ialah konsep aplikasi navigasi untuk jalan raya Malaysia. Uji diri di simpang, cuba panduan lorong dan bandingkan laluan.">
+<meta name="theme-color" content="#0a7cf0">
+<meta property="og:title" content="TuJu: teman perjalanan anda">
+<meta property="og:description" content="Kiri ke kanan eh? TuJu tunjuk lorong yang betul sebelum anda sampai ke simpang.">
+<meta property="og:image" content="https://worksyaraim-beep.github.io/tuju-web/img/share.jpg">
+<meta property="og:url" content="https://worksyaraim-beep.github.io/tuju-web/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Terus ke kandungan</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
+  <nav id="menu" aria-label="Utama">
+    <a href="#pandu" data-en="Drive">Pandu</a>
+    <a href="#rancang" data-en="Plan">Rancang</a>
+    <a href="#ciri" data-en="Features">Ciri</a>
+    <a href="#ganjaran" data-en="Rewards">Ganjaran</a>
+    <a href="#kempen" data-en="Campaign">Kempen</a>
+    <a href="#status" data-en="Status">Status</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Bahasa / Language">
+    <button type="button" data-lang="ms" aria-pressed="true" aria-label="Bahasa Melayu">BM</button>
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+  </div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-en="Menu">Menu</button>
+  <div class="route" aria-hidden="true"><i class="route-fill"></i><svg class="route-car" viewBox="0 0 24 24"><path d="M4 2 22 12 4 22l4-10z"/></svg></div>
+</header>
+
+<main id="main">
+
+<!-- 1. The junction: a reaction test on the campaign's own road -->
+<section class="hero" id="simpang" data-state="idle">
+  <div class="stage" aria-hidden="true">
+    <img class="road" src="img/road.webp" alt="" width="2880" height="1280" fetchpriority="high">
+    <img class="lane l0" src="img/lane-left.webp" alt="">
+    <img class="lane l1" src="img/lane-mid.webp" alt="">
+    <img class="lane l2" src="img/lane-right.webp" alt="">
+    <div class="car"><img src="img/car.webp" alt="" width="760" height="692"><b>TUJU 1</b></div>
+  </div>
+  <h1 class="sticker" data-en="Left or right?">Kiri ke kanan eh?</h1>
+  <div class="gantry">
+    <button class="sign" type="button" disabled><span class="tag"></span><span class="face"></span></button>
+    <button class="sign" type="button" disabled><span class="tag"></span><span class="face"></span></button>
+    <button class="sign" type="button" disabled><span class="tag"></span><span class="face"></span></button>
+  </div>
+  <div class="dash">
+    <div class="dash-text" aria-live="polite"><strong id="dashTitle"></strong><span id="dashSub"></span></div>
+    <div class="clock" hidden><b id="clockS">0.0</b><small data-en="seconds">saat</small></div>
+    <div class="dash-act">
+      <button class="btn sun" type="button" id="play"></button>
+      <a class="btn ghost" href="#pandu" id="dashNext" data-en="See TuJu do it">Tengok cara TuJu</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Drive: the prototype itself -->
+<section class="pandu" id="pandu">
+  <div class="wrap">
+    <div class="drive">
+      <div class="drive-l">
+      <header class="head">
+        <h2 data-en="Know your lane from 600 metres away.">Tahu lorong anda dari 600 meter lagi.</h2>
+        <p data-en="Pick a situation, then tap a distance to jump there. This is a recording of the TuJu prototype, with Malay voice guidance.">Pilih situasi, kemudian tekan jarak untuk terus ke situ. Ini rakaman prototaip TuJu, dengan panduan suara Bahasa Melayu.</p>
+      </header>
+      <div class="scenes" role="group" aria-label="Situasi" id="scenes"></div>
+      </div>
+      <div class="phone"><video id="driveVideo" playsinline muted loop preload="metadata" poster="img/app/lane.webp"></video>
+      </div>
+      <div class="steps-col">
+        <ol class="steps" id="steps"></ol>
+        <div class="vid-ctl">
+          <button class="btn small line" type="button" id="drivePlay"></button>
+          <button class="btn small line" type="button" id="driveSound"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Plan -->
+<section class="rancang" id="rancang">
+  <div class="wrap plan">
+    <div class="plan-in">
+      <h2 data-en="Compare before you start the engine.">Bandingkan sebelum hidupkan enjin.</h2>
+      <p data-en="An example trip to One Utama. Change your details and see which route TuJu would suggest, and why.">Contoh perjalanan ke One Utama. Tukar maklumat anda dan lihat laluan yang TuJu cadangkan, serta sebabnya.</p>
+      <form id="planForm">
+        <fieldset><legend data-en="Your vehicle">Kenderaan anda</legend><div class="seg" id="fVeh"></div></fieldset>
+        <fieldset><legend data-en="What matters most">Yang paling penting</legend><div class="seg" id="fPref"></div></fieldset>
+        <label class="range"><span data-en="Leaving at">Bertolak pada</span><output id="oLeave"></output><input type="range" id="fLeave" min="300" max="1380" step="15" value="1110"></label>
+        <label class="range"><span data-en="Trips like this each month">Perjalanan begini setiap bulan</span><output id="oTrips"></output><input type="range" id="fTrips" min="1" max="60" step="1" value="44"></label>
+        <label class="switch"><input type="checkbox" id="fRain" role="switch"><i aria-hidden="true"></i><span data-en="Heavy rain, roads may be flooded">Hujan lebat, jalan mungkin banjir</span></label>
+      </form>
+    </div>
+    <div class="plan-out" aria-live="polite" id="planOut"></div>
+  </div>
+</section>
+
+<!-- 4. Features, on a highway sign -->
+<section class="ciri" id="ciri">
+  <div class="board">
+    <div class="board-main">
+      <h2 data-en="Every feature, by when you need it.">Semua ciri, ikut masa anda perlukannya.</h2>
+      <div class="chips" id="chips" role="group" aria-label="Tapis"></div>
+      <ul class="flist" id="flist"></ul>
+    </div>
+    <aside class="fview" id="fview" aria-live="polite">
+      <div class="phone"><img id="fImg" alt="" width="603" height="1311" loading="lazy"></div>
+      <div class="fnote"><h3 id="fName"></h3><p id="fText"></p><span class="badge" id="fTag"></span></div>
+    </aside>
+  </div>
+</section>
+
+<!-- 5. Rewards -->
+<section class="ganjaran" id="ganjaran">
+  <div class="wrap rew">
+    <div class="rew-copy">
+      <h2 data-en="Every trip counts for something.">Setiap perjalanan ada ganjaran.</h2>
+      <p data-en="Finish a trip for 20 points. Send an R&amp;R update that gets verified for 10 more. Pick a reward to see how long it takes.">Selesaikan satu perjalanan untuk 20 mata. Hantar laporan R&amp;R yang disahkan untuk 10 mata lagi. Pilih ganjaran untuk lihat tempohnya.</p>
+      <div class="calc">
+        <div class="calc-top" aria-live="polite"><span id="cName"></span><strong id="cWeeks"></strong><span id="cMath"></span></div>
+        <label class="range"><span data-en="Trips each week">Perjalanan setiap minggu</span><output id="oWeek"></output><input type="range" id="fWeek" min="1" max="20" value="10"></label>
+        <label class="switch"><input type="checkbox" id="fReport" role="switch" checked><i aria-hidden="true"></i><span data-en="I send one R&amp;R update a week">Saya hantar satu laporan R&amp;R seminggu</span></label>
+      </div>
+      <div class="vouchers" id="vouchers" role="group" aria-label="Baucar"></div>
+    </div>
+    <div class="merch" id="merch" role="group" aria-label="Merchandise"></div>
+  </div>
+</section>
+
+<!-- 6. Campaign -->
+<section class="kempen" id="kempen">
+  <div class="wrap">
+    <header class="head">
+      <h2 data-en="A companion for every journey.">Teman perjalanan anda.</h2>
+      <p data-en="The TuJu campaign is about a moment every driver knows: hesitating at a junction. Watch it, download it and share it.">Kempen TuJu bercerita tentang saat yang semua pemandu kenal: <span style="white-space:nowrap">teragak-agak</span> di simpang. Tonton, muat turun dan kongsikan.</p>
+    </header>
+    <div class="film">
+      <video id="film" controls playsinline preload="none"></video>
+      <div class="film-tabs" role="group" aria-label="Video">
+        <button type="button" data-film="film" aria-pressed="true"><b data-en="Campaign film">Filem kempen</b><span data-en="1 minute 6 seconds">1 minit 6 saat</span></button>
+        <button type="button" data-film="guide" aria-pressed="false"><b data-en="How to use TuJu">Cara guna TuJu</b><span data-en="2 minutes 12 seconds">2 minit 12 saat</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="tri" id="tri"></div>
+  <div class="wrap strip-head"><h3 data-en="Nine exits, nine features">Sembilan susur keluar, sembilan ciri</h3>
+    <div class="arrows"><button type="button" id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Seterusnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Poster ciri"></div>
+  <div class="wrap wall" id="wall"></div>
+</section>
+
+<!-- 7. Status -->
+<section class="status" id="status">
+  <div class="wrap st">
+    <div>
+      <h2 data-en="TuJu is still on its way.">TuJu masih dalam perjalanan.</h2>
+      <p data-en="TuJu is a final-year project made for academic purposes. It runs as an iPhone prototype and can’t be downloaded yet.">TuJu ialah projek tahun akhir yang dibangunkan untuk tujuan akademik. Ia berjalan sebagai prototaip iPhone dan belum boleh dimuat turun.</p>
+      <div class="contact" id="contact" hidden></div>
+    </div>
+    <div class="faq">
+      <details open><summary data-en="When can I download TuJu?">Bila saya boleh muat turun TuJu?</summary><p data-en="There is no release date yet. For now, you can try the junction test, the drive recordings and the route planner on this page.">Belum ada tarikh. Buat masa ini, anda boleh cuba ujian simpang, rakaman pemanduan dan perancang laluan di halaman ini.</p></details>
+      <details><summary data-en="Are the times, tolls and water levels real?">Adakah masa, tol dan paras air itu sebenar?</summary><p data-en="No. They are sample data from the prototype. Please don’t use them for a real trip.">Tidak. Semuanya data contoh daripada prototaip. Jangan gunakannya untuk perjalanan sebenar.</p></details>
+      <details><summary data-en="How does the junction test work?">Bagaimana ujian simpang dikira?</summary><p data-en="We time how long you take to choose a sign, then work out how far a car travels in that time at 90 km/h, which is 25 metres every second. It is a simple illustration, not a driving assessment.">Kami kira masa anda memilih papan tanda, kemudian jarak yang dilalui kereta dalam tempoh itu pada 90 km/j, iaitu 25 meter setiap saat. Ini gambaran mudah, bukan penilaian memandu.</p></details>
+      <details><summary data-en="Does TuJu work with the brands shown in the app?">Adakah TuJu bekerjasama dengan jenama dalam aplikasi?</summary><p data-en="No. E-hailing, payment, highway and reward brands appear as examples of how the app would work. There is no official partnership.">Tidak. Jenama e-hailing, pembayaran, lebuh raya dan ganjaran dipaparkan sebagai contoh cara aplikasi berfungsi. Tiada kerjasama rasmi.</p></details>
+      <details><summary data-en="Does this website keep my answers?">Adakah laman ini menyimpan jawapan saya?</summary><p data-en="No. Everything is worked out in your browser. Only your language choice is remembered, on your own device.">Tidak. Semua kiraan dibuat dalam pelayar anda. Hanya pilihan bahasa diingati, pada peranti anda sendiri.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <p class="sticker end-line" data-en="Let’s go, wherever you’re headed.">Jom, TuJu destinasi anda</p>
+  <div class="end-act"><button class="btn sun" type="button" id="share" data-en="Share this website">Kongsi laman ini</button><a class="btn white" href="#simpang" data-en="Take the junction test">Uji diri di simpang</a></div>
+  <div class="end-car" aria-hidden="true"><img src="img/car.webp" alt="" loading="lazy" width="760" height="692"><b>TUJU 1</b></div>
+  <div class="legal">
+    <span data-en="TuJu, a final-year project, 2026">TuJu, projek tahun akhir, 2026</span>
+    <details><summary data-en="Photo credits">Kredit gambar</summary><p>Jalan Alor: *angys*, CC BY-SA 4.0. Central Market: Chainwit., CC BY 4.0. Aquaria KLCC: Phalinn Ooi, CC BY 2.0. MRT: Takeshi Aida, CC BY-SA 2.0. Batu Caves, Jalan Petaling: CC0. Wikimedia Commons.</p></details>
+  </div>
+</footer>
+
+<dialog class="box" id="box" aria-labelledby="boxName">
+  <button class="box-x" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="box-media"></div>
+  <div class="box-foot"><strong id="boxName"></strong><div><a class="btn small line" id="boxDl" download data-en="Download video">Muat turun video</a></div></div>
+</dialog>
+<div class="toast" role="status" id="toast"></div>
+
+<script src="js/captions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
