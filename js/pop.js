@@ -1,0 +1,103 @@
+/* The playful layer: the sky follows the scroll, things spring into place, buttons squash,
+   cards lean towards the pointer, and rewards send coins to the total. */
+(() => {
+  // Sky for the section in the middle of the screen
+  const skies = $$('.sky b'), parts = $$('[data-at]'), clouds = $$('.sky .cl');
+  let asked = false;
+  const look = () => {
+    asked = false;
+    const mid_ = innerHeight / 2, now = parts.filter(p => p.getBoundingClientRect().top <= mid_).pop() || parts[0];
+    skies.forEach(s => s.classList.toggle('on', s.dataset.sky === now.dataset.at));
+    if (!calm.matches) clouds.forEach((c, i) => { c.style.translate = `0 ${-(scrollY * (i ? .16 : .07)) % (i ? 1700 : 1000)}px`; });
+  };
+  addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(look); } }, { passive: true });
+  addEventListener('resize', look); look();
+
+  // The light inside each glass button sits under the pointer
+  const GLASS = '.btn,.slide-ctl>button,.peek-x,.film-snd';
+  addEventListener('pointermove', e => {
+    const b = e.target.closest?.(GLASS); if (!b) return;
+    const r = b.getBoundingClientRect(); b.style.setProperty('--mx', `${e.clientX - r.left}px`); b.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+  if (calm.matches) return;
+
+  const css = getComputedStyle(document.documentElement), ok = CSS.supports('transition-timing-function', 'linear(0,1)');
+  const SOFT = ok ? css.getPropertyValue('--soft-spring').trim() : 'cubic-bezier(.3,1.4,.4,1)', POP = ok ? css.getPropertyValue('--pop-spring').trim() : 'cubic-bezier(.3,1.7,.4,1)';
+  window.SPRING = SOFT;
+
+  // Pop in once, the first time each group is seen
+  const GROUPS = [
+    ['.cards', '.card', { scale: [.86, 1], translate: ['0 70px', '0 0'] }, SOFT, 1200, 110],
+    ['.cards', '.bits li', { scale: [0, 1] }, POP, 1100, 45, 350],
+    ['#planOut', null, { scale: [.88, 1], rotate: ['2.5deg', '0deg'] }, SOFT, 1200, 0],
+    ['#brands', '.rw-logo', { scale: [0, 1] }, POP, 1100, 45],
+    ['.next', 'li', { scale: [.8, 1], translate: ['0 50px', '0 0'] }, SOFT, 1200, 130],
+    ['.next', '.nx', { scale: [0, 1], rotate: ['-14deg', '0deg'] }, POP, 1300, 130, 250],
+    ['.faq', 'details', { translate: ['40px 0', '0 0'] }, SOFT, 1100, 70],
+    ['.soon-txt', '.soon-icon,.btn', { scale: [0, 1] }, POP, 1200, 120],
+    ['.end-act', '.btn', { scale: [0, 1] }, POP, 1300, 0]
+  ];
+  const run = (els, [, , kf, easing, duration, gap, wait = 0]) => els.forEach((e, i) => {
+    e.classList.remove('pre');
+    e.animate({ ...kf }, { duration, delay: wait + i * gap, easing, fill: 'backwards' });
+    e.animate({ opacity: [0, 1] }, { duration: 260, delay: wait + i * gap, fill: 'backwards' });
+  });
+  GROUPS.forEach(g => {
+    const box = $(g[0]); if (!box) return;
+    const pick = () => g[1] ? $$(g[1], box) : [box];
+    // Rows below the fold wait their turn, so a tall group pops as it is reached
+    const io = new IntersectionObserver(list => {
+      const now = list.filter(x => x.isIntersecting).map(x => x.target); if (!now.length) return;
+      now.forEach(e => io.unobserve(e)); run(now, g);
+    }, { rootMargin: '0px 0px -8% 0px' });
+    pick().forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('pre'); io.observe(e); } });
+  });
+
+  // Squash and bounce back on press
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.btn,.slide-ctl>button,.menu-btn,.chips button,.film-tabs button,.rw-logo,.rw-item,.seg label,.lang button,.next li,.tier-stops button');
+    if (b) b.animate({ scale: [.86, 1] }, { duration: 950, easing: POP });
+    if (b && b.matches('[data-share],#pCopy')) sparks(e.clientX, e.clientY);
+  });
+
+  const drop = (cls, bg) => { const d = document.createElement('i'); d.className = cls; if (bg) d.style.background = bg; document.body.append(d); return d; };
+  function sparks(x, y, hues = ['#ffc91f', '#0a7cf0', '#ff5c9d', '#1fb56b', '#fff']) {
+    if (!x && !y) return;                       // pressed from the keyboard
+    for (let i = 0; i < 14; i++) {
+      const a = i / 14 * 6.283 + Math.random() * .4, d = 46 + Math.random() * 60, s = drop('spark', hues[i % hues.length]);
+      s.animate([{ transform: `translate(${x}px,${y}px) scale(1)`, opacity: 1 }, { transform: `translate(${x + Math.cos(a) * d}px,${y + Math.sin(a) * d}px) scale(1)`, opacity: 1, offset: .6 }, { transform: `translate(${x + Math.cos(a) * d * 1.15}px,${y + Math.sin(a) * d + 26}px) scale(0)`, opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'both' }).onfinish = () => s.remove();
+    }
+  }
+
+  // Coins hop from the chosen reward to the number of weeks
+  $('.rw-stage').addEventListener('click', e => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    const a = b.getBoundingClientRect(), t = $('#cWeeks'), z = t.getBoundingClientRect();
+    if (z.bottom < 80 || z.top > innerHeight) return;
+    const x = a.left + a.width / 2, y = a.top + a.height / 2, X = z.left + Math.min(z.width, 220) / 2, Y = z.top + z.height / 2;
+    for (let i = 0; i < 7; i++) {
+      const c = drop('coin'), ox = (Math.random() - .5) * 90, up = 70 + Math.random() * 70;
+      c.animate([{ transform: `translate(${x}px,${y}px) scale(0)` }, { transform: `translate(${x + ox}px,${y - up}px) scale(1.1)`, offset: .35, easing: 'cubic-bezier(.5,0,.8,.6)' }, { transform: `translate(${X}px,${Y}px) scale(.5)` }], { duration: 900 + i * 70, easing: 'cubic-bezier(.2,.8,.4,1)', fill: 'both' }).onfinish = () => c.remove();
+    }
+    t.animate({ scale: [1, 1.14, 1] }, { duration: 900, delay: 850, easing: SOFT });
+  });
+
+  // Reaching a new tier sets off its colour under the thumb
+  let tierSeen = $('#tName').textContent, armed = false;
+  $('#tier').addEventListener('pointerdown', () => { armed = true; });
+  new MutationObserver(() => {
+    const n = $('#tName').textContent; if (n === tierSeen) return; tierSeen = n; if (!armed) return;
+    const r = $('#fXp').getBoundingClientRect(), c = getComputedStyle($('#tier')).getPropertyValue('--c').trim();
+    sparks(r.left + 14 + (r.width - 28) * $('#fXp').value / 5000, r.top + r.height / 2, [c, '#ffc91f', '#fff', c]);
+  }).observe($('#tName'), { childList: true, characterData: true, subtree: true });
+
+  // Cards lean towards the pointer
+  if (matchMedia('(hover:hover)').matches) $$('.card').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - .5) * 9}deg`); c.style.setProperty('--rx', `${(.5 - (e.clientY - r.top) / r.height) * 7}deg`);
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
+  });
+})();

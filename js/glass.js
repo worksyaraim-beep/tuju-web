@@ -3,7 +3,7 @@
    2. In Chromium, each glass element gets a displacement map that bends the picture at its edges, like a real lens. */
 (() => {
   const nav = document.querySelector('.nav');
-  const dark = [...document.querySelectorAll('.hero,.board,.ganjaran,.kempen,.end,.foot')];
+  const dark = [...document.querySelectorAll('.hero,.board,.kempen,.end,.foot')];
   let queued = false;
   const tone = () => {
     queued = false;
@@ -11,7 +11,7 @@
     const under = dark.find(e => { const b = e.getBoundingClientRect(); return b.top <= y && b.bottom >= y; });
     nav.dataset.tone = under ? 'dark' : 'light';
     // Plain blue behind the nav is dark enough already, so the glass can stay clear.
-    const clear = under && (under.matches('.ganjaran') || (under.matches('.hero,.end') && under.getBoundingClientRect().top > -60));
+    const clear = under && under.matches('.hero,.end') && under.getBoundingClientRect().top > -60;
     nav.toggleAttribute('data-clear', !!clear);
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(tone); } };
@@ -56,9 +56,7 @@
     e.style.setProperty('--lens', lens(w, h, getComputedStyle(e).borderTopLeftRadius.includes('%') ? Math.floor(Math.min(w, h) / 2) : r));
     e.classList.add('lens');
   }));
-  const PICK = '.nav,.dash,.merch span,.end .btn.white', seen = new WeakSet();
+  const PICK = '.nav,.dash,.btn.liquid', seen = new WeakSet();
   const scan = () => document.querySelectorAll(PICK).forEach(e => { if (!seen.has(e)) { seen.add(e); sized.observe(e); } });
   scan();
-  // Merchandise is redrawn when the language or gift changes.
-  ['#merch'].forEach(s => new MutationObserver(scan).observe(document.querySelector(s), { childList: true, subtree: true }));
 })();
