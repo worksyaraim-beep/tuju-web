@@ -336,7 +336,7 @@ const FEATS = [   // category, screen, name, one line, badge, icon
   [4, 'driver', ['Jejak pemandu', 'Track your driver'], ['Lihat lokasi dan hantar mesej.', 'See where they are and message them.'], 0, 'message-circle'],
   [4, 'mrt', ['MRT berdekatan', 'MRT near you'], ['Tren seterusnya dan parkir di stesen.', 'Next trains and station parking.'], BETA, 'train-front'],
   [5, 'rewards', ['TuJu Rewards', 'TuJu Rewards'], ['Kumpul mata dan tebus ganjaran.', 'Collect points and redeem rewards.'], 0, 'gift'],
-  [5, 'voice', ['Panduan suara', 'Voice guidance'], ['Pilih Bahasa Melayu atau Bahasa Inggeris.', 'Choose Malay or English.'], 0, 'audio-lines'],
+  [5, 'voice', ['Panduan suara', 'Voice guidance'], ['Pilih Bahasa Melayu, Inggeris atau Cina.', 'Choose Malay, English or Chinese.'], 0, 'audio-lines'],
   [5, 'night', ['Siang dan malam', 'Day and night'], ['Tukar tema, gaya peta dan ikon kenderaan.', 'Change the theme, map style and vehicle icon.'], 0, 'sun-moon'],
   [5, 'places', ['Sejarah lokasi', 'Location history'], ['Lihat, jeda atau padam bila-bila masa.', 'View, pause or delete it any time.'], 0, 'history'],
   [5, 'feedback', ['Maklum balas', 'Feedback'], ['Hantar cadangan, gambar atau video.', 'Send ideas, photos or videos.'], 0, 'star'],

@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=30">
+<link rel="stylesheet" href="css/style.css?v=31">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><b data-sky="pagi"></b><b data-sky="siang"></b><b data-sky="petang"></b><b data-sky="biru"></b><b data-sky="senja"></b><i class="cl far"></i><i class="cl near"></i></div>
@@ -66,7 +66,7 @@
       </div></article>
       <article class="gate"><div class="gate-in">
         <p class="gate-date" data-en="Expected third quarter of 2027">Dijangka suku ketiga 2027</p>
-        <div class="gate-face"><b class="gate-v">1.1</b><div><h2 data-en="More languages">Lebih banyak bahasa</h2><ul><li><x-i n="languages"></x-i><span data-en="Chinese and Tamil">Bahasa Cina dan Tamil</span></li><li><x-i n="wrench"></x-i><span data-en="Breakdown assist">Bantuan kereta rosak</span></li></ul></div></div>
+        <div class="gate-face"><b class="gate-v">1.1</b><div><h2 data-en="More languages">Lebih banyak bahasa</h2><ul><li><x-i n="languages"></x-i><span data-en="Tamil in the app">Bahasa Tamil dalam aplikasi</span></li><li><x-i n="wrench"></x-i><span data-en="Breakdown assist">Bantuan kereta rosak</span></li></ul></div></div>
       </div></article>
       <article class="gate"><div class="gate-in">
         <p class="gate-date" data-en="Expected fourth quarter of 2027">Dijangka suku keempat 2027</p>
@@ -89,9 +89,20 @@
     </div>
     <div class="rels">
     <article class="rel">
+      <div class="rel-sign"><b>0.4</b></div>
+      <div class="rel-body">
+        <h3><span data-en="Version 0.4">Versi 0.4</span><em data-en="Latest">Terkini</em></h3>
+        <time datetime="2026-12-25" data-en="25 December 2026">25 Disember 2026</time>
+        <div class="rel-lists one">
+          <div data-g="new"><h4 data-en="New">Baharu</h4><ul><li data-k="new"><x-i n="languages"></x-i><span data-en="The app in Chinese">Aplikasi dalam bahasa Cina</span></li><li data-k="new"><x-i n="audio-lines"></x-i><span data-en="Voice guidance in Chinese">Panduan suara bahasa Cina</span></li><li data-k="new"><x-i n="hand-grab"></x-i><span data-en="Pages, panels and cards follow your finger">Halaman, panel dan kad mengikut gerakan jari anda</span></li><li data-k="new"><x-i n="gauge"></x-i><span data-en="Smoother motion, up to 120 Hz on iPhone Pro">Pergerakan lebih lancar, sehingga 120 Hz pada iPhone Pro</span></li></ul></div>
+        </div>
+      </div>
+      <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/chinese.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
+    </article>
+    <article class="rel">
       <div class="rel-sign"><b>Web</b></div>
       <div class="rel-body">
-        <h3><span data-en="TuJu website">Laman TuJu</span><em data-en="Latest">Terkini</em></h3>
+        <h3><span data-en="TuJu website">Laman TuJu</span></h3>
         <time datetime="2026-12-24" data-en="24 December 2026">24 Disember 2026</time>
         <div class="rel-lists one">
           <div data-g="new"><h4 data-en="New">Baharu</h4><ul><li data-k="new"><x-i n="languages"></x-i><span data-en="This site in Chinese and Tamil">Laman ini dalam bahasa Cina dan Tamil</span></li><li data-k="new"><x-i n="audio-lines"></x-i><span data-en="Film voices in four languages">Suara filem dalam empat bahasa</span></li><li data-k="new"><x-i n="volume-2"></x-i><span data-en="Sound effects">Kesan bunyi</span></li><li data-k="new"><x-i n="car"></x-i><span data-en="Drag the car to a sign to play">Seret kereta ke papan tanda untuk bermain</span></li><li data-k="new"><x-i n="milestone"></x-i><span data-en="Upcoming versions, including Android and Huawei">Versi akan datang, termasuk Android dan Huawei</span></li><li data-k="new"><x-i n="instagram"></x-i><span data-en="TuJu news on Instagram">Berita TuJu di Instagram</span></li></ul></div>
@@ -158,7 +169,7 @@
         <i class="m-seal"></i>
       </div>
     </section>
-    <p class="past-note" data-en="TuJu 1.0 will be the first public release. Versions 0.1 to 0.3 are internal releases. Days are counted to the end of each quarter, and expected dates may change.">TuJu 1.0 akan menjadi keluaran awam yang pertama. Versi 0.1 hingga 0.3 ialah versi dalaman. Bilangan hari dikira hingga akhir suku tahun, dan tarikh jangkaan mungkin berubah.</p>
+    <p class="past-note" data-en="TuJu 1.0 will be the first public release. Versions 0.1 to 0.4 are internal releases. Days are counted to the end of each quarter, and expected dates may change.">TuJu 1.0 akan menjadi keluaran awam yang pertama. Versi 0.1 hingga 0.4 ialah versi dalaman. Bilangan hari dikira hingga akhir suku tahun, dan tarikh jangkaan mungkin berubah.</p>
     <p class="past-act"><button class="btn" type="button" data-share><x-i n="share-2"></x-i><span data-en="Share TuJu">Kongsi TuJu</span></button><a class="btn line" href="./"><span data-en="Back to home">Kembali ke laman utama</span></a></p>
   </div>
 </section>
@@ -195,13 +206,13 @@
 </footer>
 <div class="toast" role="status" id="toast"></div>
 
-<script src="js/icons.js?v=30"></script>
-<script src="js/lang/zh.js?v=30"></script>
-<script src="js/lang/ta.js?v=30"></script>
-<script src="js/core.js?v=30"></script>
-<script src="js/sound.js?v=30"></script>
-<script src="js/updates.js?v=30"></script>
-<script src="js/glass.js?v=30"></script>
-<script src="js/pop.js?v=30"></script><script src="js/salam.js?v=30"></script><script src="js/fresh.js?v=30"></script>
+<script src="js/icons.js?v=31"></script>
+<script src="js/lang/zh.js?v=31"></script>
+<script src="js/lang/ta.js?v=31"></script>
+<script src="js/core.js?v=31"></script>
+<script src="js/sound.js?v=31"></script>
+<script src="js/updates.js?v=31"></script>
+<script src="js/glass.js?v=31"></script>
+<script src="js/pop.js?v=31"></script><script src="js/salam.js?v=31"></script><script src="js/fresh.js?v=31"></script>
 </body>
 </html>
