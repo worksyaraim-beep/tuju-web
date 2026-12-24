@@ -21,15 +21,14 @@
 
   const still = calm.matches, box = document.createElement('dialog');
   box.className = `greet ${key}`; box.setAttribute('aria-labelledby', 'greetT');
-  const flakes = still || GREET.sky !== 'snow' ? '' : Array.from({ length: 30 }, () => { const s = 3 + Math.random() * 6; return `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;animation-duration:${(17 - s + Math.random() * 5).toFixed(1)}s;animation-delay:${(-Math.random() * 18).toFixed(1)}s"></i>`; }).join('');
-  box.innerHTML = `<div class="greet-snow" aria-hidden="true">${flakes}</div>${GREET.sky === 'fireworks' && !still ? '<canvas class="greet-fire" aria-hidden="true"></canvas>' : ''}
+  box.innerHTML = `${GREET.sky === 'fireworks' && !still ? '<canvas aria-hidden="true"></canvas>' : ''}
     <div class="greet-track"><svg class="greet-road" aria-hidden="true"><path class="g-rim"/><path class="g-tar"/><path class="g-dash"/><path class="g-line"/><g></g></svg>
-    <button class="greet-car" type="button" aria-label="${L(['Bunyikan hon', 'Honk'])}"><span><img src="img/car.webp" alt="" width="760" height="692" draggable="false"><b>TUJU 1</b></span></button></div>
+    <button class="greet-car" type="button" aria-label="${L(['Bunyikan hon', 'Honk'])}"><span><img src="img/car.webp" alt="" width="760" height="692" draggable="false"><b>TUJU 1</b></span></button></div>${GREET.sky === 'snow' && !still ? '<canvas aria-hidden="true"></canvas>' : ''}
     <div class="greet-card"><h2 id="greetT">${L(GREET.title)}</h2>${GREET.lines.map(t => `<p>${L(t)}</p>`).join('')}<div class="greet-act"><button class="btn sun" type="button" autofocus>${L(['Teruskan', 'Continue'])}</button></div></div>`;
   document.body.append(box);
 
   const svg = $('svg', box), [rim, tar, dash, line] = $$('path', svg), car = $('.greet-car', box), studs = $('g', svg);
-  let path = [], total = 1, dots = [], d = 0, speed = 0, tilt = 0, frame = 0, prev = 0, top = 300;
+  let path = [], total = 1, dots = [], d = 0, speed = 0, tilt = 0, frame = 0, prev = 0, go = 0, top = 300;
 
   // The road is a rounded rectangle just inside the screen, driven clockwise from the middle of the lower edge
   function lay() {
@@ -80,9 +79,27 @@
     }
     sparks = next; pen.globalAlpha = 1;
   }
+  // Heavy snow for Christmas, in front of the road: far flakes are small and slow, near ones big, soft and fast
+  let flakes = [], dot = null, blow = 0;
+  function snow(dt) {
+    const w = box.clientWidth, h = box.clientHeight, n = Math.round(Math.min(620, Math.max(240, w * h / 1750)));
+    if (!dot) {
+      dot = document.createElement('canvas'); dot.width = dot.height = 48; const c = dot.getContext('2d'), g = c.createRadialGradient(24, 24, 0, 24, 24, 24);
+      g.addColorStop(0, '#fff'); g.addColorStop(.45, 'rgba(255,255,255,.92)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 48, 48);
+    }
+    while (flakes.length < n) { const z = Math.random() ** 2.2; flakes.push({ x: Math.random(), y: Math.random() * 1.1 - 1.1, z, p: Math.random() * 6.3 }); }   // all start above the screen, so the snow arrives
+    flakes.length = n; blow += dt; const wind = 26 + 22 * Math.sin(blow * .45);
+    pen.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      const r = 2.6 + f.z * 8; f.y += (95 + f.z * 210) * dt / h; f.x += (wind * (.5 + f.z) + Math.sin(blow * 1.6 + f.p) * 16) * dt / w;
+      if (f.y > 1.03) { f.y = -.03; f.x = Math.random(); } if (f.x > 1.03) f.x -= 1.06; else if (f.x < -.03) f.x += 1.06;
+      pen.globalAlpha = .55 + f.z * .4; pen.drawImage(dot, f.x * w - r, f.y * h - r, r * 2, r * 2);
+    }
+  }
   function drive(t) {
     const dt = Math.min(.05, (t - (prev || t)) / 1000); prev = t;
-    speed += (top - speed) * Math.min(1, dt * 1.1); d += speed * dt; put(t); if (fire) burn(dt);
+    if (fire) (GREET.sky === 'snow' ? snow : burn)(dt);
+    if (t > go) { speed += (top - speed) * Math.min(1, dt * 1.1); d += speed * dt; put(t); }
     frame = requestAnimationFrame(drive);
   }
 
@@ -96,8 +113,8 @@
 
   function shut() {
     if (!box.classList.contains('on')) return;
-    // If this very press is what allowed the sound, let a little of the song play on over the page
-    setTimeout(() => { document.removeEventListener('visibilitychange', away); sfx.tune(); }, before ? 0 : 9000);
+    // If this very press is what allowed the sound, let one round of the song play on over the page
+    setTimeout(() => { document.removeEventListener('visibilitychange', away); sfx.tune(); }, before ? 0 : 18000);
     box.classList.remove('on'); box.classList.add('off');   // the road shrinks back behind the message, then everything fades
     setTimeout(() => { cancelAnimationFrame(frame); see.disconnect(); box.close(); box.remove(); }, still ? 0 : 1250);
   }
@@ -119,7 +136,7 @@
     box.showModal(); lay(); see.observe(box);
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on')));
     sing();
-    if (!still) setTimeout(() => { frame = requestAnimationFrame(drive); }, 1000);
+    if (!still) { go = performance.now() + 1000; frame = requestAnimationFrame(drive); }
   }
   // Only the car's picture has to be ready; the rest of the page can keep loading behind
   Promise.race([$('img', car).decode().catch(() => {}), new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(show, 450));

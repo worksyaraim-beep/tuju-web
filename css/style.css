@@ -1003,10 +1003,7 @@ body{position:relative}
 /* ==== festive greeting: the blue car drives a road around the screen ==== */
 .greet{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:var(--ink);--slow:cubic-bezier(.22,.8,.24,1);background:linear-gradient(180deg,#07183c,#0b3676 60%,#1a5fb8);opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
 .greet.baharu{background:linear-gradient(180deg,#0b1240,#263a8f 58%,#6a72d6)}
-.greet.on{opacity:1}.greet-fire{position:absolute;inset:0;width:100%;height:100%}.greet::backdrop{background:none}
-.greet-snow{opacity:0;transition:opacity 1.6s .4s}.greet.on .greet-snow{opacity:1}
-.greet-snow i{position:absolute;top:-14px;border-radius:50%;background:#fff;opacity:.75;animation:snow linear infinite}
-@keyframes snow{to{transform:translate(34px,calc(100vh + 30px))}}
+.greet.on{opacity:1}.greet canvas{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}.greet::backdrop{background:none}
 /* opening: the message arrives, then the road grows out from behind it; closing: the road slips back in and all of it fades */
 .greet-track{position:absolute;inset:0;scale:.24;opacity:0;transition:scale 1.7s cubic-bezier(.5,0,.1,1) .6s,opacity .2s .6s}.greet.on .greet-track{scale:1;opacity:1}
 .greet.off .greet-track{scale:.24;opacity:1;transition:scale .75s cubic-bezier(.6,0,.3,1)}

@@ -21,7 +21,7 @@ const sfx = (() => {
       grain = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = grain.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
   }
-  ['pointerup', 'keydown', 'click'].forEach(t => addEventListener(t, wake, { capture: true, passive: true }));
+  ['pointerup', 'touchend', 'keydown', 'click'].forEach(t => addEventListener(t, wake, { capture: true, passive: true }));
   addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') wake(); }, { capture: true, passive: true });
 
   // One note: starts at f, slides to `to`, fades over d seconds
