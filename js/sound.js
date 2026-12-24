@@ -9,13 +9,17 @@ const sfx = (() => {
   // Browsers allow sound only after a real press
   function wake() {
     if (!on || !AC || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return false;
+    make();
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    return true;
+  }
+  let bus = null;   // where notes go while a song is being written; the usual output otherwise
+  function make() {
     if (!ctx) {
       ctx = new AC(); out = ctx.createGain(); out.gain.value = 1.15;
       const soft = ctx.createDynamicsCompressor(); soft.threshold.value = -16; soft.ratio.value = 5; out.connect(soft).connect(ctx.destination);
       grain = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = grain.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
-    if (ctx.state !== 'running') ctx.resume().catch(() => {});
-    return true;
   }
   ['pointerup', 'keydown', 'click'].forEach(t => addEventListener(t, wake, { capture: true, passive: true }));
   addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') wake(); }, { capture: true, passive: true });
@@ -26,14 +30,14 @@ const sfx = (() => {
     o.frequency.setValueAtTime(f, t); if (to !== f) o.frequency.exponentialRampToValueAtTime(to, t + d);
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + d);
     let end = g; if (low) { end = ctx.createBiquadFilter(); end.frequency.value = low; g.connect(end); }
-    o.connect(g); end.connect(out); o.start(t); o.stop(t + d + .02);
+    o.connect(g); end.connect(bus || out); o.start(t); o.stop(t + d + .02);
   }
   // Air, paper and rain: filtered noise
   function air({ f = 1000, to = f, d = .2, v = .08, q = .8, type = 'bandpass', at = 0, rise = .3 } = {}) {
     const t = ctx.currentTime + at, s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain();
     s.buffer = grain; s.loop = true; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(to, t + d);
     g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + d * rise); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-    s.connect(b).connect(g).connect(out); s.start(t, Math.random()); s.stop(t + d + .02);
+    s.connect(b).connect(g).connect(bus || out); s.start(t, Math.random()); s.stop(t + d + .02);
   }
   const bell = (f, at = 0, v = .11, d = .55) => { note(f, { d, v, at }); note(f * 2.76, { d: d * .35, v: v * .22, at }); };
 
@@ -78,11 +82,60 @@ const sfx = (() => {
     const t = ctx.currentTime; motor.g.gain.setTargetAtTime(.06 + .035 * k, t, .05); motor.low.frequency.setTargetAtTime(520 + 620 * k, t, .08); motor.o.forEach(o => o.frequency.setTargetAtTime((74 + 92 * k) * o.m, t, .08));
   };
 
+  /* Festive songs, both long out of copyright: Jingle Bells (1857) and Auld Lang Syne (1788).
+     Melody as note:beats; chords, one per bar, are root then two upper notes. */
+  const SONGS = {
+    natal: { beat: .285, bar: 4, lead: 0, bells: true,
+      tune: 'E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:1 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 ' +
+            'E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:1 G5:1 G5:1 F5:1 D5:1 C5:4',
+      chords: 'C C C C F C D G C C C C F C G C' },
+    baharu: { beat: .46, bar: 4, lead: 1, bells: false,
+      tune: 'C5:1 F5:1.5 F5:.5 F5:1 A5:1 G5:1.5 F5:.5 G5:1 A5:1 F5:1.5 F5:.5 A5:1 C6:1 D6:3 D6:1 C6:1.5 A5:.5 A5:1 F5:1 G5:1.5 F5:.5 G5:1 A5:1 F5:1.5 D5:.5 D5:1 C5:1 F5:3 ' +
+            'D6:1 C6:1.5 A5:.5 A5:1 F5:1 G5:1.5 F5:.5 G5:1 D6:1 C6:1.5 A5:.5 A5:1 C6:1 D6:3 D6:1 C6:1.5 A5:.5 A5:1 F5:1 G5:1.5 F5:.5 G5:1 A5:1 F5:1.5 D5:.5 D5:1 C5:1 F5:3',
+      chords: 'F C F Bb F C Bb F F C F Bb F C Bb F' }
+  };
+  const CHORDS = { C: ['C3', 'E4', 'G4'], F: ['F3', 'A4', 'C5'], G: ['G3', 'B4', 'D5'], D: ['D3', 'F#4', 'A4'], Bb: ['A#2', 'D4', 'F4'] };
+  const hz = n => { const [, k, o] = /^([A-G]#?)(\d)$/.exec(n); return 440 * 2 ** ((['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'].indexOf(k) + 12 * (+o + 1) - 69) / 12); };
+  let song = null;
+  // Writes one round of the song and returns how long it lasts
+  function round(S, at) {
+    const b = S.beat; let t = at;
+    S.tune.split(' ').forEach(n => { const [k, l] = n.split(':'), f = hz(k); bell(f, t, .1, Math.min(1.5, .55 + l * b)); note(f / 2, { d: l * b, v: .02, w: 'triangle', at: t }); t += l * b; });
+    S.chords.split(' ').forEach((c, i) => {
+      const [r, x, y] = CHORDS[c], s = at + (S.lead + i * S.bar) * b;
+      note(hz(r), { d: b * 1.8, v: .1, w: 'triangle', at: s }); note(hz(r), { d: b * 1.6, v: .07, w: 'triangle', at: s + 2 * b });
+      [1, 3].forEach(q => [x, y].forEach(k => note(hz(k), { d: b * 1.3, v: .026, w: 'triangle', at: s + q * b })));
+      if (S.bells) for (let q = 0; q < S.bar; q++) { air({ f: 7600, d: .1, v: q % 2 ? .022 : .038, q: 3, at: s + q * b, rise: .08 }); air({ f: 9800, d: .06, v: .016, q: 4, at: s + (q + .5) * b, rise: .08 }); }
+    });
+    return t - at;
+  }
+  /* play.tune('natal', told) starts a song as soon as the browser allows sound, and calls told() when it is heard.
+     play.tune() fades it out. */
+  play.tune = (name, told) => {
+    if (!name) {
+      if (!song) return; const s = song; song = null; clearTimeout(s.next);
+      if (s.g) { s.g.gain.cancelScheduledValues(ctx.currentTime); s.g.gain.setTargetAtTime(0, ctx.currentTime, .35); setTimeout(() => s.g.disconnect(), 2200); }
+      return;
+    }
+    if (song || !on || !AC) return;
+    make(); const s = song = { g: null, next: 0 }, S = SONGS[name];
+    const go = () => {
+      if (song !== s || s.g || ctx.state !== 'running') return;
+      s.g = ctx.createGain(); s.g.gain.setValueAtTime(0, ctx.currentTime); s.g.gain.linearRampToValueAtTime(1.4, ctx.currentTime + 1); s.g.connect(out);
+      let end = ctx.currentTime + .08;
+      const more = () => { if (song !== s) return; bus = s.g; end += round(S, end - ctx.currentTime); bus = null; s.next = setTimeout(more, (end - ctx.currentTime - 1) * 1000); };
+      more(); told();
+    };
+    ctx.addEventListener('statechange', go); ctx.resume().catch(() => {}); go();
+  };
+  play.on = () => on && !!AC;
+
   // What each press sounds like. The first match wins; '' means the thing makes its own sound.
   const PRESS = [
     ['#play,.sign,.car,#snd,#newsF button,#newsF input', ''],
     ['#tdNext', 'start'],
     ['.lang-btn,.menu-btn', e => e.getAttribute('aria-expanded') === 'true' ? 'open' : 'close'],
+    ['.greet-card .btn', 'close'], ['.greet-car,.greet-card', ''], ['dialog.greet', 'close'],
     ['dialog.peek', 'close'], ['[data-peek]', 'open'],
     ['.slide-ctl button,[data-slide]', 'whoosh'],
     ['#fRain', e => e.checked ? 'rain' : 'off'],
@@ -97,7 +150,7 @@ const sfx = (() => {
 
   const show = () => { btn.innerHTML = ico(on ? 'volume-2' : 'volume-x'); btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', L(['Kesan bunyi', 'Sound effects'])); btn.title = on ? L(['Matikan kesan bunyi', 'Turn off sound effects']) : L(['Hidupkan kesan bunyi', 'Turn on sound effects']); };
   btn.onclick = () => {
-    if (on) { play('off'); on = false; } else { on = true; play('on'); }
+    if (on) { play('off'); play.tune(); on = false; } else { on = true; play('on'); }
     try { localStorage.setItem('tuju-sound', on ? 'on' : 'off'); } catch {}
     show();
   };

@@ -999,3 +999,38 @@ body{position:relative}
 @media(max-width:860px){:root:lang(ta) .opts li{grid-template-columns:36px 128px minmax(0,1fr) auto}}
 @media(max-width:480px){:root:lang(ta) .opts li{grid-template-columns:44px minmax(0,1fr) auto;row-gap:3px}:root:lang(ta) .opts li>:nth-child(2){grid-column:2/-1}:root:lang(ta) .opts li>:nth-child(3){grid-column:2}}
 @media(max-width:350px){:root:lang(ta) .segs b{font-size:12px}}
+
+/* ==== festive greeting: the blue car drives a road around the screen ==== */
+.greet{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:var(--ink);--slow:cubic-bezier(.22,.8,.24,1);background:linear-gradient(180deg,#07183c,#0b3676 60%,#1a5fb8);opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
+.greet.baharu{background:linear-gradient(180deg,#0b1240,#263a8f 58%,#6a72d6)}
+.greet.on{opacity:1}.greet-fire{position:absolute;inset:0;width:100%;height:100%}.greet::backdrop{background:none}
+.greet-snow{opacity:0;transition:opacity 1.6s .4s}.greet.on .greet-snow{opacity:1}
+.greet-snow i{position:absolute;top:-14px;border-radius:50%;background:#fff;opacity:.75;animation:snow linear infinite}
+@keyframes snow{to{transform:translate(34px,calc(100vh + 30px))}}
+/* opening: the message arrives, then the road grows out from behind it; closing: the road slips back in and all of it fades */
+.greet-track{position:absolute;inset:0;scale:.24;opacity:0;transition:scale 1.7s cubic-bezier(.5,0,.1,1) .6s,opacity .2s .6s}.greet.on .greet-track{scale:1;opacity:1}
+.greet.off .greet-track{scale:.24;opacity:1;transition:scale .75s cubic-bezier(.6,0,.3,1)}
+.greet.off{transition:opacity .5s ease .72s}
+.greet-road{position:absolute;inset:0;width:100%;height:100%}
+.greet-road path{fill:none}
+.g-rim{stroke:rgba(255,255,255,.9);stroke-width:calc(var(--road) + 3px)}.g-tar{stroke:#2b323c;stroke-width:var(--road)}
+.g-dash{stroke:rgba(255,255,255,.85);stroke-width:3;stroke-dasharray:18 20}
+.g-line{stroke:#1a8cff;stroke-width:calc(var(--road)*.3);stroke-linecap:round}
+.greet-road circle{fill:var(--c);opacity:.22;transition:opacity .9s}.greet-road circle.on{opacity:1;transition-duration:.12s;stroke:var(--c);stroke-width:5;stroke-opacity:.35}
+.greet-car{position:absolute;left:0;top:0;width:var(--car);padding:0;border:0;background:none;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
+/* placed on every frame, so the springy button transition must not trail behind */
+.greet .greet-car{transition:none;scale:none!important;translate:none!important}
+.greet-car span{position:relative;display:block;container-type:inline-size;}
+.greet-car span::before{content:"";position:absolute;inset:84% -8% -8%;background:radial-gradient(closest-side,rgba(3,8,18,.9),transparent)}
+.greet-car img{position:relative;display:block;width:100%;height:auto}
+.greet-car b{position:absolute;left:33%;top:53.4%;width:34%;height:12.2%;display:grid;place-items:center;border-radius:1.6cqw;background:#0f1218;color:#fff;font:800 7.4cqw/1 var(--head)}
+.greet-card{position:absolute;left:50%;top:50%;width:min(500px,100% - 2*var(--inx) - 20px);max-height:calc(100% - 2*var(--iny) - 16px);overflow:auto;padding:44px 40px 40px;border-radius:var(--r1);background:#fbfdff;text-align:center;box-shadow:0 40px 80px -30px rgba(0,8,40,.8);translate:-50% calc(-50% + 46px);scale:.94;opacity:0;transition:translate 1.2s var(--slow) .15s,scale 1.2s var(--slow) .15s,opacity .7s ease .15s}
+.greet.on .greet-card{translate:-50% -50%;scale:1;opacity:1}.greet.off .greet-card{translate:-50% calc(-50% - 26px);scale:.97;transition:translate .55s cubic-bezier(.4,0,.7,.4) .65s,scale .55s .65s,opacity .45s .65s}
+.greet-card>*{opacity:0;translate:0 18px;transition:opacity .8s ease calc(.35s + var(--i,0)*.12s),translate 1s var(--slow) calc(.35s + var(--i,0)*.12s)}.greet:is(.on,.off) .greet-card>*{opacity:1;translate:0 0}
+.greet-card>:nth-child(2){--i:1}.greet-card>:nth-child(3){--i:2}.greet-card>:nth-child(4){--i:3}
+.greet-act{margin-top:28px}
+.greet-card h2{margin:0 0 18px;font:700 clamp(25px,3.4vw,42px)/1.14 var(--head);letter-spacing:-.035em;color:var(--deep);text-wrap:balance}
+.greet-card p{margin:0;font-size:18px;line-height:1.5;text-wrap:balance}
+:root:lang(ta) .greet-card h2{font-size:clamp(20px,2.6vw,32px);line-height:1.4;letter-spacing:0}:root:lang(zh-Hans) .greet-card h2{letter-spacing:0}
+@media(max-width:699px){.greet-card{padding:28px 10px 24px}.greet-card p{font-size:16px}.greet-act{margin-top:22px}}
+@media(max-height:519px){.greet-card{padding:16px 24px}.greet-card h2{font-size:22px;margin-bottom:6px}.greet-card p{font-size:15px}.greet-act{margin-top:12px}}
