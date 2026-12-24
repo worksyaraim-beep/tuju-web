@@ -155,7 +155,7 @@ legend,.range>span{font-weight:650;font-size:16px}legend{margin-bottom:10px}
  .board{border-radius:32px;box-shadow:inset 0 0 0 6px var(--sign),inset 0 0 0 10px #fff;padding:40px 26px}
  .fview{position:static}.fview .phone{max-width:250px;margin-inline:auto}.flist .fview{padding:6px 0 28px;font-size:16.5px}
  .hero{--w:max(100vw,calc((100svh - 190px)*1.9));height:max(100svh,660px)}
- .stage{bottom:112px}.hero::after{content:"";position:absolute;inset:auto 0 0;height:114px;background:#2a2e35}
+ .stage{bottom:112px}
  .hero h1{bottom:auto;top:98px;font-size:clamp(38px,11.4vw,76px)}
  .gantry{bottom:auto;top:clamp(178px,25svh,250px);gap:8px;padding-inline:8px;width:100vw}.gantry::before{top:52%;height:26%}
  .sign{height:clamp(116px,17svh,150px);margin-top:26px;border-width:13px;border-image-width:13px}.sign .tag{bottom:calc(100% + 11px);left:-4px;padding:4px 9px}
@@ -808,7 +808,7 @@ body{position:relative}
 .slide-in{box-shadow:none;filter:blur(calc(var(--a)*16px)) saturate(calc(1 + var(--a)*.35))}
 /* Behind Safari's bars: the hero's blue above the page, its road below */
 @media(max-width:1080px),(hover:none){html{background:#0a6fe0}html.low{background:#0b0d12}}
-@media(max-width:860px){.hero{margin-bottom:100px;box-shadow:0 100px 0 #2a2e35}}
+@media(max-width:860px){.hero{margin-bottom:100px}}
 
 /* ==== v19: updates page ==== */
 .next-all{display:flex;justify-content:center;margin-top:30px}.faq p a{color:var(--deep);font-weight:600}
@@ -857,8 +857,8 @@ body{position:relative}
 @media(max-width:1080px){.rel{grid-template-columns:1fr}.rel-shot{display:none}.rel{min-height:0}}
 @media(max-width:860px){
  .trip{--w:max(100vw,calc((100svh - 190px)*1.9));--k:0px;margin-bottom:100px}
- .trip .stage{bottom:112px}.trip-pin::after{content:"";position:absolute;inset:auto 0 0;height:114px;background:#2a2e35}
- .live .trip-pin{box-shadow:0 -110px 0 #0a6fe0,0 110px 0 #2a2e35}
+ .trip .stage{bottom:112px}
+ .live .trip-pin{box-shadow:0 -110px 0 #0a6fe0}
  .trip .car{top:89%;width:10.5%}.trip-title p{font-size:16.5px}
  .live .gate{width:calc(100% - 2*var(--side,20px))}
  .gate-in{padding:26px 22px 22px}.gate-face{gap:16px}.gate-v{font-size:52px}.gate h2{font-size:21px}.gate li{font-size:15.5px;gap:8px}.gate-date{left:20px;font-size:14.5px}
@@ -874,7 +874,7 @@ body{position:relative}
 /* Safari tints its toolbars from pinned elements it can touch at the screen edge, and keeps that tint for the rest of the page.
    So on phones the scene stays 24px clear of the edges; its two colour shadows fill the gap and carry on behind the toolbars. */
 @media(max-width:860px),(hover:none){.live:not(.done) .trip-pin{top:24px}.live .trip-pin{height:calc(100svh - 48px);min-height:0;pointer-events:none}.live:not(.done) .trip-dash{pointer-events:auto}}
-@media(max-width:860px),(hover:none){.live:not(.done) .trip-pin{box-shadow:0 -200px 0 #0a6fe0,0 200px 0 #2a2e35}}
+@media(max-width:860px),(hover:none){.live:not(.done) .trip-pin{box-shadow:0 -200px 0 #0a6fe0,0 200px 0 #2f78cf}}
 
 /* ==== v21: Android and Huawei, newsletter, Instagram ==== */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -1034,3 +1034,16 @@ body{position:relative}
 :root:lang(ta) .greet-card h2{font-size:clamp(20px,2.6vw,32px);line-height:1.4;letter-spacing:0}:root:lang(zh-Hans) .greet-card h2{letter-spacing:0}
 @media(max-width:699px){.greet-card{padding:28px 10px 24px}.greet-card p{font-size:16px}.greet-act{margin-top:22px}}
 @media(max-height:519px){.greet-card{padding:16px 24px}.greet-card h2{font-size:22px;margin-bottom:6px}.greet-card p{font-size:15px}.greet-act{margin-top:12px}}
+
+/* ==== the road melts into the sky of the next section, with no hard edge ==== */
+.hero,.trip{--melt:#2f78cf}
+.hero::after,.live .trip-pin::after{content:"";position:absolute;inset:auto 0 0;height:130px;pointer-events:none;background:linear-gradient(rgba(47,120,207,0),rgba(47,120,207,.5) 55%,var(--melt))}
+.hero+.pandu,.trip:has(.trip-pin)+section{position:relative;isolation:isolate}
+.hero+.pandu::before,.trip.live+section::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:220px;pointer-events:none;background:linear-gradient(#2f78cf,rgba(74,146,226,.72) 28%,rgba(130,186,245,.34) 62%,rgba(185,220,255,0))}
+@media(max-width:860px){
+ /* the picture stops 112px above the bottom: its asphalt colour takes over there, then turns blue */
+ .hero::after,.live .trip-pin::after{height:230px;background:linear-gradient(rgba(58,62,86,0),#3a3e56 calc(100% - 112px),#30548f calc(100% - 52px),var(--melt))}
+ .hero+.pandu::before,.trip.live+section::before{top:-100px;height:260px}
+ /* a shadow that ends before the section does, so its edge never shows as a line */
+ .hero .dash,.trip-dash{box-shadow:var(--rim),0 8px 14px -10px rgba(3,20,50,.55)}
+}
