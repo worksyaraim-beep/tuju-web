@@ -4,9 +4,7 @@ let tick = 0;
 function onScroll() {
   tick = 0;
   let cur = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
-  links.forEach((a, i) => i === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  const a = links[cur]; menu.classList.toggle('has', !!a);
-  if (a) { menu.style.setProperty('--gx', a.offsetLeft + 'px'); menu.style.setProperty('--gw', a.offsetWidth + 'px'); }
+  markMenu(links[cur]);
 }
 addEventListener('scroll', () => tick || (tick = requestAnimationFrame(onScroll)), { passive: true });
 

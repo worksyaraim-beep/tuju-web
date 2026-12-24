@@ -94,22 +94,36 @@
     redraw.push(() => { if (live) { hud(Math.max(0, shown)); measure(); draw(); } });
   }
 
-  // Filter the history: everything, only new, only fixed
-  const tabs = $('#relTabs');
-  tabs.onclick = e => {
-    const b = e.target.closest('button'); if (!b) return;
-    $$('button', tabs).forEach(x => x.setAttribute('aria-pressed', x === b)); slidePill(tabs);
-    $$('.rel').forEach(r => { r.hidden = b.dataset.f !== 'all' && !$(`[data-g=${b.dataset.f}]`, r); });   // an entry with nothing of this kind steps aside
+  // The history: the app or the website first, then everything, only new, or only fixed
+  const tabs = $('#relTabs'), src = $('#srcTabs'); let kind = 'all', side = 'app';
+  const press = (box, on) => { $$('button', box).forEach(x => x.setAttribute('aria-pressed', x === on)); slidePill(box); };
+  function sift(moved) {
+    tabs.hidden = side === 'web';                                      // the website log lists new features only
+    $$('.past [data-s]:not(button)').forEach(r => {
+      const was = !r.hidden; r.hidden = r.dataset.s !== side || (r.matches('.rel') && kind !== 'all' && !$(`[data-g=${kind}]`, r));   // an entry with nothing of this kind steps aside
+      if (moved && !was && !r.hidden && !calm.matches) { r.classList.remove('pre'); r.animate({ opacity: [0, 1], translate: ['0 34px', '0 0'] }, { duration: 900, easing: window.SPRING || 'ease-out' }); }
+    });
     $$('.rel [data-g]').forEach(g => {
-      const on = b.dataset.f === 'all' || g.dataset.g === b.dataset.f, was = !g.hidden; g.hidden = !on;
+      const on = kind === 'all' || g.dataset.g === kind, was = !g.hidden; g.hidden = !on;
       if (on && !was && !calm.matches) g.animate({ opacity: [0, 1], scale: [.9, 1] }, { duration: 900, easing: window.SPRING || 'ease-out' });
     });
+  }
+  tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; kind = b.dataset.f; press(tabs, b); sift(); };
+  function pick(to) { if (to === side) return; side = to; kind = 'all'; press(tabs, $('[data-f=all]', tabs)); press(src, $(`[data-s=${to}]`, src)); sift(true); }
+  src.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; pick(b.dataset.s);
+    history.replaceState(null, '', side === 'web' ? '#laman-web' : '#aplikasi');
   };
-  const boxes = [langList, tabs], place = () => boxes.forEach(slidePill);
+  // kemas-kini.html#aplikasi and #laman-web open their own log
+  const linked = () => { const to = { '#aplikasi': 'app', '#laman-web': 'web' }[location.hash]; if (to) { pick(to); $('#sejarah').scrollIntoView({ behavior: 'instant' }); } };
+  menu.addEventListener('click', e => { if (e.target.closest('a')?.hash === location.hash) linked(); });
+  addEventListener('hashchange', linked);
+  const boxes = [langList, src, tabs], place = () => boxes.forEach(slidePill);
   boxes.forEach(b => { b.addEventListener('click', () => requestAnimationFrame(() => slidePill(b))); new ResizeObserver(() => slidePill(b)).observe(b); });
-  const here = $('#menu a[aria-current]'), mark = () => { menu.classList.add('has'); menu.style.setProperty('--gx', here.offsetLeft + 'px'); menu.style.setProperty('--gw', here.offsetWidth + 'px'); };
+  const mark = () => markMenu($$('#menu a[href^="#"]')[$('.trip').getBoundingClientRect().bottom > innerHeight / 2 ? 0 : side === 'web' ? 2 : 1]);
+  addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); src.addEventListener('click', mark);
   addEventListener('resize', mark); document.fonts.ready.then(() => { mark(); place(); }); redraw.push(mark, place);
 
-  setLang(lang);
+  setLang(lang); linked();
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('go')));
 })();

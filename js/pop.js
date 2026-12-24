@@ -51,6 +51,7 @@
     ['.news', '.ms', { scale: [.6, 1], translate: ['0 34cqw', '0 0'] }, POP, 1500, 150, 300],
     ['.rels', '.rel', { scale: [.9, 1], translate: ['0 60px', '0 0'] }, SOFT, 1200, 90],
     ['.rels', '.rel-sign', { scale: [0, 1], rotate: ['-10deg', '0deg'] }, POP, 1300, 90, 250],
+    ['.lanes', '.lane-sign', { scale: [.6, 1], translate: ['0 -60px', '0 0'] }, SOFT, 1300, 110],
     ['.faq', 'details', { translate: ['40px 0', '0 0'] }, SOFT, 1100, 70],
     ['.soon-txt', '.soon-icon,.btn', { scale: [0, 1] }, POP, 1200, 120],
     ['.end-act', '.btn', { scale: [0, 1] }, POP, 1300, 0]
@@ -73,7 +74,7 @@
 
   // Squash and bounce back on press
   document.addEventListener('click', e => {
-    const b = e.target.closest('.btn,.slide-ctl>button,.menu-btn,.chips button,.film-tabs button,.rw-logo,.rw-item,.seg label,.lang button,.snd-btn,.next li,.tier-stops button');
+    const b = e.target.closest('.btn,.slide-ctl>button,.menu-btn,.chips button,.film-tabs button,.rw-logo,.rw-item,.seg label,.lang button,.snd-btn,.next li,.tier-stops button,.stars label');
     if (b) b.animate({ scale: [.86, 1] }, { duration: 950, easing: POP });
     if (b && b.matches('[data-share],#pCopy')) sparks(e.clientX, e.clientY);
   });

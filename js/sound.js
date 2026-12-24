@@ -132,14 +132,14 @@ const sfx = (() => {
 
   // What each press sounds like. The first match wins; '' means the thing makes its own sound.
   const PRESS = [
-    ['#play,.sign,.car,#snd,#newsF button,#newsF input', ''],
+    ['#play,.sign,.car,#snd,#newsF button,#newsF input,#askF [type=submit]', ''],
     ['#tdNext', 'start'],
-    ['.lang-btn,.menu-btn', e => e.getAttribute('aria-expanded') === 'true' ? 'open' : 'close'],
+    ['.lang-btn,.menu-btn,.mg-btn', e => e.getAttribute('aria-expanded') === 'true' ? 'open' : 'close'],
     ['.greet-card .btn', 'close'], ['.greet-car,.greet-card', ''], ['dialog.greet', 'close'],
     ['dialog.peek', 'close'], ['[data-peek]', 'open'],
-    ['.slide-ctl button,[data-slide]', 'whoosh'],
+    ['.slide-ctl button,[data-slide],.lane-sign', 'whoosh'],
     ['#fRain', e => e.checked ? 'rain' : 'off'],
-    ['.seg input,.chips button,.film-tabs button,.tier-stops button,[data-lang],.flist button,.rw-logo,.rw-item,.segs button,summary', 'pick'],
+    ['.stars input,.seg input,.chips button,.film-tabs button,.tier-stops button,[data-lang],.flist button,.rw-logo,.rw-item,.segs button,summary', 'pick'],
     ['button,a[href]', 'tap']
   ];
   document.addEventListener('click', e => {

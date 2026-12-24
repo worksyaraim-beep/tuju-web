@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Contact: TuJu">Hubungi: TuJu</title>
+<meta name="description" content="Hubungi TuJu: tanya soalan, laporkan masalah atau beri maklum balas anda.">
+<meta name="theme-color" content="#0a7cf0">
+<meta property="og:title" content="Hubungi TuJu">
+<meta property="og:description" content="Tanya soalan, laporkan masalah atau beri maklum balas anda.">
+<meta property="og:image" content="https://worksyaraim-beep.github.io/tuju-web/img/share.jpg">
+<meta property="og:url" content="https://worksyaraim-beep.github.io/tuju-web/hubungi.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=32">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><b data-sky="pagi"></b><b data-sky="siang"></b><b data-sky="petang"></b><b data-sky="biru"></b><b data-sky="senja"></b><i class="cl far"></i><i class="cl near"></i></div>
+<a class="skip" href="#main" data-en="Skip to content">Terus ke kandungan</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="./" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
+  <nav id="menu" aria-label="Utama" data-aria="Main"><i class="glider" aria-hidden="true"></i>
+    <div class="mg"><button class="mg-btn" type="button" aria-expanded="false" aria-controls="mg0"><span data-en="Explore">Terokai</span><x-i n="chevron-down"></x-i></button>
+      <div class="mg-list" id="mg0"><div><a href="./#pandu"><x-i n="split"></x-i><span data-en="Guidance">Panduan</span></a><a href="./#ciri"><x-i n="layers-2"></x-i><span data-en="Features">Ciri</span></a><a href="./#rancang"><x-i n="route"></x-i><span data-en="Routes">Laluan</span></a><a href="./#ganjaran"><x-i n="gift"></x-i><span data-en="Rewards">Ganjaran</span></a><a href="./#filem"><x-i n="play"></x-i><span data-en="Film">Filem</span></a></div></div></div>
+    <div class="mg"><button class="mg-btn" type="button" aria-expanded="false" aria-controls="mg1"><span data-en="Updates">Kemas kini</span><x-i n="chevron-down"></x-i></button>
+      <div class="mg-list" id="mg1"><div><a href="kemas-kini.html#hadapan"><x-i n="milestone"></x-i><span data-en="What’s next">Akan datang</span></a><a href="kemas-kini.html#aplikasi"><x-i n="smartphone"></x-i><span data-en="App">Aplikasi</span></a><a href="kemas-kini.html#laman-web"><x-i n="globe"></x-i><span data-en="Website">Laman web</span></a></div></div></div>
+    <div class="mg"><button class="mg-btn" type="button" aria-expanded="false" aria-controls="mg2"><span data-en="Help">Bantuan</span><x-i n="chevron-down"></x-i></button>
+      <div class="mg-list" id="mg2"><div><a href="./#soalan"><x-i n="circle-help"></x-i><span data-en="FAQ">Soalan lazim</span></a><a href="#hubungi"><x-i n="message-circle"></x-i><span data-en="Contact us">Hubungi kami</span></a><a href="#lapor"><x-i n="triangle-alert"></x-i><span data-en="Report a problem">Laporkan masalah</span></a><a href="#pendapat"><x-i n="star"></x-i><span data-en="Give feedback">Beri maklum balas</span></a></div></div></div>
+  </nav>
+  <div class="nav-tools">
+    <div class="lang">
+      <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langList"><x-i n="globe"></x-i><span class="vh">Bahasa / Language: </span><span class="lang-now">BM</span></button>
+      <div class="lang-list" id="langList" role="group" aria-label="Bahasa / Language"></div>
+    </div>
+    <button class="snd-btn" type="button" id="snd"></button>
+  </div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-en="Menu">Menu</button>
+</header>
+
+<main id="main">
+
+<!-- Pick a lane: the car moves under the sign, and the form below follows -->
+<section class="ask" data-at="siang">
+  <div class="wrap">
+    <div class="ask-head"><h1 data-en="Which lane are you in?">Anda di lorong mana?</h1><p data-en="Ask, report or tell us what you think.">Tanya, lapor atau beritahu pendapat anda.</p></div>
+    <div class="lanes" style="--l:0">
+      <div class="lane-signs" role="group" aria-label="Pilih lorong" data-aria="Choose a lane">
+        <button class="lane-sign" type="button" data-lane="hubungi" aria-pressed="true" aria-controls="askF"><x-i n="message-circle"></x-i><b data-en="Contact">Hubungi</b></button>
+        <button class="lane-sign" type="button" data-lane="lapor" aria-pressed="false" aria-controls="askF"><x-i n="triangle-alert"></x-i><b data-en="Report">Lapor</b></button>
+        <button class="lane-sign" type="button" data-lane="pendapat" aria-pressed="false" aria-controls="askF"><x-i n="star"></x-i><b data-en="Feedback">Maklum balas</b></button>
+      </div>
+      <div class="lane-road" aria-hidden="true">
+        <svg viewBox="0 0 900 260" preserveAspectRatio="none"><path class="lr-tar" d="M210 0H690L900 260H0Z"/><g class="lr-go"><path d="M210 0H370L300 260H0Z"/><path d="M370 0H530L600 260H300Z"/><path d="M530 0H690L900 260H600Z"/></g><path class="lr-edge" d="M214 0 8 260M686 0 892 260"/><path class="lr-dash" d="M370 0 300 260M530 0 600 260"/></svg>
+        <div class="lane-car"><img src="img/car.webp" alt="" width="760" height="692"><b>TUJU 1</b></div>
+      </div>
+    </div>
+    <div class="ask-card">
+      <form id="askF" novalidate>
+        <h2 id="askT" aria-live="polite"></h2>
+        <fieldset id="askPick"></fieldset>
+        <label class="ask-msg" for="askM"><span id="askML" data-en="Your message">Mesej anda</span><textarea id="askM" rows="5" maxlength="900" aria-describedby="askE askN"></textarea></label>
+        <p class="ask-err" id="askE" role="alert"></p>
+        <p class="ask-sos" id="askS" hidden><x-i n="triangle-alert"></x-i><span data-en="Emergency on the road? Call 999.">Kecemasan di jalan raya? Hubungi 999.</span></p>
+        <button class="btn sun" type="submit"><span data-en="Continue">Teruskan</span><x-i n="send"></x-i></button>
+        <small id="askN" data-en="Your message is sent through Instagram. This site doesn’t keep it.">Mesej anda dihantar melalui Instagram dan tidak disimpan di laman ini.</small>
+      </form>
+      <div class="ask-done" id="askD" tabindex="-1" hidden>
+        <span class="ask-tick"><x-i n="check"></x-i></span>
+        <h2 id="askDT"></h2>
+        <p data-en="Paste it in the chat with @tujuapp.my, then press send.">Tampalkan mesej ini dalam ruang sembang @tujuapp.my, kemudian tekan hantar.</p>
+        <div class="ask-copy"><pre id="askP"></pre><button class="btn line small" type="button" id="askC"><x-i n="copy"></x-i><span data-en="Copy">Salin</span></button></div>
+        <div class="ask-act"><a class="btn sun" href="https://ig.me/m/tujuapp.my" target="_blank" rel="noopener"><x-i n="instagram"></x-i><span data-en="Open Instagram">Buka Instagram</span></a><button class="btn line" type="button" id="askB"><x-i n="pencil"></x-i><span data-en="Edit message">Ubah mesej</span></button></div>
+      </div>
+    </div>
+    <p class="ask-more"><a class="btn line" href="./#soalan"><x-i n="circle-help"></x-i><span data-en="See common questions">Lihat soalan lazim</span></a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><a class="brand" href="./" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
+        <p data-en="Navigation made for Malaysian roads.">Navigasi untuk jalan raya Malaysia.</p>
+        <a class="foot-ig" href="https://www.instagram.com/tujuapp.my/" target="_blank" rel="noopener"><x-i n="instagram"></x-i><span>@tujuapp.my</span></a></div>
+      <nav aria-label="Panduan" data-aria="Guidance"><h3 data-en="On the road">Di jalan</h3><ul>
+        <li><a href="./#slides" data-slide="0" data-en="3D lane guidance">Panduan lorong 3D</a></li>
+        <li><a href="./#slides" data-slide="1" data-en="Wrong-lane alert">Amaran salah lorong</a></li>
+        <li><a href="./#slides" data-slide="2" data-en="Toll lanes">Lorong tol</a></li>
+        <li><a href="./#semua" data-cat="2" data-en="Safety">Keselamatan</a></li></ul></nav>
+      <nav aria-label="Rancang" data-aria="Plan a trip"><h3 data-en="Plan a trip">Rancang perjalanan</h3><ul>
+        <li><a href="./#rancang" data-en="Compare routes">Bandingkan laluan</a></li>
+        <li><a href="./#semua" data-cat="3" data-en="R&amp;R stops">Hentian R&amp;R</a></li>
+        <li><a href="./#semua" data-cat="4" data-en="E-hailing and MRT">E-hailing dan MRT</a></li></ul></nav>
+      <nav aria-label="TuJu"><h3>TuJu</h3><ul>
+        <li><a href="./#ganjaran">TuJu Rewards</a></li>
+        <li><a href="./#filem" data-en="Watch the film">Tonton filem</a></li>
+        <li><a href="./#akan-datang" data-en="What’s next">Akan datang</a></li>
+        <li><a href="kemas-kini.html" data-en="Updates">Kemas kini</a></li></ul></nav>
+      <nav aria-label="Bantuan" data-aria="Help"><h3 data-en="Help">Bantuan</h3><ul>
+        <li><a href="#hubungi" data-en="Contact us">Hubungi kami</a></li>
+        <li><a href="#lapor" data-en="Report a problem">Laporkan masalah</a></li>
+        <li><a href="#pendapat" data-en="Give feedback">Beri maklum balas</a></li>
+        <li><a href="./#soalan" data-en="FAQ">Soalan lazim</a></li></ul></nav>
+    </div>
+    <div class="foot-end">
+      <p data-en="Follow the road signs and watch the road conditions. Figures and brands shown are illustrative and don’t imply official partnerships.">Patuhi papan tanda dan perhatikan keadaan jalan. Angka dan jenama yang dipaparkan ialah ilustrasi, bukan perkongsian rasmi.</p>
+      <details><summary data-en="About this site">Tentang laman ini</summary><p data-en="TuJu is an academic project. Photo credits:">TuJu ialah projek akademik. Kredit gambar:</p><p>Jalan Alor: *angys*, CC BY-SA 4.0. Central Market: Chainwit., CC BY 4.0. Aquaria KLCC: Phalinn Ooi, CC BY 2.0. MRT: Takeshi Aida, CC BY-SA 2.0. Batu Caves, Jalan Petaling: CC0. Wikimedia Commons.</p></details>
+      <span>© 2026 TuJu</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status" id="toast"></div>
+
+<script src="js/icons.js?v=32"></script>
+<script src="js/lang/zh.js?v=32"></script>
+<script src="js/lang/ta.js?v=32"></script>
+<script src="js/core.js?v=32"></script>
+<script src="js/sound.js?v=32"></script>
+<script src="js/contact.js?v=32"></script>
+<script src="js/glass.js?v=32"></script>
+<script src="js/pop.js?v=32"></script><script src="js/salam.js?v=32"></script><script src="js/fresh.js?v=32"></script>
+</body>
+</html>

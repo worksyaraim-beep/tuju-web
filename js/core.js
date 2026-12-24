@@ -3,7 +3,7 @@
 /* ---------- language ---------- */
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 /* Malay and English sit side by side in the page. Every other language is one file, js/lang/xx.js, that maps
-   the English text to its own. To add a language: add that file, a line here, and its script tag in both pages. */
+   the English text to its own. To add a language: add that file, a line here, and its script tag in every page. */
 const LANGS = {
   ms: { tag: 'ms', name: 'Bahasa Melayu', short: 'BM' },
   en: { tag: 'en', name: 'English', short: 'EN' },
@@ -60,12 +60,33 @@ async function copy(t, done) {
 
 /* ---------- nav ---------- */
 const menu = $('#menu'), menuBtn = $('.menu-btn');
-const openMenu = on => { menu.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); };
+// Three groups. On a wide screen each opens a list under its name; in the phone menu they fold open in place, one at a time.
+const groups = $$('.mg', menu), wide = matchMedia('(min-width:1081px)');
+const openGroup = g => groups.forEach(x => { x.classList.toggle('open', x === g); $('.mg-btn', x).setAttribute('aria-expanded', x === g); });
+const openMenu = on => { menu.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); openGroup(on && !wide.matches ? $('.mg.now', menu) || groups[0] : null); };
 menuBtn.onclick = () => { openLang(false); openMenu(!menu.classList.contains('open')); };
-menu.onclick = e => { if (e.target.closest('a')) openMenu(false); };
+menu.addEventListener('click', e => {
+  if (e.target.closest('a')) return openMenu(false);
+  const b = e.target.closest('.mg-btn'); if (!b) return; const g = b.parentElement;
+  openLang(false); openGroup(g.classList.contains('open') && !g.hover ? null : g);      // a mouse has already opened it: the press keeps it
+});
+groups.forEach(g => {
+  let t;
+  g.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || !wide.matches) return; clearTimeout(t); g.hover = true; openLang(false); openGroup(g); });
+  g.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse' || !wide.matches) return; g.hover = false; t = setTimeout(() => { if (!g.hover && g.classList.contains('open')) openGroup(null); }, 220); });
+  g.addEventListener('focusout', e => { if (wide.matches && e.relatedTarget && !g.contains(e.relatedTarget)) openGroup(null); });
+});
+wide.addEventListener('change', () => openMenu(false));
+// Mark the group that holds the current place
+const markMenu = a => {
+  $$('a', menu).forEach(x => x === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+  const g = a && a.closest('.mg'); groups.forEach(x => x.classList.toggle('now', x === g)); menu.classList.toggle('has', !!g);
+  if (g) { menu.style.setProperty('--gx', g.offsetLeft + 'px'); menu.style.setProperty('--gw', g.offsetWidth + 'px'); }
+};
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (menu.classList.contains('open')) { openMenu(false); menuBtn.focus(); }
+  const g = $('.mg.open', menu);
+  if (menu.classList.contains('open')) { openMenu(false); menuBtn.focus(); } else if (g) { openGroup(null); $('.mg-btn', g).focus(); }
   if (langBox.classList.contains('open')) { openLang(false); langBtn.focus(); }
 });
 document.addEventListener('click', e => { if (!e.target.closest('.nav')) openMenu(false); if (!e.target.closest('.lang')) openLang(false); });
@@ -88,6 +109,7 @@ function slidePill(box) {
 }
 
 /* ---------- newsletter: checks the address only; nothing is sent or stored ---------- */
+if ($('#newsF')) {
 $('#newsF').onsubmit = e => {
   e.preventDefault();
   const f = e.target, box = $('#newsE'), m = $('#newsM'), v = box.value.trim(), bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -101,3 +123,4 @@ $('#newsF').onsubmit = e => {
 };
 $('#newsE').oninput = e => { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.removeAttribute('aria-invalid'); $('#newsM').textContent = ''; } };
 redraw.push(() => { $('#newsE').placeholder = L(['E-mel anda', 'Your email']); $('#newsM').textContent = ''; $('#newsE').removeAttribute('aria-invalid'); });
+}

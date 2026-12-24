@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=31">
+<link rel="stylesheet" href="css/style.css?v=32">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><b data-sky="pagi"></b><b data-sky="siang"></b><b data-sky="petang"></b><b data-sky="biru"></b><b data-sky="senja"></b><i class="cl far"></i><i class="cl near"></i></div>
@@ -24,13 +24,12 @@
 <header class="nav" id="top">
   <a class="brand" href="#top" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
   <nav id="menu" aria-label="Utama" data-aria="Main"><i class="glider" aria-hidden="true"></i>
-    <a href="#pandu" data-en="Guidance">Panduan</a>
-    <a href="#ciri" data-en="Features">Ciri</a>
-    <a href="#rancang" data-en="Routes">Laluan</a>
-    <a href="#ganjaran" data-en="Rewards">Ganjaran</a>
-    <a href="#filem" data-en="Film">Filem</a>
-    <a href="#soalan" data-en="FAQ">Soalan</a>
-    <a href="kemas-kini.html" data-en="Updates">Kemas kini</a>
+    <div class="mg"><button class="mg-btn" type="button" aria-expanded="false" aria-controls="mg0"><span data-en="Explore">Terokai</span><x-i n="chevron-down"></x-i></button>
+      <div class="mg-list" id="mg0"><div><a href="#pandu"><x-i n="split"></x-i><span data-en="Guidance">Panduan</span></a><a href="#ciri"><x-i n="layers-2"></x-i><span data-en="Features">Ciri</span></a><a href="#rancang"><x-i n="route"></x-i><span data-en="Routes">Laluan</span></a><a href="#ganjaran"><x-i n="gift"></x-i><span data-en="Rewards">Ganjaran</span></a><a href="#filem"><x-i n="play"></x-i><span data-en="Film">Filem</span></a></div></div></div>
+    <div class="mg"><button class="mg-btn" type="button" aria-expanded="false" aria-controls="mg1"><span data-en="Updates">Kemas kini</span><x-i n="chevron-down"></x-i></button>
+      <div class="mg-list" id="mg1"><div><a href="kemas-kini.html#hadapan"><x-i n="milestone"></x-i><span data-en="What’s next">Akan datang</span></a><a href="kemas-kini.html#aplikasi"><x-i n="smartphone"></x-i><span data-en="App">Aplikasi</span></a><a href="kemas-kini.html#laman-web"><x-i n="globe"></x-i><span data-en="Website">Laman web</span></a></div></div></div>
+    <div class="mg"><button class="mg-btn" type="button" aria-expanded="false" aria-controls="mg2"><span data-en="Help">Bantuan</span><x-i n="chevron-down"></x-i></button>
+      <div class="mg-list" id="mg2"><div><a href="#soalan"><x-i n="circle-help"></x-i><span data-en="FAQ">Soalan lazim</span></a><a href="hubungi.html#hubungi"><x-i n="message-circle"></x-i><span data-en="Contact us">Hubungi kami</span></a><a href="hubungi.html#lapor"><x-i n="triangle-alert"></x-i><span data-en="Report a problem">Laporkan masalah</span></a><a href="hubungi.html#pendapat"><x-i n="star"></x-i><span data-en="Give feedback">Beri maklum balas</span></a></div></div></div>
   </nav>
   <div class="nav-tools">
     <div class="lang">
@@ -288,7 +287,11 @@
         <li><a href="#ganjaran">TuJu Rewards</a></li>
         <li><a href="#filem" data-en="Watch the film">Tonton filem</a></li>
         <li><a href="#akan-datang" data-en="What’s next">Akan datang</a></li>
-        <li><a href="kemas-kini.html" data-en="Updates">Kemas kini</a></li>
+        <li><a href="kemas-kini.html" data-en="Updates">Kemas kini</a></li></ul></nav>
+      <nav aria-label="Bantuan" data-aria="Help"><h3 data-en="Help">Bantuan</h3><ul>
+        <li><a href="hubungi.html#hubungi" data-en="Contact us">Hubungi kami</a></li>
+        <li><a href="hubungi.html#lapor" data-en="Report a problem">Laporkan masalah</a></li>
+        <li><a href="hubungi.html#pendapat" data-en="Give feedback">Beri maklum balas</a></li>
         <li><a href="#soalan" data-en="FAQ">Soalan lazim</a></li></ul></nav>
     </div>
     <div class="foot-end">
@@ -300,18 +303,18 @@
 </footer>
 <div class="toast" role="status" id="toast"></div>
 
-<script src="js/captions.js?v=31"></script>
-<script src="js/icons.js?v=31"></script>
-<script src="js/lang/zh.js?v=31"></script>
-<script src="js/lang/ta.js?v=31"></script>
-<script src="js/core.js?v=31"></script>
-<script src="js/sound.js?v=31"></script>
-<script src="js/app.js?v=31"></script>
-<script src="js/story.js?v=31"></script>
-<script src="js/glass.js?v=31"></script>
+<script src="js/captions.js?v=32"></script>
+<script src="js/icons.js?v=32"></script>
+<script src="js/lang/zh.js?v=32"></script>
+<script src="js/lang/ta.js?v=32"></script>
+<script src="js/core.js?v=32"></script>
+<script src="js/sound.js?v=32"></script>
+<script src="js/app.js?v=32"></script>
+<script src="js/story.js?v=32"></script>
+<script src="js/glass.js?v=32"></script>
 <script src="js/vendor/motion.js"></script>
-<script src="js/motion.js?v=31"></script>
-<script src="js/peek.js?v=31"></script>
-<script src="js/pop.js?v=31"></script><script src="js/salam.js?v=31"></script><script src="js/fresh.js?v=31"></script>
+<script src="js/motion.js?v=32"></script>
+<script src="js/peek.js?v=32"></script>
+<script src="js/pop.js?v=32"></script><script src="js/salam.js?v=32"></script><script src="js/fresh.js?v=32"></script>
 </body>
 </html>

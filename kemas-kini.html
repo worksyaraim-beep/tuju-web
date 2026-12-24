@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=31">
+<link rel="stylesheet" href="css/style.css?v=32">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><b data-sky="pagi"></b><b data-sky="siang"></b><b data-sky="petang"></b><b data-sky="biru"></b><b data-sky="senja"></b><i class="cl far"></i><i class="cl near"></i></div>
@@ -24,13 +24,12 @@
 <header class="nav" id="top">
   <a class="brand" href="./" aria-label="TuJu"><span class="mark" aria-hidden="true"></span><span>TuJu</span></a>
   <nav id="menu" aria-label="Utama" data-aria="Main"><i class="glider" aria-hidden="true"></i>
-    <a href="./#pandu" data-en="Guidance">Panduan</a>
-    <a href="./#ciri" data-en="Features">Ciri</a>
-    <a href="./#rancang" data-en="Routes">Laluan</a>
-    <a href="./#ganjaran" data-en="Rewards">Ganjaran</a>
-    <a href="./#filem" data-en="Film">Filem</a>
-    <a href="./#soalan" data-en="FAQ">Soalan</a>
-    <a href="kemas-kini.html" aria-current="page" data-en="Updates">Kemas kini</a>
+    <div class="mg"><button class="mg-btn" type="button" aria-expanded="false" aria-controls="mg0"><span data-en="Explore">Terokai</span><x-i n="chevron-down"></x-i></button>
+      <div class="mg-list" id="mg0"><div><a href="./#pandu"><x-i n="split"></x-i><span data-en="Guidance">Panduan</span></a><a href="./#ciri"><x-i n="layers-2"></x-i><span data-en="Features">Ciri</span></a><a href="./#rancang"><x-i n="route"></x-i><span data-en="Routes">Laluan</span></a><a href="./#ganjaran"><x-i n="gift"></x-i><span data-en="Rewards">Ganjaran</span></a><a href="./#filem"><x-i n="play"></x-i><span data-en="Film">Filem</span></a></div></div></div>
+    <div class="mg"><button class="mg-btn" type="button" aria-expanded="false" aria-controls="mg1"><span data-en="Updates">Kemas kini</span><x-i n="chevron-down"></x-i></button>
+      <div class="mg-list" id="mg1"><div><a href="#hadapan"><x-i n="milestone"></x-i><span data-en="What’s next">Akan datang</span></a><a href="#aplikasi"><x-i n="smartphone"></x-i><span data-en="App">Aplikasi</span></a><a href="#laman-web"><x-i n="globe"></x-i><span data-en="Website">Laman web</span></a></div></div></div>
+    <div class="mg"><button class="mg-btn" type="button" aria-expanded="false" aria-controls="mg2"><span data-en="Help">Bantuan</span><x-i n="chevron-down"></x-i></button>
+      <div class="mg-list" id="mg2"><div><a href="./#soalan"><x-i n="circle-help"></x-i><span data-en="FAQ">Soalan lazim</span></a><a href="hubungi.html#hubungi"><x-i n="message-circle"></x-i><span data-en="Contact us">Hubungi kami</span></a><a href="hubungi.html#lapor"><x-i n="triangle-alert"></x-i><span data-en="Report a problem">Laporkan masalah</span></a><a href="hubungi.html#pendapat"><x-i n="star"></x-i><span data-en="Give feedback">Beri maklum balas</span></a></div></div></div>
   </nav>
   <div class="nav-tools">
     <div class="lang">
@@ -85,10 +84,11 @@
 <section class="past" id="sejarah" data-at="siang">
   <div class="wrap">
     <div class="past-head"><h2 data-en="Already behind us">Sudah dilalui</h2>
+      <div class="film-tabs rw-tabs src-tabs" id="srcTabs" role="group" aria-label="Aplikasi atau laman web" data-aria="App or website"><button type="button" data-s="app" aria-pressed="true"><x-i n="smartphone"></x-i><span data-en="App">Aplikasi</span></button><button type="button" data-s="web" aria-pressed="false"><x-i n="globe"></x-i><span data-en="Website">Laman web</span></button></div>
       <div class="film-tabs rw-tabs" id="relTabs" role="group" aria-label="Tapis" data-aria="Filter"><button type="button" data-f="all" aria-pressed="true" data-en="All">Semua</button><button type="button" data-f="new" aria-pressed="false" data-en="New">Baharu</button><button type="button" data-f="fix" aria-pressed="false" data-en="Fixed">Dibaiki</button></div>
     </div>
     <div class="rels">
-    <article class="rel">
+    <article class="rel" data-s="app">
       <div class="rel-sign"><b>0.4</b></div>
       <div class="rel-body">
         <h3><span data-en="Version 0.4">Versi 0.4</span><em data-en="Latest">Terkini</em></h3>
@@ -99,18 +99,7 @@
       </div>
       <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/chinese.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
     </article>
-    <article class="rel">
-      <div class="rel-sign"><b>Web</b></div>
-      <div class="rel-body">
-        <h3><span data-en="TuJu website">Laman TuJu</span></h3>
-        <time datetime="2026-12-24" data-en="24 December 2026">24 Disember 2026</time>
-        <div class="rel-lists one">
-          <div data-g="new"><h4 data-en="New">Baharu</h4><ul><li data-k="new"><x-i n="languages"></x-i><span data-en="This site in Chinese and Tamil">Laman ini dalam bahasa Cina dan Tamil</span></li><li data-k="new"><x-i n="audio-lines"></x-i><span data-en="Film voices in four languages">Suara filem dalam empat bahasa</span></li><li data-k="new"><x-i n="volume-2"></x-i><span data-en="Sound effects">Kesan bunyi</span></li><li data-k="new"><x-i n="car"></x-i><span data-en="Drag the car to a sign to play">Seret kereta ke papan tanda untuk bermain</span></li><li data-k="new"><x-i n="milestone"></x-i><span data-en="Upcoming versions, including Android and Huawei">Versi akan datang, termasuk Android dan Huawei</span></li><li data-k="new"><x-i n="instagram"></x-i><span data-en="TuJu news on Instagram">Berita TuJu di Instagram</span></li></ul></div>
-        </div>
-      </div>
-      <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/web.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
-    </article>
-    <article class="rel">
+    <article class="rel" data-s="app">
       <div class="rel-sign"><b>0.3</b></div>
       <div class="rel-body">
         <h3><span data-en="Version 0.3">Versi 0.3</span></h3>
@@ -122,7 +111,7 @@
       </div>
       <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/explore.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
     </article>
-    <article class="rel">
+    <article class="rel" data-s="app">
       <div class="rel-sign"><b>0.2</b></div>
       <div class="rel-body">
         <h3><span data-en="Version 0.2">Versi 0.2</span></h3>
@@ -134,7 +123,7 @@
       </div>
       <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/rnr.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
     </article>
-    <article class="rel">
+    <article class="rel" data-s="app">
       <div class="rel-sign"><b>0.1</b></div>
       <div class="rel-body">
         <h3><span data-en="Version 0.1">Versi 0.1</span></h3>
@@ -145,6 +134,39 @@
         </div>
       </div>
       <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/lane.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
+    </article>
+    <article class="rel" data-s="web" hidden>
+      <div class="rel-sign"><b>1.2</b></div>
+      <div class="rel-body">
+        <h3><span data-en="Website 1.2">Laman web 1.2</span><em data-en="Latest">Terkini</em></h3>
+        <time datetime="2026-12-25" data-en="25 December 2026">25 Disember 2026</time>
+        <div class="rel-lists one">
+          <div data-g="new"><h4 data-en="New">Baharu</h4><ul><li data-k="new"><x-i n="message-circle"></x-i><span data-en="Contact us in one place">Hubungi kami di satu tempat</span></li><li data-k="new"><x-i n="triangle-alert"></x-i><span data-en="Report a problem">Laporkan masalah</span></li><li data-k="new"><x-i n="star"></x-i><span data-en="Give a rating and feedback">Beri penilaian dan maklum balas</span></li><li data-k="new"><x-i n="milestone"></x-i><span data-en="App and website updates, now separate">Kemas kini aplikasi dan laman web kini berasingan</span></li></ul></div>
+        </div>
+      </div>
+      <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/web-hubungi.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
+    </article>
+    <article class="rel" data-s="web" hidden>
+      <div class="rel-sign"><b>1.1</b></div>
+      <div class="rel-body">
+        <h3><span data-en="Website 1.1">Laman web 1.1</span></h3>
+        <time datetime="2026-12-24" data-en="24 December 2026">24 Disember 2026</time>
+        <div class="rel-lists one">
+          <div data-g="new"><h4 data-en="New">Baharu</h4><ul><li data-k="new"><x-i n="languages"></x-i><span data-en="This site in Chinese and Tamil">Laman ini dalam bahasa Cina dan Tamil</span></li><li data-k="new"><x-i n="audio-lines"></x-i><span data-en="Film voices in four languages">Suara filem dalam empat bahasa</span></li><li data-k="new"><x-i n="volume-2"></x-i><span data-en="Sound effects">Kesan bunyi</span></li><li data-k="new"><x-i n="car"></x-i><span data-en="Drag the car to a sign to play">Seret kereta ke papan tanda untuk bermain</span></li><li data-k="new"><x-i n="milestone"></x-i><span data-en="Upcoming versions, including Android and Huawei">Versi akan datang, termasuk Android dan Huawei</span></li><li data-k="new"><x-i n="instagram"></x-i><span data-en="TuJu news on Instagram">Berita TuJu di Instagram</span></li></ul></div>
+        </div>
+      </div>
+      <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/web-bahasa.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
+    </article>
+    <article class="rel" data-s="web" hidden>
+      <div class="rel-sign"><b>1.0</b></div>
+      <div class="rel-body">
+        <h3><span data-en="Website 1.0">Laman web 1.0</span></h3>
+        <time datetime="2026-12-23" data-en="23 December 2026">23 Disember 2026</time>
+        <div class="rel-lists one">
+          <div data-g="new"><h4 data-en="New">Baharu</h4><ul><li data-k="new"><x-i n="signpost"></x-i><span data-en="A lane game to test yourself">Permainan lorong untuk menguji diri anda</span></li><li data-k="new"><x-i n="route"></x-i><span data-en="Compare three routes">Bandingkan tiga laluan</span></li><li data-k="new"><x-i n="gift"></x-i><span data-en="See how fast you earn rewards">Lihat sepantas mana anda mendapat ganjaran</span></li><li data-k="new"><x-i n="play"></x-i><span data-en="Two films about TuJu">Dua filem tentang TuJu</span></li></ul></div>
+        </div>
+      </div>
+      <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/web.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
     </article>
     </div>
     <section class="news" id="berita" aria-labelledby="newsT">
@@ -169,7 +191,7 @@
         <i class="m-seal"></i>
       </div>
     </section>
-    <p class="past-note" data-en="TuJu 1.0 will be the first public release. Versions 0.1 to 0.4 are internal releases. Days are counted to the end of each quarter, and expected dates may change.">TuJu 1.0 akan menjadi keluaran awam yang pertama. Versi 0.1 hingga 0.4 ialah versi dalaman. Bilangan hari dikira hingga akhir suku tahun, dan tarikh jangkaan mungkin berubah.</p>
+    <p class="past-note" data-s="app" data-en="TuJu 1.0 will be the first public release. Versions 0.1 to 0.4 are internal releases. Days are counted to the end of each quarter, and expected dates may change.">TuJu 1.0 akan menjadi keluaran awam yang pertama. Versi 0.1 hingga 0.4 ialah versi dalaman. Bilangan hari dikira hingga akhir suku tahun, dan tarikh jangkaan mungkin berubah.</p>
     <p class="past-act"><button class="btn" type="button" data-share><x-i n="share-2"></x-i><span data-en="Share TuJu">Kongsi TuJu</span></button><a class="btn line" href="./"><span data-en="Back to home">Kembali ke laman utama</span></a></p>
   </div>
 </section>
@@ -194,7 +216,11 @@
         <li><a href="./#ganjaran">TuJu Rewards</a></li>
         <li><a href="./#filem" data-en="Watch the film">Tonton filem</a></li>
         <li><a href="./#akan-datang" data-en="What’s next">Akan datang</a></li>
-        <li><a href="kemas-kini.html" data-en="Updates">Kemas kini</a></li>
+        <li><a href="kemas-kini.html" data-en="Updates">Kemas kini</a></li></ul></nav>
+      <nav aria-label="Bantuan" data-aria="Help"><h3 data-en="Help">Bantuan</h3><ul>
+        <li><a href="hubungi.html#hubungi" data-en="Contact us">Hubungi kami</a></li>
+        <li><a href="hubungi.html#lapor" data-en="Report a problem">Laporkan masalah</a></li>
+        <li><a href="hubungi.html#pendapat" data-en="Give feedback">Beri maklum balas</a></li>
         <li><a href="./#soalan" data-en="FAQ">Soalan lazim</a></li></ul></nav>
     </div>
     <div class="foot-end">
@@ -206,13 +232,13 @@
 </footer>
 <div class="toast" role="status" id="toast"></div>
 
-<script src="js/icons.js?v=31"></script>
-<script src="js/lang/zh.js?v=31"></script>
-<script src="js/lang/ta.js?v=31"></script>
-<script src="js/core.js?v=31"></script>
-<script src="js/sound.js?v=31"></script>
-<script src="js/updates.js?v=31"></script>
-<script src="js/glass.js?v=31"></script>
-<script src="js/pop.js?v=31"></script><script src="js/salam.js?v=31"></script><script src="js/fresh.js?v=31"></script>
+<script src="js/icons.js?v=32"></script>
+<script src="js/lang/zh.js?v=32"></script>
+<script src="js/lang/ta.js?v=32"></script>
+<script src="js/core.js?v=32"></script>
+<script src="js/sound.js?v=32"></script>
+<script src="js/updates.js?v=32"></script>
+<script src="js/glass.js?v=32"></script>
+<script src="js/pop.js?v=32"></script><script src="js/salam.js?v=32"></script><script src="js/fresh.js?v=32"></script>
 </body>
 </html>
