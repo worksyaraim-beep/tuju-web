@@ -99,6 +99,7 @@
   tabs.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     $$('button', tabs).forEach(x => x.setAttribute('aria-pressed', x === b)); slidePill(tabs);
+    $$('.rel').forEach(r => { r.hidden = b.dataset.f !== 'all' && !$(`[data-g=${b.dataset.f}]`, r); });   // an entry with nothing of this kind steps aside
     $$('.rel [data-g]').forEach(g => {
       const on = b.dataset.f === 'all' || g.dataset.g === b.dataset.f, was = !g.hidden; g.hidden = !on;
       if (on && !was && !calm.matches) g.animate({ opacity: [0, 1], scale: [.9, 1] }, { duration: 900, easing: window.SPRING || 'ease-out' });
