@@ -370,7 +370,7 @@ redraw.push(drawFeats);
 
 /* ---------- 5. rewards ---------- */
 const GIFTS = [
-  { id: 'BTL', n: ['Botol air TuJu', 'TuJu water bottle'], c: 3500 }, { id: 'TOT', n: ['Beg tote TuJu', 'TuJu tote bag'], c: 2000 }, { id: 'BDG', n: ['Lencana TuJu', 'TuJu badge'], c: 300 }, { id: 'LYD', n: ['Lanyard TuJu', 'TuJu lanyard'], c: 800 }, { id: 'PLN', n: ['Perancang 2027', '2027 planner'], c: 2500 },
+  { id: 'BTL', h: 96, at: 'low', n: ['Botol air TuJu', 'TuJu water bottle'], c: 3500 }, { id: 'TOT', h: 88, n: ['Beg tote TuJu', 'TuJu tote bag'], c: 2000 }, { id: 'BDG', h: 72, n: ['Lencana TuJu', 'TuJu badge'], c: 300 }, { id: 'LYD', h: 92, at: 'top', n: ['Lanyard TuJu', 'TuJu lanyard'], c: 800 }, { id: 'PLN', h: 82, n: ['Perancang 2027', '2027 planner'], c: 2500 },
   { b: 'ZUS', w: 68, brand: 'ZUS Coffee', n: ['Latte', 'Latte'], c: 200 },
   { b: 'TEA', w: 127, brand: 'Tealive', n: ['Teh susu', 'Milk tea'], c: 600 },
   { b: 'SBX', w: 67, brand: 'Starbucks', n: ['Grande', 'Grande'], c: 1200 },
@@ -386,7 +386,7 @@ const GIFTS = [
 ];
 let gift = GIFTS.findIndex(g => g.b === 'PET');
 const pts = g => L(['{0} mata', '{0} points'], nf(g.c));
-const gb = (g, i) => g.id ? `<button class="rw-item" type="button" data-i="${i}"><img src="img/merch/${g.id}.webp" alt="" loading="lazy" width="696" height="696"><span>${L(g.n)}</span></button>`
+const gb = (g, i) => g.id ? `<button class="rw-item" type="button" data-i="${i}" aria-label="${L(g.n)}, ${pts(g)}"><img src="img/gifts/${g.id}.webp" alt="" loading="lazy"${g.id === 'BDG' ? ' style="--s:.72"' : ''}></button>`
   : `<button class="rw-logo" type="button" data-i="${i}" aria-label="${g.brand}, ${L(g.n)}, ${pts(g)}"><img src="img/brands/${g.b}.webp" alt="" style="--w:${g.w}px"></button>`;
 const showTab = k => {
   $$('#rwTabs button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
@@ -397,12 +397,13 @@ function drawCalc() {
   $('#oWeek').textContent = t; $('#oKm').textContent = `${km} km`; $('#cName').textContent = g.brand ? `${g.brand}, ${L(g.n)}` : L(g.n);
   const wk = L(['{0} minggu', w > 1 ? '{0} weeks' : '{0} week'], w); window.rollNumber ? rollNumber($('#cWeeks'), wk) : $('#cWeeks').textContent = wk;
   $('#cMath').textContent = L(['{0}, {1} seminggu', '{0}, {1} a week'], pts(g), nf(per));
-  $$('#merch button, #brands button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === gift));
+  $$('#gifts button, #brands button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === gift));
+  if (g.id) $$('#show img').forEach(m => m.classList.toggle('on', +m.dataset.k === gift));
 }
 $('.rw-stage').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { gift = +b.dataset.i; drawCalc(); if ($('.rw-out').getBoundingClientRect().bottom < 90) toast(`${$('#cName').textContent}: ${$('#cWeeks').dataset.to || $('#cWeeks').textContent}`); } };
 $('#rwTabs').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  const k = +b.dataset.tab; showTab(k); gift = GIFTS.findIndex(g => k ? g.id === 'TOT' : g.b === 'PET'); drawCalc();
+  const k = +b.dataset.tab; showTab(k); gift = GIFTS.findIndex(g => k ? g.id === 'TOT' : g.b === 'PET'); drawCalc(); slidePill($(k ? '#gifts' : '#brands'));
 };
 
 /* the tier line */
@@ -437,7 +438,8 @@ $('#tStops').onclick = e => { const b = e.target.closest('button'); if (b) xpTo(
 if (!calm.matches && window.Motion) { xpIn.value = 0; new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); xpTo(1200); } }, { threshold: .4 }).observe(tierBox); }
 redraw.push(() => { tierNow = -1; drawTier(); });
 $('#fWeek').oninput = $('#fKm').oninput = e => { fillRange(e.target); drawCalc(); };
-redraw.push(() => { $('#merch').innerHTML = GIFTS.map((g, i) => g.id ? gb(g, i) : '').join(''); $('#brands').innerHTML = GIFTS.map((g, i) => g.id ? '' : gb(g, i)).join(''); drawCalc(); });
+$('#show').innerHTML = GIFTS.map((g, i) => g.id ? `<img class="${g.at || ''}" data-k="${i}" src="img/gifts/${g.id}.webp" alt="" loading="lazy" style="--h:${g.h}%">` : '').join('');
+redraw.push(() => { $('#gifts').innerHTML = GIFTS.map((g, i) => g.id ? gb(g, i) : '').join(''); $('#brands').innerHTML = GIFTS.map((g, i) => g.id ? '' : gb(g, i)).join(''); drawCalc(); });
 
 /* ---------- 6. film: plays by itself, muted, while it is on screen ---------- */
 const film = $('#film'), filmSnd = $('#filmSnd'); let reel = 'film', filmSeen = false, filmStop = calm.matches;
@@ -467,7 +469,7 @@ document.addEventListener('click', e => {
 
 /* ---------- end ---------- */
 /* ---------- the highlight slides to the choice you make ---------- */
-const pills = ['.lang-list', '#chips', '.kempen .film-tabs', '#fVeh', '#fPref', '#rwTabs', '#brands'].map(q => $(q));
+const pills = ['.lang-list', '#chips', '.kempen .film-tabs', '#fVeh', '#fPref', '#rwTabs', '#brands', '#gifts'].map(q => $(q));
 const slidePills = () => pills.forEach(slidePill);
 pills.forEach(b => { ['click', 'change'].forEach(t => b.addEventListener(t, () => requestAnimationFrame(() => slidePill(b)))); new ResizeObserver(() => slidePill(b)).observe(b); });
 document.addEventListener('click', e => { if (e.target.closest('[data-cat]')) slidePills(); });

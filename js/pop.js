@@ -15,7 +15,7 @@
   addEventListener('resize', look); look();
 
   // Phones and tablets: one long sky down the page, from each section's colours into the next
-  const TINT = { pagi: ['#b9dcff', '#ffe3cb'], siang: ['#9fd3ff', '#e3f5ff'], petang: ['#a9e6dc', '#eefae4'], emas: ['#ffdc94', '#ffe6d3'], senja: ['#c9c5ff', '#ffdccb'] };
+  const TINT = { pagi: ['#b9dcff', '#e3e6ff'], siang: ['#9fd3ff', '#e3f5ff'], petang: ['#a9e6dc', '#eefae4'], biru: ['#93c3ff', '#dbe9ff'], senja: ['#c9c5ff', '#d9e6ff'] };
   const long = matchMedia('(max-width:1080px),(hover:none)'), sky = $('.sky'); let drawn = '';
   const paint = () => {
     const top = document.body.getBoundingClientRect().top;
