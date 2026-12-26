@@ -112,6 +112,7 @@
 'Malaysian colours, each with its own meaning': '马来西亚色彩，各有含义',
 'Turn beta features on or off any time': '随时开启或关闭测试版功能',
 'Fuel and colours, added 26 December': '油价与色彩，12月26日新增',
+'Pay and rate your e‑hailing driver after the ride': '电召车行程结束后，付款并为司机评分',
 'New for everyone': '人人可用的新功能',
 'Plan a trip, one way or round trip': '规划单程或来回行程',
 'Whole trips planned by AI': 'AI 规划整个行程',

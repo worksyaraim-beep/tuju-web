@@ -835,7 +835,7 @@ body{position:relative}
 .live .gate-in::before,.live .gate-in::after{content:"";position:absolute;z-index:-1;top:100%;width:12px;height:44px;background:linear-gradient(90deg,#7f8a95,#dfe5ea 45%,#76808a)}.live .gate-in::before{left:17%}.live .gate-in::after{right:17%}
 .live .posts{display:block;position:absolute;left:50%;top:0;z-index:0}
 .posts i{position:absolute;left:-7px;top:-58px;width:14px;height:58px;border-radius:4px 4px 0 0;transform-origin:50% 100%;background:linear-gradient(#fff 0 22%,#e2352b 22% 44%,#fff 44%);box-shadow:inset -4px 0 0 rgba(20,40,70,.18)}
-.nb{white-space:nowrap}.live .gates{position:absolute;inset:0;z-index:2;pointer-events:none}.live .front{z-index:3}.live .posts{z-index:1}.live .trip-title{z-index:4;text-wrap:balance}.trip-dash{z-index:5}.trip-dash .clock b{min-width:2.2em}
+.nb{white-space:nowrap!important}.live .gates{position:absolute;inset:0;z-index:2;pointer-events:none}.live .front{z-index:3}.live .posts{z-index:1}.live .trip-title{z-index:4;text-wrap:balance}.trip-dash{z-index:5}.trip-dash .clock b{min-width:2.2em}
 
 .past{padding-block:var(--sec)}
 .past-head{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}.past-head h2{font-size:clamp(32px,4vw,54px)}

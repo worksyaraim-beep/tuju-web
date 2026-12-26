@@ -112,6 +112,7 @@
 'Malaysian colours, each with its own meaning': 'மலேசிய வண்ணங்கள், ஒவ்வொன்றுக்கும் ஒரு பொருள்',
 'Turn beta features on or off any time': 'பீட்டா அம்சங்களை எப்போது வேண்டுமானாலும் இயக்கலாம் அல்லது நிறுத்தலாம்',
 'Fuel and colours, added 26 December': 'எரிபொருளும் வண்ணங்களும், டிசம்பர் 26 அன்று சேர்க்கப்பட்டவை',
+'Pay and rate your e‑hailing driver after the ride': 'பயணம் முடிந்ததும் கட்டணம் செலுத்தி, இ-ஹெய்லிங் ஓட்டுநரை மதிப்பிடுங்கள்',
 'New for everyone': 'அனைவருக்கும் புதியவை',
 'Plan a trip, one way or round trip': 'ஒருவழி அல்லது இருவழிப் பயணத் திட்டம்',
 'Whole trips planned by AI': 'முழுப் பயணத்தையும் AI திட்டமிடும்',
