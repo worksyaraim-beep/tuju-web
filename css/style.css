@@ -847,7 +847,7 @@ body{position:relative}
 .rel-sign{position:absolute;left:-150px;top:28px;width:116px;height:78px;display:grid;place-items:center;border-radius:14px;color:#fff;background:linear-gradient(170deg,#1c8049,#0f5a31);box-shadow:inset 0 0 0 3px #146a3b,inset 0 0 0 5px rgba(255,255,255,.95),0 14px 24px -10px rgba(5,40,30,.6)}.rel-sign b{font:800 36px/1 var(--head);letter-spacing:-.05em}
 .rel h3{display:flex;align-items:center;gap:12px;font-size:26px}.rel em{font:600 13px/1 var(--body);letter-spacing:0;padding:7px 11px;border-radius:999px;background:var(--sun);color:#1b2130}
 .rel time{display:block;margin-top:4px;font-size:15.5px;color:#31496a}
-.rel-lists{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;margin-top:22px}.rel h4{margin:0 0 10px;font:700 16px/1.3 var(--head);color:var(--deep)}.rel [data-g=fix] h4{color:var(--good,#146a3b)}
+.rel-lists{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;margin-top:22px}.rel-lists .wide{grid-column:1/-1}.rel-lists .wide ul{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}.rel h4{margin:0 0 10px;font:700 16px/1.3 var(--head);color:var(--deep)}.rel [data-g=fix] h4{color:var(--good,#146a3b)}
 .rel li{display:flex;gap:11px;padding:6px 0;font-size:16px;line-height:1.4}.rel li .ic{flex:none;width:20px;height:20px;margin-top:1px;color:var(--deep)}.rel [data-g=fix] .ic{color:var(--good,#146a3b)}
 .rel-lists.one,.rel-lists:has([hidden]){grid-template-columns:1fr}.rel-lists.one ul,.rel-lists:has([hidden]) ul{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
 .rel-shot{position:absolute;right:0;top:0;bottom:0;width:300px;pointer-events:none;overflow:hidden;border-radius:0 var(--r1) var(--r1) 0}
@@ -866,7 +866,7 @@ body{position:relative}
  .past-head{flex-direction:column;text-align:center}
  .rels{padding-left:0;padding-top:0;gap:64px;margin-top:70px}.rels::before{left:50%;margin-left:-28px;top:-20px;bottom:20px}
  .rel{padding:62px 22px 24px;background:#fcfeff}.rel-sign{left:50%;margin-left:-58px;top:-36px}.rel h3{justify-content:center;font-size:23px}.rel time{text-align:center}
- .rel-lists,.rel-lists.one ul,.rel-lists:has([hidden]) ul{grid-template-columns:1fr}
+ .rel-lists,.rel-lists.one ul,.rel-lists .wide ul,.rel-lists:has([hidden]) ul{grid-template-columns:1fr}
 }
 @media(max-width:860px) and (max-height:640px){.gate ul{margin-top:8px;gap:4px}}
 
