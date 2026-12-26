@@ -23,7 +23,7 @@
   box.className = `greet ${key}`; box.setAttribute('aria-labelledby', 'greetT');
   box.innerHTML = `${GREET.sky === 'fireworks' && !still ? '<canvas aria-hidden="true"></canvas>' : ''}
     <div class="greet-track"><svg class="greet-road" aria-hidden="true"><path class="g-rim"/><path class="g-tar"/><path class="g-dash"/><path class="g-line"/><g></g></svg>
-    <button class="greet-car" type="button" aria-label="${L(['Bunyikan hon', 'Honk'])}"><span><img src="img/car.webp" alt="" width="760" height="692" draggable="false"><b>TUJU 1</b></span></button></div>${GREET.sky === 'snow' && !still ? '<canvas aria-hidden="true"></canvas>' : ''}
+    <button class="greet-car" type="button" aria-label="${L(['Bunyikan hon', 'Honk'])}"><span><picture><source srcset="img/car.avif" type="image/avif"><img src="img/car.webp" alt="" width="760" height="692" draggable="false"></picture><b aria-hidden="true">TUJU 1</b></span></button></div>${GREET.sky === 'snow' && !still ? '<canvas aria-hidden="true"></canvas>' : ''}
     <div class="greet-card"><h2 id="greetT">${L(GREET.title)}</h2>${GREET.lines.map(t => `<p>${L(t)}</p>`).join('')}<div class="greet-act"><button class="btn sun" type="button" autofocus>${L(['Teruskan', 'Continue'])}</button></div></div>`;
   document.body.append(box);
 

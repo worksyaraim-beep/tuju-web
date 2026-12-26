@@ -141,14 +141,15 @@ const DRIVES = [
 ];
 const rail = $('#slides'), IC = { play: 'M7 4.5v15L19.5 12z', pause: 'M8 5v14M16 5v14', on: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', off: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5' };
 let cur = 0, wantPlay = !calm.matches, seen = false, loud = false;
-rail.innerHTML = DRIVES.map((d, i) => `<article class="slide s-${d.id}" role="group" aria-roledescription="slide" style="--shot:url(../img/app/${d.poster}.webp)"><div class="slide-in">
+rail.innerHTML = DRIVES.map((d, i) => `<article class="slide s-${d.id}" role="group" aria-roledescription="slide"><div class="slide-in">
   <div class="slide-txt"><h3></h3><p></p></div>
-  <div class="phone"><video playsinline muted preload="${i ? 'none' : 'metadata'}" poster="img/app/${d.poster}.webp" src="video/drive-${d.id}.mp4"></video></div>
+  <div class="phone"><video playsinline muted preload="none" src="video/drive-${d.id}.mp4"></video></div>
   <div class="slide-now"><p aria-live="off"></p><div class="segs">${d.steps.map((s, n) => `<button type="button" data-n="${n}"><i><u></u></i><b></b></button>`).join('')}</div></div>
   <div class="slide-btn"><button type="button" class="b-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button type="button" class="b-sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button></div>
 </div></article>`).join('');
 $('#dots').innerHTML = DRIVES.map((d, i) => `<button type="button" data-i="${i}"><i></i></button>`).join('');
 const slides = $$('.slide'), vids = slides.map(s => $('video', s));
+near(rail, () => DRIVES.forEach((d, i) => { slides[i].style.setProperty('--shot', `url(../img/app/${d.poster}.webp)`); vids[i].poster = `img/app/${d.poster}.webp`; if (!i) vids[i].preload = 'metadata'; }));
 const mid = i => slides[i].offsetLeft + slides[i].offsetWidth / 2 - rail.clientWidth / 2;
 let railRun = null;
 const goTo = i => {
@@ -440,11 +441,11 @@ $('#show').innerHTML = GIFTS.map((g, i) => g.id ? `<img class="${g.at || ''}" da
 redraw.push(() => { $('#gifts').innerHTML = GIFTS.map((g, i) => g.id ? gb(g, i) : '').join(''); $('#brands').innerHTML = GIFTS.map((g, i) => g.id ? '' : gb(g, i)).join(''); drawCalc(); });
 
 /* ---------- 6. film: plays by itself, muted, while it is on screen ---------- */
-const film = $('#film'), filmSnd = $('#filmSnd'); let reel = 'film', filmSeen = false, filmStop = calm.matches;
+const film = $('#film'), filmSnd = $('#filmSnd'); let reel = 'film', filmNear = false, filmSeen = false, filmStop = calm.matches;
 const filmPlay = () => { if (filmSeen && !filmStop) film.play().catch(() => {}); };
 function loadFilm() {
   const k = `${reel}-${lang}`, voice = CAPTIONS[k] ? k : `${reel}-en`;   // a language without its own film gets the English one
-  film.pause(); film.poster = `img/${reel}.webp`; film.src = `video/${voice}.mp4`;
+  film.pause(); if (filmNear) film.poster = `img/${reel}.webp`; film.src = `video/${voice}.mp4`;
   [...film.textTracks].forEach(t => t.mode = 'disabled');
   let t = [...film.textTracks].find(t => t.label === k);          // captions are added from data so they also work from a folder
   if (!t) { t = film.addTextTrack('captions', k, LANGS[lang].tag); CAPTIONS[voice].forEach(c => t.addCue(new VTTCue(...c))); }
@@ -457,6 +458,7 @@ filmSnd.onclick = () => { film.muted = false; film.currentTime = 0; filmStop = f
 film.addEventListener('volumechange', () => { filmSnd.hidden = !film.muted; });
 film.addEventListener('click', () => { filmStop = !film.paused; });   // pressing pause means stay paused
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && filmSeen) filmStop = film.paused; filmSeen = e.isIntersecting; filmSeen ? filmPlay() : film.pause(); }, { threshold: .35 }).observe(film);
+near(film, () => { filmNear = true; film.poster = `img/${reel}.webp`; });
 redraw.push(loadFilm);
 
 /* ---------- links that open a slide or a feature category ---------- */

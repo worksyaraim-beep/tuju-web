@@ -11,17 +11,21 @@
     let i = want; while (i > 0 && !(frames[i] && frames[i].naturalWidth)) i--;
     if (i !== drawn && frames[i] && frames[i].naturalWidth) { pen.drawImage(frames[i], 0, 0, reel.width, reel.height); drawn = i; }
   }
-  function load() {
-    // Every 8th frame first, so a fast scroll has something to show; then the rest.
-    const order = [...Array(TOTAL).keys()].sort((a, b) => (a % 8 > 0) - (b % 8 > 0) || a - b);
+  // Every 8th frame first, so a fast scroll has something to show. The rest (3 MB) wait until the visitor starts to scroll.
+  const pull = list => {
     let n = 0; const next = () => {
-      if (n >= order.length) return; const i = order[n++], im = new Image();
+      if (n >= list.length) return; const i = list[n++], im = new Image();
       im.onload = () => { frames[i] = im; if (i <= want) draw(); next(); }; im.onerror = next;
       im.src = `img/drive/${String(i + 1).padStart(3, '0')}.webp`;
     };
     for (let k = 0; k < 6; k++) next();
-  }
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '1400px' }).observe(story);
+  };
+  const all = [...Array(TOTAL).keys()], loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }));
+  const moved = new Promise(r => scrollY > 0 ? r() : addEventListener('scroll', r, { once: true, passive: true }));
+  near(story, () => {
+    Promise.race([loaded, moved]).then(() => pull(all.filter(i => i % 8 === 0)));
+    moved.then(() => pull(all.filter(i => i % 8)));
+  });
 
   const clamp = x => Math.min(1, Math.max(0, x));
   let queued = false;

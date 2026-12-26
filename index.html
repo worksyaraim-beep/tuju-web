@@ -15,7 +15,8 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=32">
+<link rel="stylesheet" href="css/style.css?v=33">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[href^='#'],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><b data-sky="pagi"></b><b data-sky="siang"></b><b data-sky="petang"></b><b data-sky="biru"></b><b data-sky="senja"></b><i class="cl far"></i><i class="cl near"></i></div>
@@ -46,11 +47,11 @@
 <!-- 1. The junction: a reaction test on the campaign's own road -->
 <section class="hero" id="simpang" data-state="idle">
   <div class="stage" aria-hidden="true">
-    <img class="road" src="img/road.webp" alt="" width="2880" height="1280" fetchpriority="high">
-    <img class="lane l0" src="img/lane-left.webp" alt="">
-    <img class="lane l1" src="img/lane-mid.webp" alt="">
-    <img class="lane l2" src="img/lane-right.webp" alt="">
-    <div class="car"><span class="tip"><x-i n="hand-grab"></x-i><span id="carTip">Seret saya ke papan tanda!</span></span><img src="img/car.webp" alt="" width="760" height="692" draggable="false"><b>TUJU 1</b></div>
+    <picture><source srcset="img/road.avif" type="image/avif"><img class="road" src="img/road.webp" alt="" width="2880" height="1280" fetchpriority="high"></picture>
+    <picture><source srcset="img/lane-left.avif" type="image/avif"><img fetchpriority="low" class="lane l0" src="img/lane-left.webp" alt=""></picture>
+    <picture><source srcset="img/lane-mid.avif" type="image/avif"><img fetchpriority="low" class="lane l1" src="img/lane-mid.webp" alt=""></picture>
+    <picture><source srcset="img/lane-right.avif" type="image/avif"><img fetchpriority="low" class="lane l2" src="img/lane-right.webp" alt=""></picture>
+    <div class="car"><span class="tip"><x-i n="hand-grab"></x-i><span id="carTip">Seret saya ke papan tanda!</span></span><picture><source srcset="img/car.avif" type="image/avif"><img src="img/car.webp" alt="" width="760" height="692" draggable="false"></picture><b>TUJU 1</b></div>
   </div>
   <h1 data-en="Left or right?">Kiri ke kanan eh?</h1>
   <div class="gantry">
@@ -264,7 +265,7 @@
 <section class="end">
   <p class="end-line" data-en="Let’s go, wherever you’re headed.">Jom, TuJu destinasi anda</p>
   <div class="end-act"><button class="btn liquid" type="button" data-share><x-i n="share-2"></x-i><span data-en="Share TuJu">Kongsi TuJu</span></button></div>
-  <div class="end-car" aria-hidden="true"><img src="img/car.webp" alt="" loading="lazy" width="760" height="692"><b>TUJU 1</b></div>
+  <div class="end-car" aria-hidden="true"><picture><source srcset="img/car.avif" type="image/avif"><img src="img/car.webp" alt="" loading="lazy" width="760" height="692"></picture><b>TUJU 1</b></div>
 </section>
 </main>
 
@@ -303,18 +304,18 @@
 </footer>
 <div class="toast" role="status" id="toast"></div>
 
-<script src="js/captions.js?v=32"></script>
-<script src="js/icons.js?v=32"></script>
-<script src="js/lang/zh.js?v=32"></script>
-<script src="js/lang/ta.js?v=32"></script>
-<script src="js/core.js?v=32"></script>
-<script src="js/sound.js?v=32"></script>
-<script src="js/app.js?v=32"></script>
-<script src="js/story.js?v=32"></script>
-<script src="js/glass.js?v=32"></script>
+<script src="js/captions.js?v=33"></script>
+<script src="js/icons.js?v=33"></script>
+<script src="js/lang/zh.js?v=33"></script>
+<script src="js/lang/ta.js?v=33"></script>
+<script src="js/core.js?v=33"></script>
+<script src="js/sound.js?v=33"></script>
+<script src="js/app.js?v=33"></script>
+<script src="js/story.js?v=33"></script>
+<script src="js/glass.js?v=33"></script>
 <script src="js/vendor/motion.js"></script>
-<script src="js/motion.js?v=32"></script>
-<script src="js/peek.js?v=32"></script>
-<script src="js/pop.js?v=32"></script><script src="js/salam.js?v=32"></script><script src="js/fresh.js?v=32"></script>
+<script src="js/motion.js?v=33"></script>
+<script src="js/peek.js?v=33"></script>
+<script src="js/pop.js?v=33"></script><script src="js/salam.js?v=33"></script><script src="js/fresh.js?v=33"></script>
 </body>
 </html>

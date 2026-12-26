@@ -44,6 +44,8 @@ $$('[data-lang]').forEach(b => b.onclick = () => {
   if (!calm.matches) $$('main [data-en], .foot [data-en]').forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' }));
 });
 
+// Runs f once, when el is within reach of the screen: pictures and films further down wait until then
+const near = (el, f, reach = 1400) => new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: reach + 'px 0px' }).observe(el);
 const nf = n => n.toLocaleString('en-MY');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let toastT;
