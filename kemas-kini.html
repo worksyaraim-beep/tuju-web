@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/style.css?v=34">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[href^='#'],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -56,9 +56,13 @@
     </div>
     <div class="trip-title"><h1 data-en="The road ahead">Jalan di hadapan</h1><p data-en="Scroll to drive to the next update.">Skrol untuk memandu ke kemas kini seterusnya.</p></div>
     <div class="gates">
+      <article class="gate" data-before><div class="gate-in">
+        <p class="gate-date" data-en="Expected 28 December, 12 midnight">Dijangka 28 Disember, 12 tengah malam</p>
+        <div class="gate-face"><b class="gate-v">0.5</b><div><h2 data-en="Trips, your way">Perjalanan ikut cara anda</h2><ul><li><x-i n="calendar-days"></x-i><span data-en="Plan your trip">Rancang perjalanan</span></li><li><x-i n="utensils"></x-i><span data-en="R&amp;R by your needs">R&amp;R ikut keperluan</span></li></ul></div></div>
+      </div></article>
       <article class="gate"><div class="gate-in">
         <p class="gate-date" data-en="Expected first quarter of 2027">Dijangka suku pertama 2027</p>
-        <div class="gate-face"><b class="gate-v">0.5</b><div><h2 data-en="MRT near you">MRT berdekatan</h2><ul><li><x-i n="train-front"></x-i><span data-en="Next trains">Tren seterusnya</span></li><li><x-i n="square-parking"></x-i><span data-en="Station parking">Parkir di stesen</span></li></ul></div></div>
+        <div class="gate-face"><b class="gate-v">0.6</b><div><h2 data-en="MRT near you">MRT berdekatan</h2><ul><li><x-i n="train-front"></x-i><span data-en="Next trains">Tren seterusnya</span></li><li><x-i n="square-parking"></x-i><span data-en="Station parking">Parkir di stesen</span></li></ul></div></div>
       </div></article>
       <article class="gate"><div class="gate-in">
         <p class="gate-date" data-en="Expected second quarter of 2027">Dijangka suku kedua 2027</p>
@@ -89,10 +93,22 @@
       <div class="film-tabs rw-tabs" id="relTabs" role="group" aria-label="Tapis" data-aria="Filter"><button type="button" data-f="all" aria-pressed="true" data-en="All">Semua</button><button type="button" data-f="new" aria-pressed="false" data-en="New">Baharu</button><button type="button" data-f="fix" aria-pressed="false" data-en="Fixed">Dibaiki</button></div>
     </div>
     <div class="rels">
+    <article class="rel" data-s="app" id="v05">
+      <div class="rel-sign"><b>0.5</b></div>
+      <div class="rel-body">
+        <h3><span data-en="Version 0.5">Versi 0.5</span><em data-before data-en="Soon">Akan datang</em><em data-after hidden data-en="Latest">Terkini</em></h3>
+        <time data-before datetime="2026-12-28T00:00+08:00" data-en="Expected 28 December 2026, 12 midnight">Dijangka 28 Disember 2026, 12 tengah malam</time><time data-after hidden datetime="2026-12-28" data-en="28 December 2026">28 Disember 2026</time>
+        <div class="rel-lists">
+          <div data-g="new"><h4 data-en="New in beta">Baharu dalam beta</h4><ul><li data-k="new"><x-i n="calendar-days"></x-i><span data-en="Plan a trip, one way or round trip">Rancang perjalanan sehala atau pergi balik</span></li><li data-k="new"><x-i n="sparkles"></x-i><span data-en="Whole trips planned by AI">Seluruh perjalanan dirancang oleh AI</span></li><li data-k="new"><x-i n="utensils"></x-i><span data-en="R&amp;R by your needs, with halal options">R&amp;R ikut keperluan, termasuk pilihan halal</span></li><li data-k="new"><x-i n="chart-no-axes-column"></x-i><span data-en="Contributions with daily and weekly ranking">Sumbangan dengan kedudukan harian dan mingguan</span></li><li data-k="new"><x-i n="car"></x-i><span data-en="A car of your choice as the map icon">Kereta pilihan anda sebagai ikon peta</span></li><li data-k="new"><x-i n="smartphone"></x-i><span data-en="Dynamic Island while you drive">Dynamic Island semasa anda memandu</span></li></ul></div>
+          <div data-g="new"><h4 data-en="New for everyone">Baharu untuk semua</h4><ul><li data-k="new"><x-i n="share-2"></x-i><span data-en="Share your arrival time">Kongsi masa ketibaan anda</span></li><li data-k="new"><x-i n="palette"></x-i><span data-en="App themes that match this website">Tema aplikasi yang sepadan dengan laman web</span></li></ul></div>
+        </div>
+      </div>
+      <div class="rel-shot" aria-hidden="true"><div class="phone"><img src="img/app/aitrip.webp" alt="" loading="lazy" width="603" height="1311"></div></div>
+    </article>
     <article class="rel" data-s="app">
       <div class="rel-sign"><b>0.4</b></div>
       <div class="rel-body">
-        <h3><span data-en="Version 0.4">Versi 0.4</span><em data-en="Latest">Terkini</em></h3>
+        <h3><span data-en="Version 0.4">Versi 0.4</span><em data-before data-en="Latest">Terkini</em></h3>
         <time datetime="2026-12-25" data-en="25 December 2026">25 Disember 2026</time>
         <div class="rel-lists one">
           <div data-g="new"><h4 data-en="New">Baharu</h4><ul><li data-k="new"><x-i n="languages"></x-i><span data-en="The app in Chinese">Aplikasi dalam bahasa Cina</span></li><li data-k="new"><x-i n="audio-lines"></x-i><span data-en="Voice guidance in Chinese">Panduan suara bahasa Cina</span></li><li data-k="new"><x-i n="hand-grab"></x-i><span data-en="Pages, panels and cards follow your finger">Halaman, panel dan kad mengikut gerakan jari anda</span></li><li data-k="new"><x-i n="gauge"></x-i><span data-en="Smoother motion, up to 120 Hz on iPhone Pro">Pergerakan lebih lancar, sehingga 120 Hz pada iPhone Pro</span></li></ul></div>
@@ -192,7 +208,7 @@
         <i class="m-seal"></i>
       </div>
     </section>
-    <p class="past-note" data-s="app" data-en="TuJu 1.0 will be the first public release. Versions 0.1 to 0.4 are internal releases. Days are counted to the end of each quarter, and expected dates may change.">TuJu 1.0 akan menjadi keluaran awam yang pertama. Versi 0.1 hingga 0.4 ialah versi dalaman. Bilangan hari dikira hingga akhir suku tahun, dan tarikh jangkaan mungkin berubah.</p>
+    <p class="past-note" data-s="app" data-en="TuJu 1.0 will be the first public release. Earlier versions are internal releases. Days are counted to the end of each quarter, and expected dates may change.">TuJu 1.0 akan menjadi keluaran awam yang pertama. Versi sebelumnya ialah versi dalaman. Bilangan hari dikira hingga akhir suku tahun, dan tarikh jangkaan mungkin berubah.</p>
     <p class="past-act"><button class="btn" type="button" data-share><x-i n="share-2"></x-i><span data-en="Share TuJu">Kongsi TuJu</span></button><a class="btn line" href="./"><span data-en="Back to home">Kembali ke laman utama</span></a></p>
   </div>
 </section>
@@ -233,13 +249,13 @@
 </footer>
 <div class="toast" role="status" id="toast"></div>
 
-<script src="js/icons.js?v=33"></script>
-<script src="js/lang/zh.js?v=33"></script>
-<script src="js/lang/ta.js?v=33"></script>
-<script src="js/core.js?v=33"></script>
-<script src="js/sound.js?v=33"></script>
-<script src="js/updates.js?v=33"></script>
-<script src="js/glass.js?v=33"></script>
-<script src="js/pop.js?v=33"></script><script src="js/salam.js?v=33"></script><script src="js/fresh.js?v=33"></script>
+<script src="js/icons.js?v=34"></script>
+<script src="js/lang/zh.js?v=34"></script>
+<script src="js/lang/ta.js?v=34"></script>
+<script src="js/core.js?v=34"></script>
+<script src="js/sound.js?v=34"></script>
+<script src="js/updates.js?v=34"></script>
+<script src="js/glass.js?v=34"></script>
+<script src="js/pop.js?v=34"></script><script src="js/salam.js?v=34"></script><script src="js/fresh.js?v=34"></script>
 </body>
 </html>

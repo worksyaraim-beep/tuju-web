@@ -309,24 +309,30 @@ redraw.push(() => { radios('#fVeh', 'veh', VEH, 'v'); radios('#fPref', 'pref', P
 
 /* ---------- 4. features ---------- */
 const WHEN = [['Laluan', 'Routes', 'route'], ['Lorong', 'Lanes', 'split'], ['Keselamatan', 'Safety', 'shield-check'], ['Hentian', 'Stops', 'square-parking'], ['Tanpa memandu', 'Not driving', 'car-taxi-front'], ['Peribadi', 'Personal', 'user-round']];
-const BETA = ['Beta', 'Beta'], SOON = ['Akan datang', 'Soon'];
+const BETA = ['Beta', 'Beta'], SOON = ['Akan datang', 'Soon'], WHEN5 = ['28 Dis', '28 Dec'];
+const TRY = OUT ? BETA : WHEN5, NEW = OUT ? ['Baharu', 'New'] : WHEN5;      // version 0.5: the date first, then what it is
 const FEATS = [   // category, screen, name, one line, badge, icon
   [0, 'toll', ['Lorong tol', 'Toll lanes'], ['Lorong dipilih mengikut cara bayaran anda.', 'The lane matches the way you pay.'], 0, 'ticket'],
   [0, 'routes', ['Bandingkan laluan', 'Compare routes'], ['Masa, jarak dan tol bagi tiga laluan.', 'Time, distance and toll for three routes.'], 0, 'route'],
   [0, 'flood', ['Elakkan banjir', 'Flood-safe routes'], ['Laluan yang sesuai dengan kenderaan anda.', 'Routes that suit the vehicle you drive.'], 0, 'waves'],
   [0, 'event', ['Penutupan jalan', 'Road closures'], ['Lihat jalan yang ditutup dan laluan alternatif.', 'See closed roads and the way around.'], 0, 'traffic-cone'],
   [0, 'cameras', ['Kamera dan CCTV', 'Cameras and CCTV'], ['Semak kamera AES dan keadaan trafik.', 'Check AES cameras and live traffic views.'], 0, 'cctv'],
+  [0, 'plan', ['Rancang perjalanan', 'Plan your trip'], ['Pilih tarikh dan waktu, sehala atau pergi balik.', 'Pick a date and time, one way or round trip.'], TRY, 'calendar-days'],
+  [0, 'aitrip', ['Perancang AI', 'AI trip planner'], ['Tulis satu ayat dan dapatkan rancangan penuh.', 'Write one sentence and get a full plan.'], TRY, 'sparkles'],
   [1, 'lane', ['Panduan lorong 3D', '3D lane guidance'], ['Lorong anda bertanda biru dari jarak 600 meter.', 'Your lane turns blue from 600 metres.'], 0, 'split'],
   [1, 'signs', ['Papan tanda sebenar', 'Real road signs'], ['Papan tanda lebuh raya muncul pada skrin.', 'The highway sign appears on your screen.'], 0, 'signpost'],
   [1, 'wrong', ['Amaran salah lorong', 'Wrong-lane alert'], ['Laluan bertukar jingga sebagai amaran.', 'The path turns orange to warn you.'], 0, 'triangle-alert'],
   [1, 'level', ['Jalan bertingkat', 'Stacked roads'], ['Pilih jejambat atau jalan di bawahnya.', 'Choose the flyover or the road below.'], 0, 'layers-2'],
   [1, 'simple', ['Mod Ringkas', 'Simple Mode'], ['Hanya maklumat penting pada skrin.', 'Only the essentials stay on screen.'], 0, 'feather'],
+  [1, 'island', ['Dynamic Island', 'Dynamic Island'], ['Arah seterusnya kekal kelihatan di luar aplikasi.', 'The next turn stays in view outside the app.'], TRY, 'smartphone'],
   [2, 'alerts', ['Amaran di hadapan', 'Alerts ahead'], ['Bonggol, haiwan, kemalangan dan kamera.', 'Speed bumps, animals, accidents and cameras.'], 0, 'bell-ring'],
   [2, 'report', ['Laporkan kejadian', 'Report an incident'], ['Sembilan butang besar, satu ketikan sahaja.', 'Nine big buttons, just one tap.'], 0, 'megaphone'],
   [2, 'shelter', ['Tempat berteduh', 'Rain shelter'], ['Hentian motosikal sebelum kawasan hujan.', 'Motorcycle stops before the rain starts.'], 0, 'umbrella'],
+  [2, 'share-eta', ['Kongsi masa tiba', 'Share your ETA'], ['Beritahu keluarga waktu anda dijangka tiba.', 'Let your family know when you should arrive.'], NEW, 'share-2'],
   [2, 'assist', ['Bantuan kereta rosak', 'Breakdown assist'], ['Cari peronda lebuh raya yang terdekat.', 'Find the nearest highway patrol.'], SOON, 'wrench'],
   [3, 'stops', ['Parkir R&R', 'R&R parking'], ['Semak petak kosong sebelum anda singgah.', 'Check free spaces before you pull in.'], 0, 'square-parking'],
   [3, 'rnr', ['Kemudahan R&R', 'R&R facilities'], ['Surau, tandas, makanan dan minyak.', 'Surau, toilets, food and fuel.'], 0, 'utensils'],
+  [3, 'finder', ['R&R ikut keperluan', 'R&R by your needs'], ['Pilihan halal, jenama kegemaran, minyak dan EV.', 'Halal options, favourite brands, fuel and EV.'], TRY, 'signpost'],
   [3, 'ev', ['Pengecasan EV', 'EV charging'], ['Bandingkan harga DC, AC dan anggaran kos.', 'Compare DC, AC and estimated cost.'], 0, 'plug-zap'],
   [3, 'prayer', ['Waktu solat', 'Prayer times'], ['Rancang hentian untuk solat dan berbuka puasa.', 'Plan your stop for prayer and iftar.'], 0, 'moon'],
   [3, 'parking', ['Lokasi parkir', 'Saved parking'], ['Simpan aras dan nombor petak kereta.', 'Save your level and bay number.'], 0, 'map-pin'],
@@ -335,11 +341,13 @@ const FEATS = [   // category, screen, name, one line, badge, icon
   [4, 'driver', ['Jejak pemandu', 'Track your driver'], ['Lihat lokasi dan hantar mesej.', 'See where they are and message them.'], 0, 'message-circle'],
   [4, 'mrt', ['MRT berdekatan', 'MRT near you'], ['Tren seterusnya dan parkir di stesen.', 'Next trains and station parking.'], BETA, 'train-front'],
   [5, 'rewards', ['TuJu Rewards', 'TuJu Rewards'], ['Kumpul mata dan tebus ganjaran.', 'Collect points and redeem rewards.'], 0, 'gift'],
+  [5, 'contributions', ['Sumbangan pemandu', 'Contributions'], ['Ganjaran dan kedudukan harian serta mingguan.', 'Daily and weekly rewards and ranking.'], TRY, 'chart-no-axes-column'],
   [5, 'voice', ['Panduan suara', 'Voice guidance'], ['Pilih Bahasa Melayu, Inggeris atau Cina.', 'Choose Malay, English or Chinese.'], 0, 'audio-lines'],
-  [5, 'night', ['Siang dan malam', 'Day and night'], ['Tukar tema, gaya peta dan ikon kenderaan.', 'Change the theme, map style and vehicle icon.'], 0, 'sun-moon'],
+  [5, 'night', ['Siang dan malam', 'Day and night'], ['Tukar paparan dan gaya peta.', 'Change the look and the map style.'], 0, 'sun-moon'],
+  [5, 'vehicle', ['Ikon kenderaan', 'Vehicle icon'], ['Pilih kereta dan warna yang anda suka.', 'Choose the car and colour you like.'], TRY, 'car'],
   [5, 'places', ['Sejarah lokasi', 'Location history'], ['Lihat, jeda atau padam bila-bila masa.', 'View, pause or delete it any time.'], 0, 'history'],
   [5, 'feedback', ['Maklum balas', 'Feedback'], ['Hantar cadangan, gambar atau video.', 'Send ideas, photos or videos.'], 0, 'star'],
-  [5, 'themes', ['Tema aplikasi', 'App themes'], ['Rainforest, Batik Gold dan lagi.', 'Rainforest, Batik Gold and more.'], SOON, 'palette']
+  [5, 'appthemes', ['Tema aplikasi', 'App themes'], ['Langit yang sama dengan laman web ini.', 'The same skies as this website.'], NEW, 'palette']
 ];
 let fWhen = 0, fSel = 0, chipsLang = ''; const narrow = matchMedia('(max-width: 860px)'), fview = $('#fview'), board = $('.board');
 function drawFeats() {

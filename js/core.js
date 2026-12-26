@@ -1,6 +1,11 @@
 'use strict';
 /* Shared by every page: language, menu, copying, sharing and the sliding highlight. */
 /* ---------- language ---------- */
+/* Version 0.5 opens at midnight on 28 December 2026, Malaysian time. Until then the pages show what carries data-before;
+   from that moment on they show what carries data-after. */
+const RELEASE = Date.parse('2026-12-28T00:00:00+08:00'), OUT = Date.now() >= RELEASE;
+document.querySelectorAll(OUT ? '[data-before]' : '[data-after]').forEach(e => e.remove());
+document.querySelectorAll('[data-after]').forEach(e => { e.hidden = false; });
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 /* Malay and English sit side by side in the page. Every other language is one file, js/lang/xx.js, that maps
    the English text to its own. To add a language: add that file, a line here, and its script tag in every page. */

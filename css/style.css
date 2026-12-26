@@ -827,7 +827,7 @@ body{position:relative}
 .gate h2{font-size:clamp(23px,2.2vw,30px);line-height:1.1;letter-spacing:-.035em}
 .gate ul{display:grid;gap:7px;margin-top:12px}.gate li{display:flex;align-items:center;gap:10px;font-size:16.5px;line-height:1.3;color:#e9f7ef}.gate .ic{width:21px;height:21px;flex:none}
 /* driving: on when the script runs and motion is allowed */
-.trip.live{height:580vh}
+.trip.live{height:var(--trip,580vh)}
 .live .trip-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;padding:0;overflow:clip}
 .live .stage{display:block}.live .trip-dash{display:flex}
 .live .trip-title{position:absolute;z-index:12;left:var(--pad);right:var(--pad);top:clamp(104px,17svh,190px)}
@@ -1142,3 +1142,11 @@ picture{display:contents}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.45s}}
 .ask-msg textarea{field-sizing:content;min-height:9.4em;max-height:60vh}
 .end-car{aspect-ratio:auto}.end-car img{display:block}   /* the picture itself sets the height, so the number plate sits right in Safari too */
+
+/* the next version: on the updates page above the history, on the home page across the top of the stops */
+.coming{margin-bottom:var(--sec)}.coming .rels::before{bottom:-40px}
+.next .n-ver{grid-column:1/-1;grid-template-columns:auto 1fr auto;gap:0 26px;justify-items:start;align-items:center;text-align:left;padding:22px 30px}
+.next .n-ver .nx{width:84px;height:84px;margin:0;border-radius:22px;background:none;box-shadow:none}.next .n-ver .nx img{width:84px;height:84px}
+.next .n-ver b{font-size:22px}.next .n-ver em{position:static;margin:0;font-size:15px;padding:10px 16px;background:var(--sun);color:#1b2130}
+@media(max-width:860px){.coming .rels::before{bottom:-20px}.next .n-ver{grid-template-columns:auto 1fr;gap:12px 18px;padding:20px}.next .n-ver .nx{width:64px;height:64px;grid-row:1}.next .n-ver .nx img{width:64px;height:64px}.next .n-ver em{grid-column:1/-1;justify-self:start;order:3}.next .n-ver b{font-size:19px}}
+.rel li span,.rel time{text-wrap:balance}

@@ -23,6 +23,12 @@
       }
     } catch { /* offline: keep the page as it is */ } finally { asking = false; }
   }
+  // A page left open while a version is released turns to the new one by itself
+  const arrive = () => {
+    if (OUT || Date.now() < RELEASE || !$('[data-before]')) return;
+    if (busy() || document.activeElement?.matches('input,textarea')) setTimeout(arrive, 10000); else location.reload();
+  };
+  if (!OUT) { setTimeout(arrive, Math.min(2 ** 31 - 1, RELEASE - Date.now() + 800)); document.addEventListener('visibilitychange', arrive); }
   document.addEventListener('visibilitychange', check);
   addEventListener('pageshow', check);
   addEventListener('focus', check);

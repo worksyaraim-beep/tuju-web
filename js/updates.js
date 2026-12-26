@@ -2,11 +2,22 @@
    stops where it can be read, then passes overhead. */
 (() => {
   // Expected quarters. The countdown runs to the last day of each one.
-  const DUE = ['2027-03-31', '2027-06-30', '2027-09-30', '2027-12-31'];
-  const days = DUE.map(d => Math.max(0, Math.ceil((new Date(d + 'T23:59:59+08:00') - Date.now()) / 864e5)));
+  const DUE = ['2027-03-31', '2027-06-30', '2027-09-30', '2027-12-31'].map(d => Date.parse(d + 'T23:59:59+08:00'));
+  if (!OUT) DUE.unshift(RELEASE);                                      // the next version has an exact time
+  const days = DUE.map(d => Math.max(0, Math.ceil((d - Date.now()) / 864e5)));
+
+  // Until it is released, version 0.5 waits above the history instead of inside it
+  const next5 = $('#v05');
+  if (!OUT) {
+    const box = document.createElement('div'); box.className = 'coming';
+    box.innerHTML = '<div class="past-head"><h2 data-en="Up next">Seterusnya</h2></div><div class="rels"></div>'; $('h2', box)._ms = 'Seterusnya';
+    next5.removeAttribute('data-s'); $$('[data-g]', next5).forEach(g => g.removeAttribute('data-g'));
+    box.lastChild.append(next5); $('.past > .wrap').prepend(box);
+  }
 
   const trip = $('.trip'), pin = $('.trip-pin'), stage = $('.stage', trip), car = $('.car', trip), road = $('.road', trip);
   const gates = $$('.gate'), title = $('.trip-title'), next = $('#tdNext'), START = -.9, END = gates.length - 1 + .12;
+  trip.style.setProperty('--trip', `${Math.round(100 + 119.4 * (END - START))}vh`);   // every sign gets the same stretch of road
   let shown = -1, now = START, frame = 0, geo = null;
 
   function hud(i) {
@@ -50,8 +61,11 @@
 
     const i = Math.min(gates.length - 1, Math.max(0, Math.ceil(now - .3)));
     if (i !== shown) hud(i);
-    const from = days[Math.max(0, i - 1)], f = Math.min(1, Math.max(0, (now - (i ? i - 1 + .3 : START)) / (i ? .7 : .9)));
-    $('#tdDays').textContent = nf(Math.round(from + (days[i] - from) * f)); $('#tdClock').hidden = !days[i];
+    const from = i ? days[i - 1] : 0, f = Math.min(1, Math.max(0, (now - (i ? i - 1 + .3 : START)) / (i ? .7 : .9)));
+    const left = RELEASE - Date.now(), soon = !OUT && !i && left > 0 && left < 864e5, hour = left >= 36e5;   // the last day counts in hours, the last hour in minutes
+    const count = soon ? Math.ceil(left / (hour ? 36e5 : 6e4)) : days[i];
+    $('#tdDays').textContent = nf(Math.round(from + (count - from) * f)); $('#tdClock').hidden = !count;
+    $('#tdClock small').innerHTML = L(!soon ? ['hari lagi', 'days to go'] : hour ? ['jam lagi', 'hours to go'] : ['minit lagi', 'minutes to go']);
     const last = i === gates.length - 1 && now > i - .3; if (last !== next.last) { next.last = last; hud(i); }
   }
 
@@ -61,6 +75,7 @@
     if (Math.abs(to - now) < .0008) { now = to; frame = 0; } else frame = requestAnimationFrame(step);
     draw();
   }
+  if (!OUT) setInterval(() => { if (live && !frame) draw(); }, 20000);
   const go = () => { if (live && !frame) frame = requestAnimationFrame(step); };
 
   let glide = 0;
