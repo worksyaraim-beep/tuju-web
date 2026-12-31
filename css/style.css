@@ -1169,3 +1169,25 @@ picture{display:contents}
 .cuba-go{display:none}
 @media(max-width:900px),(max-height:560px){.cuba-in{grid-template-columns:minmax(0,1fr);gap:36px;justify-items:center;text-align:center}.cuba-txt>p,.cuba-txt small{margin-inline:auto}.cuba-pick{margin-inline:auto}.cuba-pick a{text-align:left}.cuba-set{display:none}.cuba-go{display:inline-flex;margin-top:22px}.cuba-phone .phone{--ph:560px}}
 @media(max-width:480px){.cuba-pick a{padding:12px 14px;gap:10px;font-size:15.5px}}
+
+/* Tanya TuJu: the question window */
+.tanya-fab{position:fixed!important;z-index:45;right:max(24px,env(safe-area-inset-right));bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px));min-height:52px;padding:0 22px 0 18px;transition:opacity .25s,scale .45s cubic-bezier(.22,1,.36,1),translate .45s cubic-bezier(.22,1,.36,1),visibility 0s}
+.tanya-fab.off,.tanya-fab.away{opacity:0;scale:.8;visibility:hidden;transition:opacity .2s,scale .25s,visibility 0s .25s}
+.tanya{position:fixed;z-index:80;inset:auto max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) auto;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100dvh - 110px));margin:0;padding:0;border:0;border-radius:30px;overflow:hidden;color:var(--ink);transform-origin:100% 100%;background:linear-gradient(180deg,#e2f1ff,#f6faff);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 30px 70px -20px rgba(6,36,84,.55),0 6px 18px -8px rgba(6,36,84,.3)}
+.tanya:focus{outline:0}.tanya[open]{display:flex;flex-direction:column}
+.tanya header{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 16px}.tanya header>div{flex:1;min-width:0}.tanya header img{width:44px;height:44px;object-fit:contain}
+.tanya h2:focus{outline:0}.tanya h2{font-size:19px;line-height:1.2;letter-spacing:-.02em}.tanya header p{font-size:12.5px;line-height:1.35;color:#3b5475}
+.tanya-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.75);color:#075fae;box-shadow:inset 0 0 0 1px #fff;transition:transform .3s cubic-bezier(.22,1,.36,1)}.tanya-x[hidden]{display:none}.tanya-x:active{transform:scale(.92)}.tanya-x .ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tanya-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;scrollbar-width:thin;-webkit-mask:linear-gradient(transparent,#000 16px,#000 calc(100% - 10px),transparent);mask:linear-gradient(transparent,#000 16px,#000 calc(100% - 10px),transparent)}.tanya-log:focus-visible{outline-offset:-4px;border-radius:18px}
+.tm{max-width:88%;font-size:15.5px;line-height:1.5}.tm p{padding:10px 15px;border-radius:20px;overflow-wrap:anywhere}.tm p+p{margin-top:6px}
+.tm.bot{align-self:flex-start}.tm.bot p{background:#fff;border-bottom-left-radius:7px;box-shadow:0 6px 16px -12px rgba(7,38,82,.5)}
+.tm.me{align-self:flex-end}.tm.me p{background:#075fae;color:#fff;border-bottom-right-radius:7px}
+.tanya-go,.tanya-ask{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tanya-ask{margin-top:2px}
+.tanya-go a,.tanya-ask button{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:0;border-radius:22px;font:600 14.5px/1.25 var(--body);text-align:left;text-decoration:none;transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s}
+.tanya-go a{background:#ffd146;color:#1b2130}.tanya-ask button{background:rgba(255,255,255,.7);color:#075fae;box-shadow:inset 0 0 0 1.5px rgba(7,95,174,.28)}.tanya-go a:active,.tanya-ask button:active{transform:scale(.96)}@media(hover:hover){.tanya-ask button:hover{background:#fff}.tanya-go a:hover{background:#ffc91f}}
+.dots p{display:flex;gap:5px;padding:15px 16px}.dots i{width:7px;height:7px;border-radius:50%;background:#7d9cc0;animation:tdot 1s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.14s}.dots i:nth-child(3){animation-delay:.28s}@keyframes tdot{0%,60%,100%{translate:0 0}30%{translate:0 -4px}}
+.tanya form{display:flex;gap:8px;padding:10px 12px 12px}.tanya input{flex:1;min-width:0;height:48px;padding:0 18px;border:0;border-radius:24px;background:#fff;color:var(--ink);font-size:16px;box-shadow:inset 0 0 0 1.5px rgba(7,95,174,.35)}.tanya input:focus-visible{outline:0;box-shadow:inset 0 0 0 2.5px #075fae}.tanya input::placeholder{color:#526a88;opacity:1}
+.tanya form .btn{flex:none;width:48px;min-height:48px;padding:0}.tanya form .ic{width:20px;height:20px}
+@media(max-width:600px){.tanya-fab{right:16px;width:56px;min-height:56px;padding:0}.tanya-fab span{display:none}.tanya-fab .ic{width:24px;height:24px}.tanya{inset:auto 12px calc(max(24px,env(safe-area-inset-bottom)) + var(--kb,0px)) 12px;width:auto;height:min(600px,calc(var(--vh,100dvh) - 48px))}}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none}.tanya-fab,.tanya-x{transition:none}}
+@media print{.tanya-fab,.tanya{display:none}}
