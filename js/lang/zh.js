@@ -122,5 +122,12 @@
 'Share your arrival time': '分享您的抵达时间',
 'Up next': '接下来',
 'hours to go': '小时后',
-'minutes to go': '分钟后'
+'minutes to go': '分钟后',
+// in the car
+'In the car': '车载显示', 'In the car: TuJu': '车载显示：TuJu', 'TuJu on your car screen': 'TuJu，就在您的车载屏幕上', 'Adapted for Apple CarPlay: wider, clearer and easy to read at a glance.': '专为 Apple CarPlay 调整：更宽、更清晰，一眼就能看懂。',
+'Car screen': '车载屏幕', 'Choose a situation': '选择路况', 'Exits': '出口', 'Flyovers': '高架桥', 'Wrong lane': '走错车道',
+'The sign, the distance and your lane in one view.': '路牌、距离和您的车道，一个画面全部看到。', 'The path turns orange so you have time to change lanes.': '路线变成橙色，让您有时间换车道。', 'Know whether to take the flyover or stay below.': '清楚知道该上高架桥还是走下面。', 'See the stops ahead and how busy they are.': '查看前方休息站和拥挤程度。',
+'Made for the driver’s eyes': '为驾驶者的视线而设计', 'Your lane stays clear': '车道始终清晰', 'Blue shows the right lane, just like on your phone.': '蓝色代表正确的车道，和手机上一样。', 'One glance is enough': '看一眼就够了', 'Distance, signs and the speed limit stand out.': '距离、路牌和限速都清楚显示。', 'Fewer distractions': '减少分心', 'Rewards don’t appear on the car screen.': '车载屏幕上不会显示奖励。',
+'Coming soon': '即将推出', 'Android Auto support': '支持 Android Auto', 'TuJu is coming to Android Auto too. Follow the latest news on our updates page.': 'TuJu 也将登陆 Android Auto。最新消息会在更新页面公布。', 'See what’s next': '查看后续计划', 'Apple CarPlay is a trademark of Apple Inc. Android Auto is a trademark of Google LLC.': 'Apple CarPlay 是 Apple Inc. 的商标。Android Auto 是 Google LLC 的商标。',
+'Website 1.5': '网站 1.5', '2 January 2027': '2027 年 1 月 2 日', 'See TuJu on Apple CarPlay': '查看 Apple CarPlay 上的 TuJu', 'Four road situations on the car screen': '车载屏幕上的四种路况', 'Android Auto support is coming soon': '即将支持 Android Auto'
 };

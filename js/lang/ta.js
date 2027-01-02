@@ -122,7 +122,14 @@
 'Share your arrival time': 'உங்கள் வருகை நேரத்தைப் பகிருங்கள்',
 'Up next': 'அடுத்து',
 'hours to go': 'மணி நேரம்',
-'minutes to go': 'நிமிடங்கள்'
+'minutes to go': 'நிமிடங்கள்',
+// in the car
+'In the car': 'காரில்', 'In the car: TuJu': 'காரில்: TuJu', 'TuJu on your car screen': 'உங்கள் கார் திரையில் TuJu', 'Adapted for Apple CarPlay: wider, clearer and easy to read at a glance.': 'Apple CarPlay-க்கு ஏற்ப அமைக்கப்பட்டது: அகலமானது, தெளிவானது, ஒரே பார்வையில் புரியும்.',
+'Car screen': 'கார் திரை', 'Choose a situation': 'சாலைச் சூழலைத் தேர்ந்தெடுங்கள்', 'Exits': 'வெளியேறும் வழி', 'Flyovers': 'மேம்பாலம்', 'Wrong lane': 'தவறான வழித்தடம்',
+'The sign, the distance and your lane in one view.': 'பலகை, தூரம், உங்கள் வழித்தடம் அனைத்தும் ஒரே காட்சியில்.', 'The path turns orange so you have time to change lanes.': 'வழித்தடம் மாற நேரம் கிடைக்கும்படி பாதை ஆரஞ்சாக மாறும்.', 'Know whether to take the flyover or stay below.': 'மேம்பாலத்தில் ஏற வேண்டுமா, கீழேயே செல்ல வேண்டுமா என்பதை அறியுங்கள்.', 'See the stops ahead and how busy they are.': 'முன்னால் உள்ள நிறுத்தங்களையும் அவற்றின் நெரிசலையும் பாருங்கள்.',
+'Made for the driver’s eyes': 'ஓட்டுநரின் பார்வைக்காக வடிவமைக்கப்பட்டது', 'Your lane stays clear': 'வழித்தடம் தெளிவாக இருக்கும்', 'Blue shows the right lane, just like on your phone.': 'தொலைபேசியில் போலவே, நீலம் சரியான வழித்தடத்தைக் காட்டும்.', 'One glance is enough': 'ஒரே பார்வை போதும்', 'Distance, signs and the speed limit stand out.': 'தூரம், பலகைகள், வேக வரம்பு தெளிவாகத் தெரியும்.', 'Fewer distractions': 'கவனச்சிதறல் குறைவு', 'Rewards don’t appear on the car screen.': 'கார் திரையில் வெகுமதிகள் காட்டப்படாது.',
+'Coming soon': 'விரைவில்', 'Android Auto support': 'Android Auto ஆதரவு', 'TuJu is coming to Android Auto too. Follow the latest news on our updates page.': 'TuJu Android Auto-க்கும் வருகிறது. புதிய தகவல்களைப் புதுப்பிப்புகள் பக்கத்தில் பகிர்வோம்.', 'See what’s next': 'அடுத்தது என்ன', 'Apple CarPlay is a trademark of Apple Inc. Android Auto is a trademark of Google LLC.': 'Apple CarPlay என்பது Apple Inc.-இன் வர்த்தக முத்திரை. Android Auto என்பது Google LLC-இன் வர்த்தக முத்திரை.',
+'Website 1.5': 'இணையத்தளம் 1.5', '2 January 2027': '2 ஜனவரி 2027', 'See TuJu on Apple CarPlay': 'Apple CarPlay-இல் TuJu-ஐப் பாருங்கள்', 'Four road situations on the car screen': 'கார் திரையில் நான்கு சாலைச் சூழல்கள்', 'Android Auto support is coming soon': 'Android Auto ஆதரவு விரைவில்'
 };
 // Keep a brand name and its Tamil ending on one line: 'TuJu-ஐ', never 'TuJu-' / 'ஐ'
 for (const k in WORDS.ta) if (typeof WORDS.ta[k] === 'string') WORDS.ta[k] = WORDS.ta[k].replace(/([A-Za-z0-9])-(?=[\u0b80-\u0bff])/g, '$1-\u2060');
