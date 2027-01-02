@@ -7,7 +7,10 @@
   const name = () => { if (frame) frame.title = L(['Aplikasi TuJu', 'The TuJu app']); };
   const place = () => {
     if (small.matches) { frame = null; const a = document.createElement('a'); a.href = 'cuba/'; a.className = 'cuba-shot'; a.innerHTML = '<img src="img/cuba.webp" alt="" width="603" height="1311">'; a.setAttribute('aria-label', L(['Buka TuJu', 'Open TuJu'])); tel.replaceChildren(a); return; }
-    if (frame) return; frame = document.createElement('iframe'); frame.src = APP; frame.allow = 'web-share; clipboard-write'; name(); tel.replaceChildren(frame);
+    if (frame) return; frame = document.createElement('iframe'); frame.src = APP; frame.allow = 'web-share; clipboard-write'; name();
+    const wait = document.createElement('div'); wait.className = 'cuba-shot'; wait.innerHTML = '<img src="img/cuba.webp" alt="" width="603" height="1311">';
+    frame.onload = e => { if (calm.matches) { wait.remove(); return; } e.target.animate({ opacity: [0, 1] }, { duration: 700, easing: 'cubic-bezier(.4,.05,.12,1)' }).onfinish = () => wait.remove(); frame.onload = null; };
+    frame.style.zIndex = 2; tel.replaceChildren(wait, frame);
   };
   small.addEventListener('change', place); place(); redraw.push(name);
   let zh = lang === 'zh'; try { const v = localStorage.getItem('tuju-app-lang'); if (v) zh = v === 'zh'; } catch {} mark(zh);

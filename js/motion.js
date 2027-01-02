@@ -7,6 +7,10 @@
   // Cards: each phone rises into place and comes into focus as its card enters
   $$('.card').forEach(c => link($('.phone', c), { y: [110, 0], filter: ['blur(12px)', 'blur(0px)'] }, c, ['start end', 'center center']));
 
+  // Try TuJu: the phone and the car screen rise at their own pace (no blur here, so it stays light beside the live app)
+  link($('.duo-phone'), { y: [120, 0] }, $('.duo-in'), ['start end', 'start 35%']);
+  link($('.duo-car .car-screen'), { y: [70, 0], scale: [.94, 1] }, $('.duo-car'), ['start end', 'start 45%']);
+
   // Coming soon: three phones start as a stack and fan out
   const fan = $$('.fan .phone'), soon = $('.soon-in');
   [['-112%', 70, -9, 2.2], ['-50%', 0, 0, 0], ['3%', 70, 9, 2.2]].forEach(([x, y, r, b], i) => link(fan[i], { x: ['-50%', x], y: [140, y], rotate: [0, r], filter: ['blur(14px)', `blur(${b}px)`], opacity: [0, 1] }, soon, ['start end', 'center center']));

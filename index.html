@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=43">
+<link rel="stylesheet" href="css/style.css?v=44">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[href^='#'],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -92,13 +92,38 @@
   </div>
 </section>
 
-<!-- 3. What TuJu does: five headline cards, then every feature by category -->
+<!-- 3. Try it: the app in a phone, and the same app on a car screen -->
+<section class="duo" id="cuba" data-at="biru">
+  <div class="wrap">
+    <header class="head mid">
+      <h2 data-en="Try TuJu on your phone and in the car">Cuba TuJu di telefon dan dalam kereta</h2>
+      <p data-en="Open the app right here, then see how it looks on Apple CarPlay.">Buka aplikasinya di sini, kemudian lihat paparannya di Apple CarPlay.</p>
+    </header>
+    <div class="duo-in">
+      <div class="duo-phone">
+        <div class="phone" id="duoTel"><a class="cuba-shot" href="cuba/" id="duoGo"><img src="img/cuba.webp" alt="" loading="lazy" width="603" height="1311"><span class="btn sun"><x-i n="play"></x-i><span data-en="Try TuJu">Cuba TuJu</span></span></a></div>
+      </div>
+      <div class="duo-car">
+        <div class="car-screen"><div class="car-view" id="carView" tabindex="0" role="region" aria-label="Skrin kereta" data-aria="Car screen">
+        <picture data-shot="exit" class="on"><source srcset="img/kereta/exit.avif" type="image/avif"><img src="img/kereta/exit.webp" alt="Simpang keluar" width="1680" height="630" loading="lazy"></picture>
+        <picture data-shot="risk" aria-hidden="true"><source srcset="img/kereta/risk.avif" type="image/avif"><img src="img/kereta/risk.webp" alt="Salah lorong" width="1680" height="630" loading="lazy"></picture>
+        <picture data-shot="fly" aria-hidden="true"><source srcset="img/kereta/fly.avif" type="image/avif"><img src="img/kereta/fly.webp" alt="Jejantas" width="1680" height="630" loading="lazy"></picture>
+        <picture data-shot="rr" aria-hidden="true"><source srcset="img/kereta/rr.avif" type="image/avif"><img src="img/kereta/rr.webp" alt="Hentian R&amp;R" width="1680" height="630" loading="lazy"></picture>
+    </div></div>
+        <div class="car-tabs" id="carTabs" role="group" aria-label="Pilih keadaan jalan" data-aria="Choose a situation"><button type="button" data-show="exit" aria-pressed="true" aria-controls="carView"><x-i n="signpost"></x-i><span data-en="Exits">Simpang keluar</span></button><button type="button" data-show="risk" aria-pressed="false" aria-controls="carView"><x-i n="triangle-alert"></x-i><span data-en="Wrong lane">Salah lorong</span></button><button type="button" data-show="fly" aria-pressed="false" aria-controls="carView"><x-i n="layers-2"></x-i><span data-en="Flyovers">Jejantas</span></button><button type="button" data-show="rr" aria-pressed="false" aria-controls="carView"><x-i n="coffee"></x-i><span data-en="R&amp;R stops">Hentian R&amp;R</span></button></div>
+        <p class="car-say" id="carSay" aria-live="polite"></p>
+        <div class="duo-act"><a class="btn sun" href="kereta.html"><x-i n="car"></x-i><span data-en="See TuJu in the car">Lihat TuJu dalam kereta</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. What TuJu does: five headline cards, then every feature by category -->
 <section class="ciri" id="ciri" data-at="siang">
   <div class="wrap">
     <header class="head mid">
       <h2 data-en="One app for the whole journey">Satu aplikasi untuk seluruh perjalanan</h2>
       <p data-en="TuJu handles the trip while you watch the road.">TuJu menguruskan perjalanan. Anda tumpukan perhatian pada jalan raya.</p>
-      <a class="btn sun" href="cuba.html"><x-i n="smartphone"></x-i><span data-en="Try TuJu">Cuba TuJu</span></a>
     </header>
     <div class="cards">
       <div class="card c-route">
@@ -133,7 +158,7 @@
   </div>
 </section>
 
-<!-- 4. Routes and tolls -->
+<!-- 5. Routes and tolls -->
 <section class="rancang" id="rancang" data-at="petang">
   <div class="wrap plan">
     <div class="plan-in">
@@ -151,7 +176,7 @@
   </div>
 </section>
 
-<!-- 5. Rewards -->
+<!-- 6. Rewards -->
 <section class="ganjaran" id="ganjaran" data-at="biru">
   <div class="wrap">
     <header class="head">
@@ -310,18 +335,19 @@
 </footer>
 <div class="toast" role="status" id="toast"></div>
 
-<script src="js/captions.js?v=43"></script>
-<script src="js/icons.js?v=43"></script>
-<script src="js/lang/zh.js?v=43"></script>
-<script src="js/lang/ta.js?v=43"></script>
-<script src="js/core.js?v=43"></script>
-<script src="js/sound.js?v=43"></script>
-<script src="js/app.js?v=43"></script>
-<script src="js/story.js?v=43"></script>
-<script src="js/glass.js?v=43"></script>
+<script src="js/captions.js?v=44"></script>
+<script src="js/icons.js?v=44"></script>
+<script src="js/lang/zh.js?v=44"></script>
+<script src="js/lang/ta.js?v=44"></script>
+<script src="js/core.js?v=44"></script>
+<script src="js/sound.js?v=44"></script>
+<script src="js/app.js?v=44"></script>
+<script src="js/story.js?v=44"></script>
+<script src="js/kereta.js?v=44"></script>
+<script src="js/glass.js?v=44"></script>
 <script src="js/vendor/motion.js"></script>
-<script src="js/motion.js?v=43"></script>
-<script src="js/peek.js?v=43"></script>
-<script src="js/pop.js?v=43"></script><script src="js/salam.js?v=43"></script><script src="js/otak.js?v=43"></script><script src="js/tanya.js?v=43"></script><script src="js/fresh.js?v=43"></script>
+<script src="js/motion.js?v=44"></script>
+<script src="js/peek.js?v=44"></script>
+<script src="js/pop.js?v=44"></script><script src="js/salam.js?v=44"></script><script src="js/otak.js?v=44"></script><script src="js/tanya.js?v=44"></script><script src="js/fresh.js?v=44"></script>
 </body>
 </html>

@@ -54,7 +54,9 @@
     ['.lanes', '.lane-sign', { scale: [.6, 1], translate: ['0 -60px', '0 0'] }, SOFT, 1300, 110],
     ['.faq', 'details', { translate: ['40px 0', '0 0'] }, SOFT, 1100, 70],
     ['.soon-txt', '.soon-icon,.btn', { scale: [0, 1] }, POP, 1200, 120],
-    ['.end-act', '.btn', { scale: [0, 1] }, POP, 1300, 0]
+    ['.end-act', '.btn', { scale: [0, 1] }, POP, 1300, 0],
+    ['.duo', '.car-tabs,.duo-act .btn', { scale: [.8, 1], translate: ['0 30px', '0 0'] }, SOFT, 1200, 120, 150],
+    ['.car-next', '.car-screen', { scale: [.86, 1], translate: ['0 60px', '0 0'] }, SOFT, 1200, 0]
   ];
   const run = (els, [, , kf, easing, duration, gap, wait = 0]) => els.forEach((e, i) => {
     e.classList.remove('pre');
@@ -72,9 +74,17 @@
     pick().forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('pre'); io.observe(e); } });
   });
 
+  // Try TuJu and In the car open with their screen: everything settles in, one after another
+  const first = $$('.cuba-txt>*,.cuba-phone .phone,.kereta .ask-head>*,.kereta .car-screen,.kereta .car-tabs,.kereta .car-say');
+  first.forEach((e, i) => {
+    const big = e.matches('.phone,.car-screen'), wait = big ? 80 : 60 + i * 60;
+    e.animate({ translate: [big ? '0 70px' : '0 26px', '0 0'], scale: [big ? .94 : 1, 1] }, { duration: 1200, delay: wait, easing: SOFT, fill: 'backwards' });
+    e.animate({ opacity: [0, 1] }, { duration: 420, delay: wait, fill: 'backwards' });
+  });
+
   // Squash and bounce back on press
   document.addEventListener('click', e => {
-    const b = e.target.closest('.btn,.slide-ctl>button,.menu-btn,.chips button,.film-tabs button,.rw-logo,.rw-item,.seg label,.lang button,.snd-btn,.next li,.tier-stops button,.stars label');
+    const b = e.target.closest('.btn,.slide-ctl>button,.menu-btn,.chips button,.film-tabs button,.rw-logo,.rw-item,.seg label,.lang button,.snd-btn,.next li,.tier-stops button,.stars label,.car-tabs button,.cuba-pick a');
     if (b) b.animate({ scale: [.86, 1] }, { duration: 950, easing: POP });
     if (b && b.matches('[data-share],#pCopy')) sparks(e.clientX, e.clientY);
   });

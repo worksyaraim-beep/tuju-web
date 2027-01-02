@@ -1198,7 +1198,7 @@ picture{display:contents}
 .kereta .car-screen{max-width:1080px;margin:clamp(28px,4vh,44px) auto 0}
 .car-view{position:relative;aspect-ratio:8/3;border-radius:clamp(15px,1.8vw,26px);overflow:hidden;background:#171c35}
 .car-view:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.car-view picture{display:block;position:absolute;inset:0;opacity:0;transition:opacity .35s}.car-view picture.on{opacity:1;z-index:1}
+.car-view picture{display:block;position:absolute;inset:0;opacity:0}.car-view picture.on{opacity:1}
 .car-view img{display:block;width:100%;height:100%;object-fit:cover}
 .car-tabs{display:flex;width:max-content;max-width:100%;margin:clamp(22px,3vh,30px) auto 0;padding:5px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 12px 24px -16px rgba(10,50,110,.5)}
 .car-tabs button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 16px/1.2 var(--head);letter-spacing:-.01em;cursor:pointer;transition:color .2s}
@@ -1215,9 +1215,21 @@ picture{display:contents}
 @media(max-width:860px){.car-soon .soon-in{min-height:0}.car-next{padding:8px 24px 34px}.car-why .next li{padding:20px}.car-why .next x-i{grid-row:1/3}}
 @media(max-width:640px){
  /* Swipe across the wide screen, so its words stay readable on a phone */
- .kereta .car-view{aspect-ratio:auto;height:212px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;display:grid}.kereta .car-view::-webkit-scrollbar{display:none}
- .kereta .car-view picture{position:relative;inset:auto;grid-area:1/1;width:565px;height:212px}
+ :is(.kereta,.duo) .car-view{aspect-ratio:auto;height:212px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;display:grid}:is(.kereta,.duo) .car-view::-webkit-scrollbar{display:none}
+ :is(.kereta,.duo) .car-view picture{position:relative;inset:auto;grid-area:1/1;width:565px;height:212px}
  }
 @media(max-width:860px){.car-tabs{display:grid;grid-template-columns:1fr 1fr;width:min(100%,480px);border-radius:30px}.car-tabs button{padding:0 6px;gap:7px;font-size:15px}:root:lang(ta) .car-tabs button{font-size:13.5px}}
 @media(max-width:360px){.car-tabs x-i{display:none}}
-@media(prefers-reduced-motion:reduce){.car-view picture{transition:none}}
+
+/* Home page: the app in a phone beside the car screen */
+.duo{padding-block:clamp(84px,7vw,108px) var(--sec)}
+.duo-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4.5vw,68px);align-items:center;margin-top:clamp(36px,4vw,56px)}
+.duo-phone .phone{--ph:clamp(520px,calc(100svh - 300px),640px);height:var(--ph);width:calc(var(--ph)*.481);max-width:none;margin:0;aspect-ratio:auto}
+.duo .cuba-shot{z-index:2;overflow:hidden;color:inherit;text-decoration:none}
+.duo .cuba-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,rgba(8,52,112,.5))}
+.duo .cuba-shot .btn{position:absolute;z-index:1;left:50%;bottom:44px;translate:-50% 0;white-space:nowrap}
+.duo .cuba-shot.wait{pointer-events:none}.duo .cuba-shot.wait+iframe{z-index:1}
+.duo-act{display:flex;justify-content:center;margin-top:24px}
+@media(max-width:1180px){.duo-car .car-tabs button{padding:0 14px;font-size:15px}}
+@media(max-width:1000px){.duo-in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:44px}.duo-car{width:100%}.duo-phone .phone{--ph:560px}}
+:root:lang(ta) .cuba-txt h1{font-size:clamp(34px,4.1vw,58px);line-height:1.15}
