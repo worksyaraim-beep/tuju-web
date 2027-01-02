@@ -90,6 +90,26 @@
     e.animate({ opacity: [0, 1] }, { duration: 420, delay: wait, fill: 'backwards' });
   });
 
+  // Cards lift under the pointer. One spring moves the card and its icon and keeps its speed,
+  // so going in and out halfway turns around smoothly instead of stopping and starting again
+  if (matchMedia('(hover:hover)').matches) $$('.next li').forEach(c => {
+    const ic = $(':scope > x-i', c); let y = 0, v = 0, to = 0, t = 0, on = 0;
+    const put = () => {
+      c.style.transform = y ? `translate3d(0,${(-7 * y).toFixed(3)}px,0)` : '';
+      if (ic) ic.style.transform = y ? `translate3d(0,${(-4 * y).toFixed(3)}px,0) scale(${(1 + .06 * y).toFixed(4)})` : '';
+    };
+    const layer = s => [c, ic].forEach(e => { if (e) e.style.willChange = s; });   // its own layer only while moving, so the words stay sharp at rest
+    const step = now => {
+      let dt = Math.min((now - t) / 1000, .05); t = now;
+      for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += ((to - y) * 170 - v * 24) * h; y += v * h; }
+      if (Math.abs(to - y) < .001 && Math.abs(v) < .01) { y = to; v = 0; on = 0; put(); layer(''); return; }
+      put(); on = requestAnimationFrame(step);
+    };
+    const go = n => { to = n; if (!on) { layer('transform'); t = performance.now(); on = requestAnimationFrame(step); } };
+    c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') go(1); });
+    c.addEventListener('pointerleave', () => go(0));
+  });
+
   // Squash and bounce back on press
   document.addEventListener('click', e => {
     const b = e.target.closest('.btn,.slide-ctl>button,.menu-btn,.chips button,.film-tabs button,.rw-logo,.rw-item,.seg label,.lang button,.snd-btn,.next li,.tier-stops button,.stars label,.car-tabs button,.cuba-pick a');
