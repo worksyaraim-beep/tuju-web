@@ -37,6 +37,7 @@
 
   const css = getComputedStyle(document.documentElement), ok = CSS.supports('transition-timing-function', 'linear(0,1)');
   const SOFT = ok ? css.getPropertyValue('--soft-spring').trim() : 'cubic-bezier(.3,1.4,.4,1)', POP = ok ? css.getPropertyValue('--pop-spring').trim() : 'cubic-bezier(.3,1.7,.4,1)';
+  const GLIDE = ok ? 'linear(0,0.0363,0.1199,0.2243,0.3331,0.4373,0.532,0.6152,0.6866,0.7468,0.7968,0.8378,0.8713,0.8983,0.9199,0.9373,0.951,0.9619,0.9705,0.9772,0.9825,0.9866,0.9898,0.9923,0.9942,0.9957,0.9969,0.9978,0.9985,0.999,0.9994,0.9998,1)' : 'cubic-bezier(.3,.1,.2,1)';   // starts and stops gently, with no bounce
   window.SPRING = SOFT;
 
   // Pop in once, the first time each group is seen
@@ -45,7 +46,9 @@
     ['.cards', '.bits li', { scale: [0, 1] }, POP, 1100, 45, 350],
     ['#planOut', null, { scale: [.88, 1], rotate: ['2.5deg', '0deg'] }, SOFT, 1200, 0],
     ['#brands', '.rw-logo', { scale: [0, 1] }, POP, 1100, 45],
-    ['.next', 'li', { scale: [.8, 1], translate: ['0 50px', '0 0'] }, SOFT, 1200, 130],
+    ['.car-why', 'li', { scale: [.94, 1], translate: ['0 44px', '0 0'] }, GLIDE, 1300, 130],
+    ['.car-why', 'li x-i', { scale: [.5, 1] }, GLIDE, 1300, 130, 180],
+    ['.next:not(.car-why *)', 'li', { scale: [.8, 1], translate: ['0 50px', '0 0'] }, SOFT, 1200, 130],
     ['.next', '.nx', { scale: [0, 1], rotate: ['-14deg', '0deg'] }, POP, 1300, 130, 250],
     ['.news', '.news-txt,.news-act', { scale: [.88, 1], translate: ['0 40px', '0 0'] }, SOFT, 1200, 120],
     ['.news', '.ms', { scale: [.6, 1], translate: ['0 34cqw', '0 0'] }, POP, 1500, 150, 300],
@@ -56,10 +59,15 @@
     ['.soon-txt', '.soon-icon,.btn', { scale: [0, 1] }, POP, 1200, 120],
     ['.end-act', '.btn', { scale: [0, 1] }, POP, 1300, 0],
     ['.duo', '.car-tabs,.duo-act .btn', { scale: [.8, 1], translate: ['0 30px', '0 0'] }, SOFT, 1200, 120, 150],
-    ['.car-next', '.car-screen', { scale: [.86, 1], translate: ['0 60px', '0 0'] }, SOFT, 1200, 0]
+    ['.car-next', '.car-screen', { scale: [.94, 1], translate: ['0 50px', '0 0'] }, GLIDE, 1300, 0]
   ];
   const run = (els, [, , kf, easing, duration, gap, wait = 0]) => els.forEach((e, i) => {
     e.classList.remove('pre');
+    if (easing === GLIDE) {   // one layer and one curve for the whole move, so size, place and fade stay together
+      e.style.willChange = 'scale, translate, opacity';
+      e.animate({ ...kf, opacity: [0, 1] }, { duration, delay: wait + i * gap, easing, fill: 'backwards' }).onfinish = () => { e.style.willChange = ''; };
+      return;
+    }
     e.animate({ ...kf }, { duration, delay: wait + i * gap, easing, fill: 'backwards' });
     e.animate({ opacity: [0, 1] }, { duration: 260, delay: wait + i * gap, fill: 'backwards' });
   });
@@ -85,7 +93,8 @@
   // Squash and bounce back on press
   document.addEventListener('click', e => {
     const b = e.target.closest('.btn,.slide-ctl>button,.menu-btn,.chips button,.film-tabs button,.rw-logo,.rw-item,.seg label,.lang button,.snd-btn,.next li,.tier-stops button,.stars label,.car-tabs button,.cuba-pick a');
-    if (b) b.animate({ scale: [.86, 1] }, { duration: 950, easing: POP });
+    if (b?.matches('.next li')) b.animate({ scale: [1, .97, 1] }, { duration: 700, easing: 'ease-in-out' });   // a wide card only dips
+    else if (b) b.animate({ scale: [.86, 1] }, { duration: 950, easing: POP });
     if (b && b.matches('[data-share],#pCopy')) sparks(e.clientX, e.clientY);
   });
 
